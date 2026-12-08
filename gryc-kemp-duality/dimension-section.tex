@@ -1,0 +1,125 @@
+\section{The pairing norm in high dimension}
+\label{sec:gk-dimension}
+
+Let $S_{p,n}^{[K]}$ be the supremum in \eqref{eq:gk-problem} restricted
+to pairs of polynomials of total degree at most $K$. The standard complex
+Gaussian moment introduces the factor
+\[
+ G_p=\Gamma(1+p/2)^{1/p}\Gamma(1+q/2)^{1/q}.
+\]
+
+\begin{theorem}\label{thm:gk-dimension}
+For every $n\ge1$,
+\begin{equation}\label{eq:gk-random-bound}
+ \frac{C_p^n}{G_p}\le S_{p,n}\le C_p^n,
+ \qquad
+ S_{p,n}^{[4n^2]}\ge\frac{C_p^n}{4G_p}.
+\end{equation}
+The sequence $S_{p,n}/C_p^n$ is nonincreasing, with limit
+$L_p\in[1/G_p,S_{p,1}/C_p]$. In particular,
+\[
+     \lim_{n\to\infty} S_{p,n}^{1/n}
+     =\lim_{n\to\infty}\bigl(S_{p,n}^{[4n^2]}\bigr)^{1/n}=C_p .
+\]
+\end{theorem}
+
+\begin{proof}
+Let $I_K=\{\nu\in\mathbb Z_{\ge0}^n:|\nu|\le K\}$, where
+$|\nu|=\sum_j\nu_j$ and $\nu!=\prod_j\nu_j!$. For independent
+standard complex Gaussians $\xi_\nu$ of density $\pi^{-1}e^{-|w|^2}$,
+set
+\[
+        F(z)=\sum_{\nu\in I_K}\xi_\nu\frac{z^\nu}{\sqrt{\nu!}}.
+\]
+This is the degree-$K$ truncation of the Bargmann--Fock Gaussian
+analytic function \cite[Sec.~2.2]{sz}. Use the same coefficients in $F(a\,\cdot)$ and $F(b\,\cdot)$,
+where $0<a,b<1$. Orthogonality in $L^2(\gamma_1^{(n)})$ gives
+\[
+ \langle F(a\,\cdot),F(b\,\cdot)\rangle
+     =\sum_{\nu\in I_K}|\xi_\nu|^2(ab)^{|\nu|}\ge0 .
+\]
+At each $z$, the variance of $F(az)$ is
+$\sum_{\nu\in I_K}|(az)^\nu|^2/\nu!\le e^{a^2|z|^2}$.
+Since $\mathbb E|\xi_\nu|^p=\Gamma(1+p/2)$, Tonelli's theorem
+and the Gaussian integral give
+\[
+ \mathbb E\|F(a\,\cdot)\|_p^p
+   \le \Gamma(1+p/2)\int e^{pa^2|z|^2/2}\,d\gamma_{p/2}^{(n)}(z)
+   =\Gamma(1+p/2)(1-a^2)^{-n}.
+\]
+The corresponding estimate for $F(b\,\cdot)$ uses $q$.
+Take expectations in the defining pairing inequality, then apply
+H\"older's inequality to the product of the two random norms. This yields
+\begin{equation}\label{eq:gk-random-trace}
+ S_{p,n}^{[K]}\ge
+ \frac{(1-a^2)^{n/p}(1-b^2)^{n/q}}{G_p}
+ \sum_{\nu\in I_K}(ab)^{|\nu|}.
+\end{equation}
+
+With $n,a,b$ fixed, the sum increases to $(1-ab)^{-n}$.
+For $0<\delta\le1$, set $a^2=1-\delta/p$, $b^2=1-\delta/q$ and
+$t=ab$. The identity $1-t^2=\delta-\delta^2/(pq)$ gives
+\begin{equation}\label{eq:gk-dilation-rate}
+ A_\delta:=\frac{(1-a^2)^{1/p}(1-b^2)^{1/q}}{1-t}
+     =C_p\frac{1+t}{2(1-\delta/(pq))}\longrightarrow C_p
+       \qquad(\delta\downarrow0).
+\end{equation}
+Thus $S_{p,n}\ge A_\delta^n/G_p$ for each $\delta$, proving the first
+lower bound. The upper bound is ordinary H\"older applied to the pairing,
+since the density of $\gamma_1^{(n)}$ is $C_p^n$ times the product
+of the $1/p$ and $1/q$ powers of the two norm densities.
+
+For the finite-degree assertion, let $Y_1,\ldots,Y_n$ be independent
+with $\mathbb P(Y_i=j)=(1-t)t^j$ for $j\ge0$. The fraction of the
+infinite sum retained in \eqref{eq:gk-random-trace} equals
+$\mathbb P(\sum_iY_i\le K)$. Choose $\delta=1/n$. By AM--GM,
+$t\le (a^2+b^2)/2=1-\delta/2$, so
+$\mathbb E\sum_iY_i=nt/(1-t)\le2n^2$. Markov's inequality shows
+that $K=4n^2$ retains at least half the sum. On the other hand,
+$a^2b^2\ge1-\delta$ and hence $t\ge1-\delta$.
+Equation \eqref{eq:gk-dilation-rate} and Bernoulli's inequality now
+give $A_\delta^n\ge C_p^n(1-1/(2n))^n\ge C_p^n/2$.
+Inserting both estimates into \eqref{eq:gk-random-trace} gives
+$S_{p,n}^{[4n^2]}\ge C_p^n/(4G_p)$.
+
+For monotonicity, split the variables into blocks of dimensions $m$ and
+$n-m$, where $1\le m<n$. For $z'\in\mathbb C^{n-m}$, let
+$U(z')$ and $V(z')$ be the $p$-norm and $q$-norm
+of the two entire slices in the first block. They are measurable and
+finite almost everywhere by Tonelli's theorem. Applying $S_{p,m}$ on
+each such slice gives
+\[
+ |\langle f,g\rangle|\le
+ S_{p,m}\int_{\mathbb C^{n-m}} U(z')V(z')\,d\gamma_1^{(n-m)}(z')
+ \le S_{p,m} C_p^{n-m}\|f\|_p\|g\|_q.
+\]
+The last estimate uses ordinary H\"older and the density identity in
+dimension $n-m$. All complex pairings are absolutely integrable by
+the same H\"older bound. Consequently $S_{p,n}/C_p^n$ is nonincreasing
+and \eqref{eq:gk-random-bound} bounds it below by $1/G_p>0$.
+The two asserted root limits follow.
+\end{proof}
+
+\begin{corollary}\label{cor:gk-tensor-defect}
+Let $p\ne2$. For every fixed $m\ge1$,
+\[
+ \lim_{n\to\infty}\frac{S_{p,n+m}}{S_{p,n}S_{p,m}}
+      =\frac{C_p^m}{S_{p,m}}>1 .
+\]
+When both blocks grow,
+\[
+ \lim_{\min(m,n)\to\infty}\frac{S_{p,n+m}}{S_{p,n}S_{p,m}}
+      =\frac1{L_p}>1 .
+\]
+In particular, strict supermultiplicativity holds for all sufficiently
+large pairs of blocks.
+\end{corollary}
+
+\begin{proof}
+Tensor products of near-maximizing pairs give
+$S_{p,n+m}\ge S_{p,n}S_{p,m}$. Write $r_j=S_{p,j}/C_p^j$.
+The quotient in the statement is $r_{n+m}/(r_n r_m)$. Since
+$r_j\to L_p>0$, its two limits are $1/r_m$ and $1/L_p$, respectively.
+The uniform one-dimensional upper gap $S_{p,1}<C_p$ proved above
+gives $L_p\le r_m\le r_1<1$.
+\end{proof}

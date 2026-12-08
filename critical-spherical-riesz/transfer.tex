@@ -1,0 +1,135 @@
+\section{Transferring sharp energy asymptotics between exponents}
+\label{sec:riesz-transfer}
+
+Write $A=A_d$, $\rho=\pi^p/\Gamma(p)$, and denote the constant
+Laurent coefficient by
+\[
+ K_L=\lim_{u\to p}\left(Z_L(2u)-\frac{\rho}{u-p}\right).
+\]
+\begin{theorem}\label{thm:riesz-anchor-transfer}
+On \(\mathbb S^2\), every sequence of exact logarithmic Fekete
+configurations attains the following asymptotics for every fixed
+\(s=2u>0\). In dimensions \(8\) and \(24\), fix \(d-1<s_0<d\).
+Every sequence of exact \(s_0\)-energy minimizers attains these
+asymptotics for every fixed \(s\ge s_0\). The formulae are
+\begin{align}
+ E_s(X_N)&=V_{s,d}N^2+A^{-s/d} Z_L(s)N^{1+s/d}
+                     +o(N^{1+s/d}), &&0<s<d,\label{eq:sphere-transfer-sub}\\
+ E_d(X_N)&=\frac{\pi^p}{pA\Gamma(p)}N^2\log N+
+        \left[\frac{K_L}{A}+
+        \frac{\pi^p}{A\Gamma(p)}
+           \left(\log4-\frac{\log A}{p}-H_{p-1}\right)\right]N^2
+                          +o(N^2), &&s=d,\label{eq:sphere-transfer-critical}\\
+ E_s(X_N)&=A^{-s/d} Z_L(s)N^{1+s/d}+o(N^{1+s/d}), &&
+                   s>d,\label{eq:sphere-transfer-hyper}
+\end{align}
+where \(H_m=\sum_{k=1}^m k^{-1}\) and \(H_0=0\).
+Each formula is sharp at its stated scale for the minimum over all
+\(N\)-point configurations. In particular the critical formula
+holds for the minimal \(d\)-energy for \(d=8,24\).
+\end{theorem}
+
+\begin{proof}
+\emph{The initial exponent.}
+Let $u_0=s_0/2$ in dimensions eight and twenty-four. The sharp
+subcritical coefficient of \cite[Theorem~1.1]{kitamura}, together
+with \eqref{eq:finite-s} and \eqref{eq:lattice-mellin}, gives
+$J_N(u_0)\to J_L(u_0)$ for every sequence of exact minimizers.
+In dimension two take $u_0=0$. For logarithmic minimizers,
+B\'etermin--Sandier's upper bound \cite[Theorem~1.5]{bs} reads
+\[
+ \limsup_N\frac{E_{\log}(X_N)-N^2V_{\log,d}+(N/d)\log N}{N}
+       \le Z_L'(0)+\frac{\log A}{d}.
+\]
+This is the constant in their equation (1.5), expressed with the
+triangular Epstein derivative in the distance exponent; see also
+\cite[Theorem~1.3]{kitamura}. By \eqref{eq:log-J} it gives
+$\limsup J_N(0)\le J_L(0)$, and \eqref{eq:fatou} gives equality.
+
+\smallskip\noindent\emph{Changing the weight.}
+Denote the two-piece integrands of \eqref{eq:JN}, before the factor
+$t^{u-1}$, by $h_N$ and $h_L$. Section~\ref{sec:saturation} gives
+$\int_0^\infty t^{u_0-1}|h_N-h_L|\,dt\to0$. On $0<t<1$ this bound
+persists on replacing $u_0$ by any $u\ge u_0$.
+On \(t\ge1\) we use uniform separation:
+\(\min_{i\ne j}a_N|x_i-x_j|\ge c>0\). For logarithmic minimizers
+on \(\mathbb S^2\) this follows from
+Rakhmanov--Saff--Zhou \cite{rsz}. For \(d-1<s_0<d\) it follows from
+Kuijlaars--Saff--Sun \cite{kss}.
+Disjoint ambient balls of scaled radius \(c/3\) about the points give
+an \(O((1+j)^{d+1})\) upper bound on each row's count at scaled
+distances in \([jc,(j+1)c)\), \(j\ge1\).
+It follows that \(0\le G_N(t)-1\le C e^{-c't}\) for \(t\ge1\),
+uniformly in \(N\). Local weighted \(L^1\) convergence and this tail
+estimate give \(J_N(u)\to J_L(u)\) for every \(u\ge u_0\), uniformly
+for \(u\) in any compact interval of that half-line.
+
+\smallskip\noindent\emph{Evaluation at the target.}
+In the subcritical range \eqref{eq:finite-s} and
+\eqref{eq:lattice-mellin} give \eqref{eq:sphere-transfer-sub}.
+For $u>p$, dominated convergence in \eqref{eq:all-positive}
+gives $\int_0^1t^{u-1}B_N(t)\,dt\to1/(u-p)$, proving
+\eqref{eq:sphere-transfer-hyper}.
+
+At \(u=p\), let \(Y\) have the \({\rm Gamma}(p,1)\) law and denote
+its distribution function by \(D_p(y)\), and put $K_N=4\pi a_N^2$.
+Changing variables in \eqref{eq:row-general} and using Fubini gives the finite
+counterterm
+\[
+ \int_0^1t^{p-1}B_N(t)\,dt=
+ \int_0^{K_N}D_p(y)(1-y/K_N)^{p-1}\,\frac{dy}{y}.
+\]
+With the factor \((1-y/K_N)^{p-1}\) replaced by one this integral
+is \(\mathbb E(\log K_N-\log Y)_+=\log K_N-\psi(p)+o(1)\),
+where \(\psi=\Gamma'/\Gamma\). Substituting \(y=K_Nv\) in the
+difference and using dominated convergence gives its limit
+\(\int_0^1[(1-v)^{p-1}-1]\,dv/v=-H_{p-1}\).
+Thus the counterterm is \(\log K_N-\psi(p)-H_{p-1}+o(1)\).
+Comparison of the constant Laurent terms of
+\eqref{eq:lattice-mellin} yields
+\[
+ J_L(p)-1/p=\pi^{-p}\Gamma(p)K_L+\psi(p)-\log\pi .
+\]
+Substitution in \eqref{eq:all-positive} proves
+\eqref{eq:sphere-transfer-critical}.
+For completely arbitrary competitor sequences, Fatou gives
+\(\liminf J_N(u)\ge J_L(u)\). The same deterministic counterterm
+identities give a matching lower bound in every stated regime,
+without any separation assumption on those competitors.
+\end{proof}
+
+The finite parts in the exceptional dimensions can be evaluated without
+lattice regularization. Write \(\Delta_{\rm mod}(z)=
+\sum_{k\ge1}\tau(k)e^{2\pi i k z}\) for the modular discriminant and
+\(L(\Delta_{\rm mod},u)=\sum_{k\ge1}\tau(k)k^{-u}\). The classical
+lattice theta series \(E_4\) for \(E_8\) and
+\(E_{12}-(65520/691)\Delta_{\rm mod}\) for the Leech lattice give
+\[
+ \begin{aligned}
+ K_{E_8}&=15\{\zeta'(4)+(\gamma-\log 2)\zeta(4)\},\\
+ K_{\rm Leech}&=\frac{65520}{691\,2^{12}}\{
+   \zeta'(12)+(\gamma-\log 2)\zeta(12)-L(\Delta_{\rm mod},12)\}.
+ \end{aligned}
+\]
+These follow by taking the constant terms of
+\[
+ \begin{aligned}
+ Z_{E_8}(2u)&=240\,2^{-u}\zeta(u)\zeta(u-3),\\
+ Z_{\rm Leech}(2u)&=\frac{65520}{691}\,2^{-u}
+         \{\zeta(u)\zeta(u-11)-L(\Delta_{\rm mod},u)\}.
+ \end{aligned}
+\]
+
+In particular, on the two-sphere the same logarithmic minimizers
+attain the Thomson second coefficient at \(s=1\), the critical second
+coefficient at \(s=2\), and the sharp leading coefficient for every
+hypersingular \(s>2\). Uniform separation also holds for Coulomb
+minimizers on \(\mathbb S^2\) by the endpoint \(s_0=d-1\) result of
+Kuijlaars--Saff--Sun \cite{kss}. The same proof thus transfers their sharp
+\(s_0=1\) coefficient upward to every \(s\ge1\).
+These are parts of Hardin--Michaels--Saff's Conjecture~22 \cite{hms}. For \(2<s<4\) the
+conjecture additionally asks for the subsequent \(N^2\) term, and
+it also includes negative exponents and a downward transfer from
+Coulomb to logarithmic energy. Earlier bounds directly for every
+elliptic Fekete family were obtained by
+Etayo \cite[Section~2.1.2]{etayo}.

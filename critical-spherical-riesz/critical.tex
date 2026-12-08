@@ -1,0 +1,69 @@
+\section{The critical inverse-square energy on the two-sphere}
+\label{sec:sphere-critical}
+
+Write $\mathcal E_s(N)$ for the minimum of $E_s$ when $s>0$.
+
+\begin{theorem}\label{thm:sphere-critical}
+As \(N\to\infty\) through all positive integers,
+\[
+ \mathcal E_2(N)=\tfrac14N^2\log N+c_*N^2+o(N^2),\qquad
+ c_*=\log\!\left(
+       \frac{(2\pi)^{3/4}e^{\gamma/2}}
+            {3^{1/4}\Gamma(1/3)^{3/2}}\right).
+\]
+Here \(\gamma\) is Euler's constant. For any sequence with
+\(E_2(X_N)-\mathcal E_2(N)=o(N^2)\), the mean Gaussian row converges
+to the triangular theta function at every fixed microscopic scale.
+\end{theorem}
+
+The theorem proves the asymptotic conjectured by Brauchart in
+\cite[Conjecture~2.1]{up24}. The original conjecture of Brauchart,
+Hardin and Saff \cite[Conjecture~5]{bhs} also predicts an \(O(1)\)
+remainder. Steinerberger \cite[Theorem in Section~1]{steinerberger} constructed
+configurations giving the matching upper estimate with error
+\(O(N^{11/6}\log N)\). The critical lower bound follows by applying
+the universal Gaussian row estimate after the following exact
+finite-size subtraction.
+
+\begin{proof}
+For $d=2$ the squared chord length from a fixed pole is uniform on
+$[0,4]$. Hence \eqref{eq:row-general} gives
+$B_N(t)=(1-e^{-Nt})/t$. Substitution in \eqref{eq:all-positive} gives
+\begin{equation}\label{eq:critical-counterterm}
+ \begin{split}
+ J_N(1)&=\frac{4E_2(X)}{N^2}-\int_0^1(B_N(t)-1)\,dt\\
+    &=\frac{4E_2(X)}{N^2}-\log N-\gamma+1
+                -\int_N^\infty e^{-u}\frac{du}{u}.
+ \end{split}
+\end{equation}
+Together with \eqref{eq:fatou}, this gives the lower second-order
+coefficient $(\gamma-1+J_L(1))/4$. To evaluate it, take
+$\tau=e^{i\pi/3}$, $y=\Im\tau$, so that
+$L=y^{-1/2}(\mathbb Z+\tau\mathbb Z)$. If
+$Z_L(2u)=\pi/(u-1)+K_\tau+O(u-1)$, comparison of constant terms in
+\eqref{eq:lattice-mellin} gives
+$J_L(1)-1=K_\tau/\pi-\gamma-\log\pi$.
+The first Kronecker limit formula and the equianharmonic eta value
+as used in \cite[Sections 3 and 6]{steinerberger} give
+\[
+ K_\tau=2\pi\bigl(\gamma-\log2-\log(\sqrt y\,|\eta(\tau)|^2)\bigr),
+ \qquad |\eta(\tau)|=\frac{3^{1/8}\Gamma(1/3)^{3/2}}{2\pi}.
+\]
+Substitution yields \((\gamma-1+J_L(1))/4=c_*\).
+Summing Steinerberger's matching upper bound on the maximum row
+over all \(N\) points gives the opposite inequality for the limit
+superior, and proves the energy formula.
+
+For an array with $o(N^2)$ excess, \eqref{eq:critical-counterterm}
+now gives $J_N(1)\to J_L(1)$, so the saturation argument in
+Section~\ref{sec:saturation} gives the asserted convergence of rows.
+\end{proof}
+
+The same argument identifies the optimal maximum inverse-square row:
+\[
+ \inf_{\# X=N}\max_{x\in X}\sum_{y\in X\setminus\{x\}}|x-y|^{-2}
+       =\tfrac14N\log N+c_*N+o(N).
+\]
+Indeed, the mean row is at least \(\mathcal E_2(N)/N\), and
+Steinerberger's configurations attain the matching upper estimate.
+

@@ -1,0 +1,832 @@
+\pdfoutput=1
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,top=1.05in,bottom=1.05in,left=1.12in,right=1.12in]{geometry}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath,microtype,booktabs,array}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[unicode,colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!50!black,
+  pdftitle={On a Wigner-Husimi inequality: one-mode bounds and multimode counterexamples},
+  pdfauthor={Shen Shuhe}]{hyperref}
+\setlength{\emergencystretch}{1.5em}\raggedbottom
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}\newcommand{\ket}[1]{\lvert#1\rangle}\newcommand{\bra}[1]{\langle#1\rvert}
+\newcommand{\tr}{\operatorname{Tr}}\newcommand{\ii}{\mathrm i}\newcommand{\Rea}{\operatorname{Re}}\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\B}{\mathcal B}\newcommand{\Sy}{\mathcal S}
+\newcommand{\lean}[1]{{\small\texttt{#1}}}
+\newcommand{\parthead}[1]{\bigskip\begin{center}\large\bfseries #1\end{center}\addcontentsline{toc}{section}{#1}}
+
+\title{\bfseries On a Wigner--Husimi inequality:\\ one-mode bounds and multimode counterexamples}
+\author{Shen Shuhe\\[3pt]\small Southern University of Science and Technology, Shenzhen, China}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}\noindent
+Let \(W\) and \(Q\) be the Wigner and Husimi functions of a state of \(d\) bosonic modes, with \(\hbar=1\), and let \(\B_d=(8\pi)^{-d}(\int\sqrt Q)^2\), so that the vacuum has \(\norm{W}_1=\B_d=1\).
+Gagatsos conjectured \(\norm{W}_1\le\B_1\) for one mode and asked whether \(\norm{W}_1\le\B_d\), or at least \(\norm{W}_1\le2^d\B_d\), holds for \(d\) modes.
+For every state we prove \(\norm{W}_1\le(2^{d+1}/\pi)\B_d+\kappa_d\) with explicit \(\kappa_d\le2^{1-d}/\pi\). In one mode this reads \(\norm{W}_1\le(4/\pi)\B_1+2(2\log2-1)/\pi\) and gives the uniform multiplier \(1.5192\). The proof retains the even Fourier harmonics of the relative coherent-state phase.
+In one mode we also prove the conjectured inequality on every subspace spanned by the vacuum and an \(n\)-photon state, \(n\ge1\), with equality only at the vacuum. A local version near coherent states holds under a bounded moment \(\tr(\rho e^{2sN})\) with \(s>s_*\approx1.339\).
+In several modes the sharp inequality fails for every \(d\ge3\). In four modes the normalized sum of two reciprocally squeezed Gaussian products is a counterexample. In three modes twelve separated squeezed packets suffice.
+The optimal constants \(c_d\) are supermultiplicative and satisfy \(2^{d/2}/\pi\le c_d<2^{d+1}/\pi+2^{1-d}/\pi\), so \(\lim c_d^{1/d}\) exists and lies in \([\sqrt2,2]\).
+Across dimensions the Wigner norm is unbounded at every fixed Husimi area above the vacuum value, along states converging to the vacuum with vanishing mean photon number.
+We show \(\norm{W_\rho}_1\le\tr(2^{N}\rho)\) and that the weight \(2^N\) is critical for this dimension-free obstruction.
+The main one-mode estimates and the existence of multimode counterexamples are formalized in Lean~4.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+Let \(d\ge1\) be the number of bosonic modes, in units \(\hbar=1\), and write \(r=(q,p)\in\R^{2d}\) for points of phase space. For wave functions \(f,g\in L^2(\R^d)\) let
+\begin{equation}\label{eq:crosswigner}
+ W(f,g)(q,p)=\pi^{-d}\int_{\R^d}f(q+y)\overline{g(q-y)}e^{-2\ii p\cdot y}\dd y,\qquad W_f=W(f,f).
+\end{equation}
+Write \(D(r)\) for the Weyl displacement and \(\Pi f(x)=f(-x)\) for parity, so that \(W(f,g)(r)=\pi^{-d}\langle g,D(r)\Pi D(r)^*f\rangle\). The coherent vectors and the coherent amplitude are
+\[
+ h_r(x)=\pi^{-d/4}\exp\bigl(-\abs{x-q}^2/2+\ii p\cdot(x-q/2)\bigr),\qquad A_f(r)=\langle h_r,f\rangle .
+\]
+For a density operator \(\rho\) on \(L^2(\R^d)\) put
+\begin{equation}\label{eq:normal}
+ \begin{gathered}
+ W_\rho(r)=\pi^{-d}\tr\bigl(\rho D(r)\Pi D(r)^*\bigr),\qquad
+ Q_\rho(r)=(2\pi)^{-d}\langle h_r,\rho h_r\rangle,\\
+ \B_d(\rho)=\frac{1}{(8\pi)^d}\left(\int_{\R^{2d}}\sqrt{Q_\rho}\right)^2 .
+ \end{gathered}
+\end{equation}
+For a pure state, \(\sqrt{\B_d(f)}=(4\pi)^{-d}\int\abs{A_f}\); both \(\norm{W_f}_1\) and \(\B_d(f)\) are homogeneous of degree two in \(f\). The vacuum \(v(x)=\pi^{-d/4}e^{-\abs x^2/2}\), and every coherent state, has \(\norm{W}_1=\B_d=1\). For a normalized state with integrable Wigner function, \(\int W_\rho=1\), so \((\norm{W_\rho}_1-1)/2\) is the integrated negative part; \(\norm{W_\rho}_1-1\) is the negativity indicator of Kenfack and \.Zyczkowski \cite{kz}. Thus an upper bound in terms of \(\B_d\) controls Wigner negativity using only a positive phase-space density. In one mode, \(\B_1\ge1\) is an instance of the generalized Wehrl inequality \cite{lieb78,carlen,ls}; see also \cite{kulikov}. Proposition~\ref{prop:wehrl} gives an elementary proof in every dimension.
+
+Gagatsos conjectured that \(\norm{W_\rho}_1\le\B_1(\rho)\) for every one-mode state, with equality precisely for coherent states, and proved the bound \(2\B_1(\rho)\) \cite[Conjecture~1]{gagatsos}. In Section~VII, question~(iii), he asked whether \(\norm{W_\rho}_1\le\B_d(\rho)\) holds in \(d\) modes, and whether at least the weaker bound \(\norm{W_\rho}_1\le2^d\B_d(\rho)\) holds. We write
+\[
+ c_d=\sup\Bigl\{\norm{W_\rho}_1/\B_d(\rho)\ :\ \rho\text{ a \(d\)-mode density operator},\ \B_d(\rho)<\infty\Bigr\}.
+\]
+The conjecture asserts \(c_1=1\), and question~(iii) asks whether \(c_d=1\) or \(c_d\le2^d\).
+
+Up to a unimodular factor and a rescaling of the frequency variable, \(A_f\) is the short-time Fourier transform of \(f\) with a Gaussian window. Thus \(\sqrt{\B_d(f)}\) is a normalization of the norm of \(f\) in the Feichtinger algebra \(M^1(\R^d)\) \cite{groechenig,jakobsen}. The problem asks for the sharp constant in \(\norm{W_f}_{L^1}\le C\norm f_{M^1}^2\). This is the diagonal case of the boundedness of the cross-Wigner distribution \(M^1\times M^1\to L^1(\R^{2d})\). Related extremal problems for the Gaussian short-time Fourier transform include the Wehrl and Lieb--Solovej inequalities \cite{lieb78,ls}, the Faber--Krahn inequality of Nicola and Tilli \cite{nt}, Kulikov's theorem on functionals with extrema at reproducing kernels \cite{kulikov}, and the quantitative bounds of Frank, Nicola and Tilli \cite{fnt}.
+
+\subsection{Results}
+\begin{thm}[Universal bound]\label{th:universal}
+Let \(d\ge1\) and \(\kappa_d=\dfrac{2^{2-d}}{\pi}\sum_{j\ge1}\dfrac{1}{j^d(4j^2-1)}\). If \(\B_d(\rho)<\infty\), then \(W_\rho\in L^1(\R^{2d})\) and
+\begin{align}
+ \norm{W_\rho}_1&\le \frac{2^{d+1}}{\pi}\,\B_d(\rho)+\kappa_d,\label{eq:affine}\\
+ \norm{W_\rho}_1&\le \Bigl(\frac{2^{d+1}}{\pi}+\kappa_d\Bigr)\B_d(\rho).\label{eq:uniform}
+\end{align}
+In one mode \(\kappa_1=2(2\log2-1)/\pi\), and \eqref{eq:uniform} reads \(\norm{W_\rho}_1\le\frac{2(1+2\log 2)}{\pi}\B_1(\rho)=1.519162\ldots\B_1(\rho)\).
+\end{thm}
+Also \(\kappa_2=(2-\pi^2/6)/\pi=0.11302\ldots\) and \(\kappa_d\le2^{1-d}/\pi\). Hence \(c_1\le1.519162\) and \(c_d\le2^{d+1}/\pi+\kappa_d<2^d\). In particular the weak form of question~(iii) holds with a smaller constant. The affine estimate \eqref{eq:affine} retains more information when \(\B_d\) is large. The proof keeps the even Fourier harmonics of the relative coherent-state phase in the displaced-parity representation of \(W\) (Section~\ref{sec:universal}).
+
+\begin{thm}[Vacuum--number subspaces]\label{th:sectors}
+Let \(d=1\) and let \(n\ge1\) be an integer. Every density operator supported on
+\(\mathrm{span}\{\ket{0},\ket{n}\}\) satisfies \(\norm{W_\rho}_1\le\B_1(\rho)\).
+Equality holds precisely for \(\rho=\ket{0}\bra{0}\).
+The same conclusion holds after a common Weyl displacement, with the displaced vacuum as the equality state.
+\end{thm}
+Section~\ref{sec:one} treats \(n=1\). Section~\ref{sec:high} proves the result analytically for \(n\ge12\) and uses four rational integral certificates for \(8\le n\le11\). Appendix~\ref{sec:low} covers \(2\le n\le7\) uniformly over the amplitude ratio. Wang \cite{wang} proved the sharp inequality for all photon-number diagonal states and their displacements; his number-state moment estimate is used in Section~\ref{sec:high}. Arbitrary off-diagonal coherences between the two displayed levels enter Theorem~\ref{th:sectors}. Lee and Nha gave the explicit Wigner domain for a vacuum--one-photon superposition \cite{leenha}. Section~\ref{sec:local} proves a local sharp inequality near coherent states under the exponential moment condition \(\tr(\rho e^{2sN})<\infty\) with \(s>s_*\approx1.3392\).
+
+\begin{thm}[Multimode counterexamples]\label{th:counter}
+For every \(d\ge3\) some normalized pure Schwartz state satisfies \(\norm{W_f}_1>\B_d(f)\). For every \(d\ge4\) one may take \(f\) proportional to \(g_8^{\otimes d}+g_{1/8}^{\otimes d}\), where
+\[
+ g_s(x)=(s\sqrt\pi)^{-1/2}e^{-x^2/(2s^2)},\qquad s>0 .
+\]
+In three modes a superposition of twelve separated squeezed vacua is a counterexample.
+\end{thm}
+
+\begin{thm}[Optimal constants]\label{th:constants}
+For all \(d,d'\ge1\), \(c_{d+d'}\ge c_dc_{d'}\). Moreover
+\[
+ \max\{1,\,2^{d/2}/\pi\}\le c_d\le\frac{2^{d+1}}{\pi}+\kappa_d,\qquad c_3\ge1.0019 .
+\]
+Consequently the limit \(\gamma=\lim_{d\to\infty}c_d^{1/d}\) exists and \(\sqrt2\le\gamma\le2\).
+\end{thm}
+
+The multimode counterexamples can be placed arbitrarily close to the vacuum in \(L^2\) and in mean photon number (Corollary~\ref{cor:low}). Across dimensions the Wigner norm is unbounded at every fixed Husimi area \(\B_d=\beta>1\) (Corollary~\ref{cor:amplify}). Theorem~\ref{th:number} proves \(\norm{W_\rho}_1\le\tr(2^{N_d}\rho)\), where \(N_d\) is the total photon number. It also shows that the weight \(2^{N_d}\) is critical for this dimension-free obstruction. In a fixed dimension every exponential moment suffices (Remark~\ref{rem:fixedd}). Remark~\ref{rem:bjorck} explains why the multi-packet mechanism behind Theorem~\ref{th:counter} cannot reach \(d\le2\). The one- and two-mode sharp questions remain open.
+
+Generalized Gaussian cats and their quadratic interference phase were studied by Nicacio, Maia, Toscano and Vallejos \cite{cats}; our use concerns their comparison with \(\B_d\). Veitch et al.\ used tensor-power dilution to show that discrete Wigner mana is not asymptotically continuous \cite{veitch}. He constructed growing-mode bosonic states of vanishing mean energy with a divergent Wigner Shannon-entropy deficit \cite{he}. Our fixed-area results concern pure states, the continuous Wigner total variation, and an exactly prescribed Husimi R\'enyi-\(\tfrac12\) area.
+
+Section~\ref{sec:check} lists the Lean~4 declarations that verify the universal bound in one mode, the vacuum--one-photon case of Theorem~\ref{th:sectors}, and the existence statements of Theorem~\ref{th:counter} and Corollary~\ref{cor:amplify}. It also lists the exact-arithmetic certificates, and states which arguments are proved only on paper. All files are provided as ancillary files with this article.
+
+\section{The even harmonics of the coherent-state phase}\label{sec:universal}
+\subsection{Displaced parity}
+Let \(\sigma(u,v)=\sum_{k=1}^d(u_{q_k}v_{p_k}-u_{p_k}v_{q_k})\) be the symplectic form. Then \(D(r)\Pi D(r)^*h_u=e^{\ii\sigma(r,u)}h_{2r-u}\), and the coherent-state resolution \((2\pi)^{-d}\int\ket{h_u}\bra{h_u}\dd u=I\) gives, for \(u=r+s\), \(v=r-s\),
+\begin{equation}\label{eq:parity}
+ W(f,g)(r)=\frac1{(2\pi^2)^d}\int_{\R^{2d}} A_f(u)\overline{A_g(v)}
+                    \exp\bigl(-\ii\sigma(u,v)/2\bigr)\dd s .
+\end{equation}
+Indeed, expand \(f\) by the resolution, apply displaced parity, pair with \(g\), and use \(\sigma(r,u)=-\sigma(u,v)/2\). This is the parity identity of \cite[Appendix~A]{gagatsos} in \(d\) modes. The integral converges absolutely for every \(r\) by Cauchy--Schwarz, since \(\int\abs{A_f}^2=(2\pi)^d\norm f_2^2\).
+
+\begin{lem}\label{lem:vacuumcross}
+Let \(f,g\in L^2(\R^d)\).
+\begin{enumerate}
+\item[(a)] \(W(f,v)(q,p)=\pi^{-d}A_f(2q,2p)\). Hence \(\norm{W(f,v)}_1=\sqrt{\B_d(f)}\).
+\item[(b)] \(\norm{W(f,g)}_1\le2^d\sqrt{\B_d(f)\B_d(g)}\) whenever the right side is finite.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+For (a), substitute \(x=q+y\) in \eqref{eq:crosswigner}; the integrand becomes \(\pi^{-d-d/4}f(x)e^{-\abs{x-2q}^2/2-2\ii p\cdot(x-q)}\), which is \(\pi^{-d}\) times the integrand of \(A_f(2q,2p)\). The change of variables \(r\mapsto2r\) gives \(\int\abs{W(f,v)}=(4\pi)^{-d}\int\abs{A_f}\). For (b), apply the triangle inequality in \eqref{eq:parity}. The map \((r,s)\mapsto(u,v)\) has Jacobian \(4^d\), so \(\norm{W(f,g)}_1\le(8\pi^2)^{-d}\int\abs{A_f}\int\abs{A_g}\).
+\end{proof}
+
+\subsection{Pure states}
+Take \(\rho=\ket{\psi}\bra{\psi}\) with \(\norm{\psi}_2=1\). Put \(A=A_\psi\) and \(M=\int\abs{A(u)}\dd u\). Then
+\begin{equation}\label{eq:masses}
+ \int \abs{A}^2=(2\pi)^d,\qquad M^2=(16\pi^2)^d\B_d .
+\end{equation}
+We assume \(M<\infty\). Let \(U,V\) be independent with density \(\abs{A}/M\) and define
+\(\Theta=\arg A(U)-\arg A(V)-\sigma(U,V)/2\), assigning any phase on the zero set. Since \(W_\psi\) is real, we may take the real part inside \eqref{eq:parity} before applying the triangle inequality. The Jacobian \(4^d\) gives
+\begin{equation}\label{eq:cos}
+ \norm{W_\psi}_1\le \frac{M^2}{(8\pi^2)^d}\E\abs{\cos\Theta}
+ =2^d\B_d\,\E\abs{\cos\Theta}.
+\end{equation}
+This proves integrability, and with \(\abs{\cos\Theta}\le1\) it already gives the weak bound \(\norm{W_\psi}_1\le2^d\B_d\).
+
+\begin{lem}\label{lem:phase}
+For every integer \(j\ge1\), \(\bigl|\E e^{2\ii j\Theta}\bigr|\le\bigl((4j)^d\B_d\bigr)^{-1}\).
+\end{lem}
+\begin{proof}
+Set \(h_j(u)=\abs{A(u)}e^{2\ii j\arg A(u)}\). Then
+\[
+ M^2\E e^{2\ii j\Theta}=\iint h_j(u)\overline{h_j(v)}
+                   e^{-\ii j\sigma(u,v)}\dd u\dd v ,
+\]
+an absolutely convergent double integral. The operator with kernel \(e^{-\ii j\sigma(u,v)}\) on \(L^2(\R^{2d})\) is a Fourier transform composed with the orthogonal map \(u\mapsto Ju\) and the dilation by \(j\). By Plancherel its norm is exactly \((2\pi/j)^d\). Cauchy--Schwarz bounds the double integral in modulus by
+\((2\pi/j)^d\norm{h_j}_2^2=(4\pi^2/j)^d\). Divide by \(M^2\) and use \eqref{eq:masses}.
+\end{proof}
+
+The absolutely convergent Fourier series
+\begin{equation}\label{eq:fouriercos}
+ \abs{\cos t}=\frac2\pi+\frac4\pi\sum_{j\ge1}
+      \frac{(-1)^{j+1}}{4j^2-1}\cos(2jt)
+\end{equation}
+follows by integrating on the half-period where the cosine is positive. Termwise expectation and Lemma~\ref{lem:phase} give
+\[
+ \E\abs{\cos\Theta}\le\frac2\pi+
+ \frac{4}{\pi\,4^d\B_d}\sum_{j\ge1}\frac1{j^d(4j^2-1)} .
+\]
+Substitution in \eqref{eq:cos} proves \eqref{eq:affine} for pure states. For \(d=1\) the sum equals \(2\log2-1\): through \(m\) it equals
+\(2(H_{2m}-H_m)+1/(2m+1)-1\), where \(H_m\) is the harmonic number. For \(d=2\) it equals \(2-\pi^2/6\), from \(1/(j^2(4j^2-1))=4/(4j^2-1)-1/j^2\). Bounding \(j^{-d}\le1\) gives \(\kappa_d\le2^{1-d}/\pi\).
+
+\subsection{The vacuum lower bound}
+\begin{prop}\label{prop:wehrl}
+Every \(d\)-mode density operator satisfies \(\B_d(\rho)\ge1\).
+\end{prop}
+\begin{proof}
+First let \(\rho=\ket\psi\bra\psi\). In the complex coordinates \(z=(q-\ii p)/\sqrt2\in\C^d\) write \(\abs{A_\psi}=a(z)=e^{-\abs z^2/2}\abs{P(z)}\) with \(P\) entire (the Bargmann transform). Then \(\int_{\C^d}a^2\dd^{2d}z=\pi^d\) and \(\int_{\R^{2d}}\abs{A_\psi}=2^d\int_{\C^d}a\).
+Fix \(z\). The function \(s\mapsto P(z+s)P(z-s)\) is entire on \(\C^d\), so its mean over each torus \(\{(\rho_1e^{\ii\theta_1},\ldots,\rho_de^{\ii\theta_d})\}\) equals \(P(z)^2\). Taking moduli on each torus and integrating in the radii against \(e^{-\abs s^2}\) yields
+\(\int\abs{P(z+s)P(z-s)}e^{-\abs s^2}\dd^{2d}s\ge\pi^d\abs{P(z)}^2\). Since \(\abs{z+s}^2+\abs{z-s}^2=2\abs z^2+2\abs s^2\), this says
+\[
+ \int_{\C^d}a(z+s)a(z-s)\dd^{2d}s\ge\pi^d a(z)^2 .
+\]
+Integrating in \(z\), with Jacobian \(4^d\) for \((z,s)\mapsto(z+s,z-s)\), gives \((\int a)^2\ge(4\pi)^d\int a^2=(4\pi^2)^d\). Hence \(\sqrt{\B_d}=(4\pi)^{-d}2^d\int a\ge1\). Mixed states follow from \eqref{eq:mixtureB} below.
+\end{proof}
+In one mode this is the \(L^1\)-to-\(L^2\) Fock-space comparison \cite{carlen}.
+
+\subsection{Countable mixtures}\label{sec:mixtures}
+Take a spectral decomposition \(\rho=\sum_kp_k\ket{\psi_k}\bra{\psi_k}\) with weights \(p_k>0\). For the component Husimi densities \(Q_k\), pointwise Cauchy--Schwarz gives
+\(\sqrt{Q_\rho(u)Q_\rho(v)}\ge\sum_k p_k\sqrt{Q_k(u)Q_k(v)}\). Tonelli yields
+\begin{equation}\label{eq:mixtureB}
+ \sum_kp_k\B_d(\psi_k)\le\B_d(\rho).
+\end{equation}
+In particular each component has finite \(\B_d\) whenever \(\B_d(\rho)<\infty\). The pure-state bound implies \(\sum p_k\norm{W_{\psi_k}}_1<\infty\). The sum in \(L^1\) represents the actual Wigner function, because trace-norm convergence of the spectral expansion gives pointwise convergence against bounded displaced parity. Summing the pure-state affine inequality proves \eqref{eq:affine}. Proposition~\ref{prop:wehrl} and \eqref{eq:mixtureB} prove \eqref{eq:uniform}, completing the proof of Theorem~\ref{th:universal}. The same argument preserves strictness if a positive-weight component satisfies a strict sharp bound, and it shows that mixed states give no larger ratio \(\norm{W_\rho}_1/\B_d(\rho)\) than pure states.
+
+\parthead{Part I. One mode}
+Throughout Sections~\ref{sec:one}--\ref{sec:local} and Appendix~\ref{sec:low}, \(d=1\) and \(\B=\B_1\).
+
+\section{The vacuum and one photon}\label{sec:one}
+Let \(Z\) be a complex Gaussian random variable whose real and imaginary parts are independent standard normal variables, so \(\E\abs Z^2=2\).
+For an unnormalized vector \(c_0\ket0+c_1\ket1\), both sides of the candidate inequality are quadratic in its overall scale. If \(c_1\ne0\), divide by \(c_1\) and put \(a=c_0/c_1\). The physical Wigner and Husimi expressions become
+\begin{align*}
+ W(q,p)&=\pi^{-1}e^{-(q^2+p^2)}
+    \bigl(\abs{a+\sqrt2(q-\ii p)}^2-1\bigr),\\
+ Q(q,p)&=(2\pi)^{-1}e^{-(q^2+p^2)/2}
+    \bigl\lvert a+(q-\ii p)/\sqrt2\bigr\rvert^2 .
+\end{align*}
+They follow by inserting the first two Hermite functions in \eqref{eq:normal}. The coordinates in these two polynomials have different scales. Integrating each with its own Gaussian weight shows that the sharp comparison is equivalent to
+\begin{equation}\label{eq:rice}
+ \E\bigl\lvert R^2-1\bigr\rvert<(\E R)^2,\qquad R=\abs{Z+a}.
+\end{equation}
+
+Write \(x=\abs a^2/2\). The distribution of \(R^2/2\) is the mixture of \(\mathrm{Gamma}(k+1,1)\) with Poisson weights \(e^{-x}x^k/k!\). Indeed angular averaging of the displaced Gaussian density leaves the series \(e^{-x-s}\sum_{k\ge0}(xs)^k/(k!)^2\) in the squared radius \(s\). With
+\[
+ m_k=\frac{\sqrt2\,\Gamma(k+3/2)}{k!},\qquad
+ e_k=\frac1{k!}\int_0^{1/2}(1-2s)e^{-s}s^k\dd s
+       \le\frac{1}{2^{k+1}(k+2)!},
+\]
+we get \(\E R=e^{-x}\sum m_kx^k/k!\) and
+\(\E\abs{R^2-1}=1+2x+2e^{-x}\sum e_kx^k/k!\).
+All series converge absolutely for finite \(x\). After multiplication by \(e^{2x}\), the exponential generating coefficients are ordered strictly if, for every \(n\ge0\),
+\begin{equation}\label{eq:coeff}
+ 2^n(n+1)+\sum_{k=0}^n\binom nk\frac1{2^k(k+2)!}
+ < \sum_{k=0}^n\binom nk m_km_{n-k}.
+\end{equation}
+In particular the constant term gives strictness even when \(x=0\).
+
+\begin{lem}\label{lem:coeff}Inequality \eqref{eq:coeff} holds for every \(n\ge0\).\end{lem}
+\begin{proof}
+Let \(K\sim\mathrm{Bin}(n,1/2)\), \(D=2K-n\), \(A=n+3/2\). The Wallis bound \(m_k^2\ge2k+3/2\) follows from \(m_k=\sqrt{\pi/2}(2k+1)\binom{2k}{k}/4^k\): the ratio \(m_k^2/(2k+3/2)\) decreases to 1 by its recurrence and Wallis' product. Hence
+\(m_Km_{n-K}\ge A\sqrt{1-D^2/A^2}\).
+For \(0\le u\le1\), put \(H=1-u/2-u^2/8-3u^3/8\).
+The identity \(64(1-u-H^2)=u^3(1-u)(40+15u+9u^2)\) gives \(H\le\sqrt{1-u}\).
+The second, fourth and sixth moments of \(D\) are \(n,\ 3n^2-2n,\ 15n^3-30n^2+16n\); they follow by adding one independent symmetric sign. Consequently the expectation on the right of \eqref{eq:coeff}, divided there by \(2^n\), is at least
+\[
+ L_n=A-\frac n{2A}-\frac{3n^2-2n}{8A^3}
+                 -\frac{3(15n^3-30n^2+16n)}{8A^5}.
+\]
+For \(n=20+j\), the numerator of
+\(L_n-(n+1)-1/(5n)\) over \(10n(2n+3)^5\) is
+\[
+ 56j^5+4480j^4+139770j^3+2113540j^2+15377195j+42687414>0.
+\]
+The correction on the left of \eqref{eq:coeff}, divided by \(2^n\), is bounded above by \(\tfrac12(3/4)^n\), since \((K+2)!\ge2\). This is below \(1/(5n)\) for \(n\ge20\), by checking \(n=20\) and using the decrease of \(n(3/4)^n\).
+
+For \(0\le n<20\), replace \(\pi/2\) in the right-hand side by \(157/100\). The resulting rational gap, after division by \(2^n\), is larger than \(1/64\) in all twenty cases. To reproduce the finite certificate, start with \(b_0=1\), set \(b_{k+1}=b_k(2k+3)/(2k+2)\), and compute
+\[
+ 2^{-n}\sum_{k=0}^n\binom nk
+ \left(\frac{157}{100}b_kb_{n-k}-\frac1{2^k(k+2)!}\right)-(n+1).
+\]
+Its smallest value, at \(n=19\), is
+\[\frac{227790266575839727018279418201}{14043771247956432717726351360000}>0.0162.\]
+This also furnishes a rational-arithmetic check independent of special-function quadrature.
+\end{proof}
+This proves \eqref{eq:rice}. A vacuum multiple has equality directly, which proves the pure-state part of Theorem~\ref{th:sectors} for \(n=1\).
+
+\section{Vacuum superpositions with high number states}\label{sec:high}
+Take the unnormalized vector \(\ket0+t e^{\ii\phi}\ket n\), \(t>0\). With \(Z\) as in Section~\ref{sec:one} let \(Y=\abs Z^n/\sqrt{n!}\), \(M_n=\E Y\), and put \(D_n=\norm{W_{\ket n}}_1\). Introduce the two scalar means
+\[
+ H(x)=\frac1{2\pi}\int_0^{2\pi}\abs{1+x e^{\ii\theta}}\dd\theta,\qquad
+ F(x)=\frac1{2\pi}\int_0^{2\pi}\abs{1+2x\cos\theta}\dd\theta,\qquad x\ge0.
+\]
+The Bargmann polynomial is \(1+t e^{\ii\phi}z^n/\sqrt{n!}\). Its coherent amplitude gives \(\sqrt{\B}=\E H(tY)\). In Wigner coordinates \(w=\sqrt2(q-\ii p)\), the real polynomial multiplying the vacuum Wigner function is
+\[
+ 1+2t\Rea(e^{\ii\phi}w^n/\sqrt{n!})+
+                   t^2(-1)^nL_n(\abs w^2).
+\]
+Here \(L_n\) is the ordinary Laguerre polynomial. The formula follows by polarizing the Gaussian generating function for the Hermite functions; equivalently the cross term is the vacuum--number matrix element of displaced parity (see also \eqref{eq:wick} below). Integrating first over angle and applying the triangle inequality only to the diagonal number-state term gives
+\begin{equation}\label{eq:angular_reduction}
+ \norm W_1\le1+\E\bigl[F(tY)-1\bigr]+t^2D_n.
+\end{equation}
+The phase \(\phi\) disappears since \(n\theta+\phi\) is uniform modulo \(2\pi\).
+
+\begin{lem}[Angular estimates]\label{lem:circle}
+For \(x\ge0\), \(F(x)-1\le\tfrac74(H(x)-1)\) and \(H(x)+1\ge\sqrt{4+x^2}\).
+\end{lem}
+\begin{proof}
+On the unit circle let \(z=e^{\ii\theta}\). The unimodular function
+\((1+\lambda\overline z)/(1+\lambda z)\), \(0\le\lambda<1\), tests the modulus of \(1+xz\) from below. The mean of their product is \(1+x\lambda-\lambda^2\): subtract \(\lambda/z\) and take the constant coefficient of the remaining analytic function. For \(x\le1\), choose \(\lambda=x/2\) to obtain \(H(x)\ge1+x^2/4\). For \(x\ge1\) use \(H(x)=xH(1/x)\) to get \(H(x)\ge x+1/(4x)\). Both estimates imply \(H(x)+1\ge\sqrt{4+x^2}\). For the second range this follows by squaring and using
+\(2x-5/2+1/(2x)=(x-1)(4x-1)/(2x)\ge0\).
+
+With \(C=\abs{\cos\theta}\), symmetry gives \(F(x)-1=\E_\theta(2xC-1)_+\).
+When \(x\le1\), \((2xC-1)_+\le x^2(2C-1)_+\), since
+\(x^2(2C-1)-(2xC-1)=(1-x)(1+x-2xC)\).
+Thus \(F(x)-1\le x^2S\), where
+\(S=F(1)-1=2\sqrt3/\pi-2/3<7/16\).
+For \(x\ge1\), Lipschitz continuity of the positive part gives
+\(F(x)-1\le S+(4/\pi)(x-1)\). Now \(4/\pi<21/16\) and
+\(H(x)-1\ge[1+3(x-1)]/4\), by \(1/x\ge2-x\). These estimates prove the first assertion in both ranges.
+\end{proof}
+
+Let \(\Delta=\E H(tY)-1\), \(S_0=\abs Z^2/2\), and take the event
+\(E=\{S_0>v\}\) of probability \(p=e^{-v}\). Write \(M_E=\E[Y1_E]\).
+Convexity of \(x\mapsto\sqrt{4+x^2}\), applied conditionally on \(E\), implies
+\[
+ \Delta\ge p\left(\sqrt{4+(tM_E/p)^2}-2\right),\qquad
+ \Delta^2+4p\Delta\ge t^2M_E^2.
+\]
+Consequently \eqref{eq:angular_reduction} and Lemma~\ref{lem:circle} imply
+\begin{equation}\label{eq:margin}
+ \B-\norm W_1\ \ge\ (1/4-4p)\Delta+t^2(M_E^2-D_n).
+\end{equation}
+The same condition \(M_E^2>D_n\) also implies the strict number-state inequality \(M_n^2>D_n\) when the vacuum coefficient vanishes.
+
+\begin{lem}\label{lem:tail}With \(v=14/5\) one has \(p<1/16\) and \(M_E^2>D_n\) for every \(n\ge12\).\end{lem}
+\begin{proof}
+\(M_n=2^{n/2}\Gamma(n/2+1)/\sqrt{n!}\). Under the tilt by \(Y/M_n\), \(S_0\) has distribution \(\mathrm{Gamma}(n/2+1,1)\). Gamma variables at a common rate increase stochastically with shape, by addition of independent Gamma variables. For integer shape \(k\), the left-tail probability is
+\(e^{-v}\sum_{\ell\ge k}v^\ell/\ell!\le v^k/[16k!(1-v/(k+1))]\), using \(e^{14/5}>16\).
+It is bounded by \(823543/96875000<1/100\) for \(n\ge14\) (take \(k=8\)), and by \(235298/9140625\) for \(n=12,13\) (take \(k=7\)).
+
+For completeness, the fourth-moment bound of Wang \cite{wang} is
+\begin{equation}\label{eq:wang}
+ D_n^8\le \frac{\pi^4}{1728}V_n,\qquad
+ V_n=70n^4+140n^3+170n^2+100n+24.
+\end{equation}
+Indeed \(D_n=\tfrac12\int_0^\infty e^{-s/2}\abs{L_n(s)}\dd s\). Orthogonality with weight \(e^{-s}\) gives \(\int e^{-s}L_n^2=1\) and \(\int s^4e^{-s}L_n^2=V_n\). For the latter, expand \(s^2 L_n\) in the five neighboring Laguerre polynomials. In order from \(n-2\) to \(n+2\) the coefficients are \(n(n-1),\,-4n^2,\,6n^2+6n+2,\,-4(n+1)^2,\,(n+1)(n+2)\). Weighted Cauchy--Schwarz with \(1+(s/a)^4\), \(a=(3V_n)^{1/4}\), and \(\int_0^\infty(1+y^4)^{-1}\dd y=\pi/(2\sqrt2)\) gives \eqref{eq:wang}.
+
+Gamma duplication and log-convexity give \(M_n^4\ge\pi n/2\): apply
+\(\Gamma(x+1/2)^2\le\Gamma(x)\Gamma(x+1)\) at \(x=n/2\).
+Thus, for \(n\ge14\),
+\[
+ \frac{D_n^2}{M_n^4}\le\left(\frac{V_n}{108n^4}\right)^{1/4}
+ \le \left(\frac{V_{14}}{108\cdot14^4}\right)^{1/4}
+ <\frac{94}{100}<\left(\frac{99}{100}\right)^4 .
+\]
+For \(n=12,13\), insert \(M_n\) directly in \eqref{eq:wang}; raising to the fourth power and using \(157/50<\pi<22/7\) gives
+\[
+ \frac{D_n^2}{M_n^4}<\frac9{10}<
+ \left(1-\frac{235298}{9140625}\right)^4 .
+\]
+These are rational comparisons after using the half-integer Gamma recurrence. The tail bounds just obtained finish the proof.
+\end{proof}
+\paragraph{The four certified degrees \(8\le n\le11\).}
+Here a slightly sharper angular estimate lets us move the tail cutoff to \(v=5/2\). Let \(b=9/10\). The Taylor coefficients of \((1+z)^{1/2}\) and Parseval give \(H(x)-1\ge x^2/4+x^4/64\) for \(0\le x<1\), and continuity gives the endpoint \(x=1\).
+Also \((F(x)-1)/x^2\) increases on \(0<x\le1\): each contributing summand \((2xC-1)_+/x^2\) increases there. For \(x>1/2\),
+\(F'(x)=(4/\pi)\sqrt{1-1/(4x^2)}\), so \(F'\ge1\) on \([b,1]\).
+Consequently \(F(b)-1\le7/16-1/10=5b^2/12\).
+For \(x\le b\), monotonicity gives \(F(x)-1\le(5/3)(H(x)-1)\). For \(b\le x\le1\), use \((F(x)-1)/x^2\le7/16<(5/3)(1/4+b^2/64)\).
+For \(x\ge1\), let \(G(x)=x-1+1/(4x)+1/(64x^3)\); symmetry gives \(H(x)-1\ge G(x)\).
+With \(u=x^{-2}\),
+\[
+ \tfrac53G'(x)\ge\tfrac53(1-19u/64)
+ \ge\tfrac{13}{10}(1-u/8)\ge F'(x).
+\]
+The middle inequality is affine in \(u\in[0,1]\). At \(x=1\), \(F(1)-1<7/16<(5/3)G(1)\), completing the bound with angular constant \(5/3\).
+
+Now \(p=e^{-5/2}<1/12\); the coefficient of \(\Delta\) in \eqref{eq:margin} becomes \(1/3-4p>0\). The tilted Gamma shape is at least 5, so
+\[
+ M_E/M_n\ge e^{-5/2}\sum_{j=0}^{4}(5/2)^j/j!
+       = (4169/384)e^{-5/2}>89/100 .
+\]
+The following exact upper bounds, rounded up to six decimal places, therefore suffice.
+\[
+\begin{array}{c|rrrr}
+ n&8&9&10&11\\ \hline
+ \text{upper bound on }D_n &2.884773&3.028601&3.164902&3.294563\\
+ M_n^2 &128/35&315\pi/256&256/63&693\pi/512
+\end{array}
+\]
+Each entry in the first row is below \(0.79M_n^2<(0.89M_n)^2\). To obtain the first row, write \(D_n=\int_0^\infty e^{-t}\abs{L_n(2t)}\dd t\). Subdivide \([0,24]\) into panels of width \(\delta=1/128\). On the \(j\)th panel expand \(L_n(2t)\) in the Bernstein basis of degree \(n\) in \((t-j\delta)/\delta\), with coefficients \(\beta_{j,r}\). Since each basis polynomial is nonnegative and has integral \(\delta/(n+1)\), the panel contributes at most \(e^{-j\delta}\delta\sum_r\abs{\beta_{j,r}}/(n+1)\). The contribution beyond 24 is at most \(e^{-24}\sum_{r=0}^n\abs{[L_n(2\,\cdot)]^{(r)}(24)}\), by Taylor's formula. Rational upper bounds for the exponential weights are propagated with the multiplier \((1+\delta+\delta^2/2)^{-1}\) and upward rounding. The ancillary script \lean{certificates.py} implements these steps in exact rational arithmetic.
+
+Equation~\eqref{eq:margin} proves strictness for every \(t>0\). Together with Section~\ref{sec:one}, convexity for mixtures (Section~\ref{sec:mixtures}) and covariance under a common displacement, this proves Theorem~\ref{th:sectors} in these degrees. Appendix~\ref{sec:low} supplies the remaining six.
+
+\section{A local sharp inequality under an exponential moment}\label{sec:local}
+Let \(N\) be the photon-number operator and \(T(\rho)=\sup_{\beta\in\C}\langle\beta|\rho|\beta\rangle\), using the optical amplitude \(\beta=(q+\ii p)/\sqrt2\). Let \(s_*>1/2\) be the root of \(e^{2s_*-1}=4s_*\); numerically \(s_*=1.33917\ldots\).
+
+\begin{thm}\label{th:local}
+Fix \(s>s_*\) and \(M<\infty\). On the class
+\(\tr(\rho e^{2sN})\le M^2\), there is an \(\epsilon(s,M)>0\) such that \(1-T(\rho)<\epsilon(s,M)\) implies \(\norm{W_\rho}_1\le\B(\rho)\), with equality exactly for coherent states. For each \(2<p<e^{2s-1}/(2s)\),
+\[
+ \norm{W_\rho}_1-1=O_{s,M,p}\big((1-T(\rho))^{p/2}\big)
+ \qquad\text{as }T(\rho)\to1.
+\]
+\end{thm}
+\begin{proof}
+Purify \(\rho\) to a vector \(\Psi\) with an arbitrary spectator Hilbert space \(\mathcal K\), writing \(N\) for \(N\otimes I\). Its \(\mathcal K\)-valued Bargmann representative \(G(z)=\sum_j v_j z^j/\sqrt{j!}\) satisfies
+\(\norm{G(z)}\le M\exp(e^{-2s}\abs z^2/2)\) by Cauchy--Schwarz. Thus the coherent overlap decays at infinity, the supremum \(T\) is attained, and for \(T\ge1/2\) each maximizing \(\beta\) lies in a fixed bounded disk.
+
+Displace a maximizing vector to the vacuum. For every \(s'<s\) the displaced vector \(\Psi_d\) obeys \(\norm{e^{s'N}\Psi_d}\le C_{s,s',M}\): its Bargmann function is the translate of \(G\) times an exponential linear in \(z\). In the squared Fock norm of that function evaluated at \(e^{s'}z\), the integrand is bounded by a constant times \(\exp(-(1-e^{2(s'-s)})\abs z^2+C\abs z)\). The constants are uniform on the bounded disk of possible displacements. Write \(\Psi_d=\ket0\otimes b+g\), where \(g\perp\ket0\otimes\mathcal K\), \(\norm b^2=T\), and \(t=\norm g=\sqrt{1-T}\).
+For \(0<\theta<1\), set \(\tau=\theta s'\), \(a=1-\theta\), \(r=e^{-2\tau}\). Interpolating the squared photon-number coefficients by H\"older gives \(\norm{e^{\tau N}g}\le C t^a\).
+
+In optical displacement coordinates put \(w=2\beta\), \(X=\abs w^2/2\), and \(K(w)=\langle\Psi_d,(D(w)\Pi\otimes I)\Psi_d\rangle\), where \(D(w)\) here denotes displacement by the optical amplitude \(w\). Then \(\norm W_1=\int \abs{K(w)}\dd^2w/(2\pi)\). The vacuum term is \(T e^{-X}\). The vacuum--excitation cross terms are bounded in absolute value by \(C t^a e^{-(1-r)X}\), using
+\(\abs{\langle0|D(w)\Pi|j\rangle}=e^{-X}\abs w^j/\sqrt{j!}\) and Cauchy--Schwarz. For the quadratic term use
+\begin{equation}\label{eq:thermal}
+ \norm{e^{-\tau N}D(w)\Pi e^{-\tau N}}_{\mathrm{HS}}^2
+ =\frac{1}{1-r^2}\exp\!\left(-\frac{1-r}{1+r}\abs w^2\right).
+\end{equation}
+Indeed the left side is \(\tr(r^ND(w)r^ND(-w))\). The normalized thermal state \((1-r)r^N\) is a Gaussian mixture of coherent states: angular integration makes it diagonal and the radial Gamma integrals give the weights \((1-r)r^j\). Two independent coherent amplitudes in this mixture have difference distributed as a circular complex Gaussian of variance \(2r/(1-r)\). Averaging their displaced overlap squared \(e^{-\abs{u-v-w}^2}\) gives \eqref{eq:thermal}. The quadratic term equals \(\langle e^{\tau N}g,(e^{-\tau N}D(w)\Pi e^{-\tau N}\otimes I)e^{\tau N}g\rangle\). The operator norm of \(B\otimes I_{\mathcal K}\) equals that of \(B\), and the operator norm is at most the Hilbert--Schmidt norm, so the quadratic term is bounded by the square root of \eqref{eq:thermal} times \(\norm{e^{\tau N}g}^2\). With \(\lambda=(1-r)/(1+r)\) this yields
+\[
+ \abs{K(w)-Te^{-X}}\le C\big(t^a e^{-(1-r)X}+t^{2a}e^{-\lambda X}\big).
+\]
+Choose \(p<a/r\). Where \(X\le p\log(1/t)\), division by \(e^{-X}\) bounds the error by \(C(t^{a-rp}+t^{2a-(1-\lambda)p})\), which vanishes uniformly. Hence \(K\ge0\) there for small \(t\). Radial integration of the error outside this disk bounds the negative mass by
+\(C[t^{a+(1-r)p}/(1-r)+t^{2a+\lambda p}/\lambda]=O(t^p)\).
+The Wigner function is integrable by these bounds, and its signed integral is one (equivalently, apply Gaussian regularization to the Wigner marginal). Therefore \(\norm W_1-1=O(t^p)\).
+The maximum of \((1-\theta)e^{2s'\theta}\) is \(e^{2s'-1}/(2s')\) for \(s'>1/2\). Choosing \(s'<s\) sufficiently close to \(s\) yields each exponent in the theorem; the condition \(s>s_*\) is exactly \(e^{2s-1}/(2s)>2\).
+
+Finally, Frank, Nicola and Tilli \cite[proof of Theorem 3, (35)--(36)]{fnt} control \(1-T\) by the generalized Wehrl deficit for \(\Phi(x)=-\sqrt{x}\). In our units the deficit is \(2(\sqrt{\B(\rho)}-1)\). Thus \(\B(\rho)-1\ge c(1-T)=ct^2\). For \(t>0\) and \(p>2\), this dominates \(O(t^p)\). If \(T=1\), positivity and trace one force \(\rho\) to be the maximizing coherent projector, which attains equality.
+\end{proof}
+
+\parthead{Part II. Several modes}
+
+\section{Counterexamples from two squeezed products}\label{sec:two}
+The weaker multimode bound \(\norm{W_\rho}_1\le2^d\B_d(\rho)\) asked about in \cite{gagatsos} is \eqref{eq:cos} with \(\abs{\cos\Theta}\le1\), extended to mixed states by Section~\ref{sec:mixtures}. Theorem~\ref{th:universal} improves its constant by the factor \(2/\pi+O(4^{-d})\). In this part we show that the sharp bound fails for \(d\ge3\).
+
+\begin{lem}\label{lem:altharm}
+Let \(X\) be a real random variable such that \(\E\cos(2jX)\) is nonnegative and nonincreasing in \(j\ge1\). Then \(\E\abs{\cos X}\ge2/\pi\).
+\end{lem}
+\begin{proof}
+Take expectations termwise in \eqref{eq:fouriercos}. The series \(\sum_j(-1)^{j+1}\E\cos(2jX)/(4j^2-1)\) alternates with nonincreasing nonnegative terms, so its sum is nonnegative.
+\end{proof}
+
+For \(s>0\) let \(\chi=(s^2+s^{-2})/2\) and \(b=(s^{-2}-s^2)/\chi\). Completing the square in the one-dimensional integral gives
+\begin{equation}\label{eq:cross}
+ W(g_s,g_{1/s})(q,p)=\frac{e^{-(q^2+p^2)/\chi}}{\pi\sqrt{\chi}}\,
+                   e^{\ii b qp}.
+\end{equation}
+The diagonal Wigner functions are positive with unit mass, and the envelope in \eqref{eq:cross} has integral \(\sqrt\chi\). The coherent amplitude of \(g_s\) has modulus
+\begin{equation}\label{eq:amps}
+ \abs{A_{g_s}(q,p)}=\Bigl(\frac{2s}{1+s^2}\Bigr)^{1/2}\exp\Bigl(-\frac{q^2+s^2p^2}{2(1+s^2)}\Bigr),
+ \qquad \int_{\R^2}\abs{A_{g_s}}=2\pi\sqrt{2(s+s^{-1})} .
+\end{equation}
+For \(F_s=g_s^{\otimes d}+g_{1/s}^{\otimes d}\), tensor factorization and the triangle inequality on the coherent amplitudes imply
+\begin{equation}\label{eq:upper}
+ \B_d(F_s)\le 4\left(\frac{s+s^{-1}}{2}\right)^d.
+\end{equation}
+The factor \(4\) accounts for the sum of the two amplitude norms before squaring.
+
+The cross term in \(W_{F_s}\) is twice the real part of the \(d\)-fold product of the kernels \eqref{eq:cross}. Divide its unsigned envelope by \(\chi^{d/2}\), so that the resulting measure is a Gaussian probability. Its coordinates \(q_j,p_j\) are independent real Gaussians of variance \(\chi/2\). Put \(X=b\sum_j q_jp_j\). A one-dimensional Gaussian Fourier integral, applied first in \(p_j\), gives
+\begin{equation}\label{eq:phaselaw}
+ \E\cos(kX)=\big(1+k^2 b^2\chi^2/4\big)^{-d/2}.
+\end{equation}
+This is positive and decreasing in \(k\), so Lemma~\ref{lem:altharm} applies. The integrated absolute real part of the cross kernel is \(\chi^{d/2}\E\abs{\cos X}\ge(2/\pi)\chi^{d/2}\). The reverse triangle inequality and the unit masses of the two diagonal terms give
+\begin{equation}\label{eq:lower}
+ \norm{W_{F_s}}_1\ge \frac4\pi\chi^{d/2}-2 .
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{th:counter} for \(d\ge4\)]
+Take \(s=8\), so \(\chi=4097/128\) and \((s+s^{-1})/2=65/16\). Since \(4/\pi>9/8\), at \(d=4\) the lower bound \eqref{eq:lower} exceeds the upper bound \eqref{eq:upper} by more than
+\[
+ \frac98\Bigl(\frac{4097}{128}\Bigr)^2-2-4\Bigl(\frac{65}{16}\Bigr)^4=\frac{8001537}{131072}>0 .
+\]
+The quotient of the bounds \eqref{eq:lower} and \eqref{eq:upper} is \(1.19542\ldots\). Since \(\sqrt\chi>(s+s^{-1})/2>1\), the strict comparison persists by induction on \(d\): multiplying \(\tfrac4\pi\chi^{d/2}>4c^d+2\), \(c=(s+s^{-1})/2\), by \(\sqrt\chi\) gives \(\tfrac4\pi\chi^{(d+1)/2}-2>4c^{d+1}\). Normalizing \(F_8\) preserves the quotient.
+\end{proof}
+
+\begin{rem}\label{rem:leanminorant}
+The Lean proof uses instead the elementary minorant
+\(\abs{\cos x}\ge(9+8\cos2x-\cos4x)/16\), whose difference is \(u(1-u)^2(u+2)/2\) with \(u=\abs{\cos x}\). Together with \(0\le\E\cos4X\le\E\cos2X\), it gives \(\norm{W_{F_s}}_1\ge\tfrac98\chi^{d/2}-2\). This yields the displayed rational gap and the quotient \(1.0560\ldots\) at \(s=8\), \(d=4\). Numerical integration of the exact objectives at \(d=4\) gives the ratios \(1.047\), \(1.200\) and \(1.254\) at \(s=4,8,16\).
+\end{rem}
+
+\begin{prop}\label{prop:twogauss}
+For fixed \(d\), \(\norm{W_{F_s}}_1/\B_d(F_s)\to2^{d/2}/\pi\) as \(s\to\infty\). In particular \(c_d\ge2^{d/2}/\pi\).
+\end{prop}
+\begin{proof}
+By \eqref{eq:amps}, \(\sqrt{\abs{A_{g_s}}\abs{A_{g_{1/s}}}}=(2s/(1+s^2))^{1/2}e^{-(q^2+p^2)/4}\), whose integral is the fraction \(2/(s+s^{-1})\) of \(\int\abs{A_{g_s}}\). The inequality \(\abs{a+b}\ge\abs a+\abs b-2\sqrt{\abs a\abs b}\) and tensorization give
+\(\B_d(F_s)\ge4c^d\bigl(1-(2/(s+s^{-1}))^d\bigr)^2\) with \(c=(s+s^{-1})/2\). On the Wigner side, \(\abs{\norm{W_{F_s}}_1-2\chi^{d/2}\E\abs{\cos X}}\le2\). By \eqref{eq:phaselaw}, each harmonic \(\E\cos(2jX)\) tends to zero, since \(b\chi=s^{-2}-s^2\). Dominated convergence in \eqref{eq:fouriercos} gives \(\E\abs{\cos X}\to2/\pi\). Finally \(\chi/c^2\to2\).
+\end{proof}
+Thus the two-Gaussian family violates the sharp bound for large \(s\) exactly when \(2^{d/2}>\pi\), that is, for \(d\ge4\). For \(d=3\) the limit is \(2^{3/2}/\pi=0.9003\). Numerically the ratio at \(d=3\) equals \(0.848\), \(0.831\), \(0.871\) and \(0.891\) at \(s=2,4,8,16\). Three modes therefore require the construction of Section~\ref{sec:three}.
+
+\begin{cor}\label{cor:low}
+For every \(d\ge4\) there are normalized pure states that violate the sharp bound, converge in \(L^2\) to the vacuum, and have mean total photon number tending to zero. Along such a sequence the Wigner \(L^1\) norm can tend to infinity.
+\end{cor}
+\begin{proof}
+Let \(N\) be the total number operator and take \(v+tF_s\) with \(t=s^{-\lambda/2}\) and \(2<\lambda<d\). The wave functions have norms tending to one. Since \(N v=0\) and \(\langle g_s^{\otimes d},N g_s^{\otimes d}\rangle=d(s-s^{-1})^2/4\), the mean photon number is \(O(s^{2-\lambda})\). By Lemma~\ref{lem:vacuumcross}(a), \(\norm{W(F_s,v)}_1=\sqrt{\B_d(F_s)}\). Therefore
+\[
+ \norm{W_{v+tF_s}}_1\ge t^2\norm{W_{F_s}}_1-1-2t\sqrt{\B_d(F_s)},
+ \qquad \B_d(v+tF_s)\le (1+t\sqrt{\B_d(F_s)})^2 .
+\]
+Use \eqref{eq:upper} and \eqref{eq:lower}. The leading lower and upper bounds have order \(s^{d-\lambda}\); their coefficient ratio tends to \(2^{d/2}/\pi\ge4/\pi\). The error terms have lower order since \(d>\lambda\).
+\end{proof}
+Along these sequences \(\B_d\to\infty\): they approach the vacuum in \(L^2\) and in energy, but not in the \(M^1\) norm. Remark~\ref{rem:local} returns to this point.
+
+\section{A three-mode construction}\label{sec:three}
+\begin{lem}[Decoupling]\label{lem:decouple}
+Take Schwartz profiles \(u_0,\ldots,u_{m-1}\) on \(\R^d\), let \(a_j=3^j e_1\), and put \(f_R(x)=\sum_j u_j(x-Ra_j)\). Then, as \(R\to\infty\),
+\begin{align}
+ \sqrt{\B_d(f_R)}&\longrightarrow\sum_j\sqrt{\B_d(u_j)},\label{eq:qsep}\\
+ \norm{W_{f_R}}_1&\longrightarrow
+  \sum_j\norm{W_{u_j}}_1+\frac4\pi\sum_{i<j}\norm{W(u_i,u_j)}_1.\label{eq:wsep}
+\end{align}
+\end{lem}
+\begin{proof}
+For \eqref{eq:qsep}, translation of a wave function by \(Ra_j\) translates its coherent amplitude by \((Ra_j,0)\) up to a unimodular factor. Given \(\epsilon>0\), choose a compact set outside which each \(\abs{A_{u_j}}\) has integral below \(\epsilon\). For large \(R\) the translated compact sets are disjoint. The \(L^1\) norm of the sum then differs from the sum of the \(L^1\) norms by at most \(2m\epsilon\).
+
+For \eqref{eq:wsep}, write \(W_{f_R}=\sum_{i,j}W(u_i^R,u_j^R)\) with \(u_j^R=u_j(\cdot-Ra_j)\). A translation of the lag variable gives
+\[
+ W(u_i^R,u_j^R)(q,p)
+ =e^{-\ii R p\cdot(a_i-a_j)}
+     W(u_i,u_j)\big(q-R(a_i+a_j)/2,p\big).
+\]
+All unordered sums \(a_i+a_j\), including doubled centers, are distinct by base-three digits. Since \(W(u_j^R,u_i^R)=\overline{W(u_i^R,u_j^R)}\), the pair \(\{i,j\}\), \(i<j\), contributes \(2\Rea W(u_i^R,u_j^R)\). Truncating every term to a compact set at \(L^1\) cost \(\epsilon\), the diagonal terms and the paired cross terms have disjoint supports for large \(R\). It remains to show that for integrable \(H\) and nonzero \(v\in\R^{2d}\),
+\[
+ \int\abs{\Rea(e^{\ii R v\cdot x}H(x))}\dd x\ \longrightarrow\ \frac2\pi\int \abs{H(x)}\dd x .
+\]
+Write the integrand as \(\abs H\,\abs{\cos(Rv\cdot x+\arg H)}\) and expand by \eqref{eq:fouriercos}. For every nonconstant harmonic, the Riemann--Lebesgue lemma applies to \(\abs H e^{2\ii k\arg H}\). Dominated convergence over \(k\) completes the proof, including the factor two from pairing conjugate components.
+\end{proof}
+The interference average for separated pairs on finite-measure observation regions also appears in work of Stra, Svela and Trapasso \cite[Theorem~3.1]{sst}.
+
+\begin{lem}[Gaussian overlaps]\label{lem:overlap}
+For two normalized centered pure Gaussians \(g,h\) on \(\R^d\),
+\begin{equation}\label{eq:overlap}
+ \norm{W(g,h)}_1=\abs{\langle g,h\rangle}^{-1},\qquad
+ \sqrt{\B_d(g)}=\abs{\langle v,g\rangle}^{-1}.
+\end{equation}
+\end{lem}
+\begin{proof}
+The cross kernel \(W(g,h)\) is the exponential of a quadratic polynomial and is even, because \(g\) and \(h\) are even. Since it is square integrable, its modulus is a centered Gaussian \(C e^{-\mathcal Q(r)}\) with \(\mathcal Q\) positive definite. At the origin \(C=\pi^{-d}\abs{\langle g,h\rangle}\). Moyal's identity gives \(\int \abs{W(g,h)}^2=(2\pi)^{-d}\). Rescaling the \(2d\) real variables by \(\sqrt2\) yields \(\int \abs{W}=2^d\int\abs W^2/C\), which is the first identity. The second follows from the first and Lemma~\ref{lem:vacuumcross}(a).
+\end{proof}
+Similar computations of \(M^1\) norms of Gaussians appear in the time-frequency literature \cite{groechenig,jakobsen}; we include the short proof for completeness.
+
+For \(\abs\zeta<1\) write \(A_\zeta=(1-\zeta)/(1+\zeta)\). We fix the wave-function phase of the squeezed vacuum in disk coordinates by setting
+\[
+ \varphi_\zeta(x)=\bigl(\Rea A_\zeta/\pi\bigr)^{1/4}
+                         \exp(-A_\zeta x^2/2),
+\]
+so that \(\varphi_0\) is the one-mode vacuum. Its normalized Bargmann function equals \((1-\abs\zeta^2)^{1/4}e^{\zeta z^2/2}\) up to a constant of modulus one. Its scalar product with \(\varphi_\eta\) has modulus
+\[
+ \frac{(1-\abs\zeta^2)^{1/4}(1-\abs\eta^2)^{1/4}}{\abs{1-\bar\zeta\eta}^{1/2}},
+\]
+by the binomial series. Take \(m=12\), \(d=3\), \(\zeta_j=t e^{2\pi\ii j/12}\), and \(u_j=\varphi_{\zeta_j}^{\otimes3}\). They have the common value \(B_*=\B_3(u_j)=(1-t^2)^{-3/2}\). By \eqref{eq:overlap} the cross norms equal \(B_*\abs{1-\overline{\zeta_i}\zeta_j}^{3/2}\). Substitution into \eqref{eq:qsep}--\eqref{eq:wsep} gives
+\begin{equation}\label{eq:twelve}
+ \lim_{R\to\infty}\frac{\norm{W_{f_R}}_1}{\B_3(f_R)}
+ =\frac{1}{12B_*}+\frac{2}{12\pi}\sum_{j=1}^{11}
+                   \abs{1-t^2 e^{2\pi\ii j/12}}^{3/2}.
+\end{equation}
+Use \(\abs{1-t^2 e^{\ii\theta}}\ge 2t\abs{\sin(\theta/2)}\). The finite comparison
+\begin{equation}\label{eq:12}
+ \frac{2}{12\pi}\sum_{j=1}^{11}(2\sin(\pi j/12))^{3/2}>\frac{1251}{1250}
+\end{equation}
+uses only tabulated angles. For \(j=1,\ldots,6\), respective lower bounds for the summands are
+\(3723,10000,16817,22794,26849,28284\), all divided by \(10000\). They follow by squaring nonnegative radicals and comparing integers. By symmetry their contribution is at least \(188650/10000\) in the full sum. Combining this with \(\pi<3.1416\) proves \eqref{eq:12}.
+For example, choose \(t=999999/1000001\). Since \(t^{3/2}>t^2\) and \(t^2\cdot1251/1250>1\), the limiting ratio is strictly greater than one. A sufficiently large finite \(R\) now gives a three-mode Schwartz counterexample, which completes the proof of Theorem~\ref{th:counter}. Its norm is nonzero, and both objectives scale equally under normalization.
+
+\paragraph{An explicit finite separation.}
+The preceding limit already yields existence. We give a quantitative choice that also controls energy. Write \(s=1000\), \(t=(s^2-1)/(s^2+1)\), \(R=512s\), and use coefficient \(+1\) on each packet. The optical quadrature covariance of a squeezed vacuum at this radius has eigenvalues \(s^2/2\) and \(s^{-2}/2\). In particular each component has position variance at most \(s^2/2\) in coordinate one.
+
+Write \(D_{ij}=\norm{W(u_i,u_j)}_1\), and let \(H_{ij}\) denote the corresponding cross kernel after the two translations. For \(\abs{H_{ij}}^2\) divided by its integral, the first position coordinate has the law of the midpoint of independent positions from \(\abs{u_i}^2\) and \(\abs{u_j}^2\), with the prescribed centers added. This follows by Plancherel in momentum and the change from midpoint and lag to two endpoints. The variance is at most \(s^2/4\). Passing from a Gaussian squared to its first power doubles its covariance. It follows that the strip of half-width \(R/4\) about the first coordinate of its midpoint contains at least \((1-\delta)D_{ij}\) of the envelope, where \(\delta=8/512^2\), by Chebyshev's inequality. These strips are pairwise disjoint up to their boundaries.
+
+We also need a uniform lower estimate for the real part of a translated cross kernel. Under its normalized Gaussian envelope the phase has the form \(X^T\mathsf CX+\ell^TX+c\), with \(X\) standard normal and \(\mathsf C\) real symmetric. Translation can change \(\ell,c\); \(\mathsf C\) is unchanged. For any harmonic \(k\ge1\), Gaussian integration gives
+\begin{align*}
+ \left\lvert\E e^{\ii k(X^T\mathsf CX+\ell^TX+c)}\right\rvert
+ &=\det(I+4k^2\mathsf C^2)^{-1/4}
+ \exp\!\left(-\tfrac12 k^2\ell^T(I+4k^2\mathsf C^2)^{-1}\ell\right)\\
+ &\le \det(I+4\mathsf C^2)^{-1/4}=D_{ij}^{-2}.
+\end{align*}
+The last equality uses the centered cross kernel, for which \(\ell=0\) by evenness: its signed complex integral is the scalar product and its absolute integral is the inverse of the scalar product modulus. The sum of the absolute nonconstant cosine coefficients of \(\abs{\cos}\) is \(2/\pi\). We obtain
+\[
+ \int\abs{\Rea H_{ij}}\ge(2/\pi)(D_{ij}-D_{ij}^{-1}).
+\]
+Now apply the reverse triangle inequality on the union of the strips. Cutting a main pair to its strip costs at most \(2\delta D_{ij}\); the total cost of that pair in the other strips is also at most \(2\delta D_{ij}\). The diagonal terms have total mass 12. Consequently
+\[
+ \norm{W_{f_R}}_1\ge(4/\pi-4\delta)\sum_{i<j}D_{ij}
+                    -(4/\pi)\sum_{i<j}D_{ij}^{-1}-12 .
+\]
+The amplitude triangle inequality gives \(\B_3(f_R)\le144B_*\).
+Dividing the lower bound by this upper bound and using \eqref{eq:12} and \(D_{ij}\ge1\), we get at least
+\[
+ (1-\pi\delta)t^{3/2}\frac{1251}{1250}
+          -\frac{264/\pi+12}{144B_*}>1+\frac1{2000}.
+\]
+For the final rational comparison one can use \(3<\pi<4\),
+\(t>99999/100000\), \(t^{3/2}\ge t^2\) and \(B_*>10^6\). This proves strict violation by the specified finite state with all phases fixed.
+
+The same comparison holds uniformly for \(s\ge1000\) with \(R=512s\). In this case \(B_*=[(s+s^{-1})/2]^3\). The norm of the unnormalized sum is at most 12, and its photon-number quadratic form is \(O(s^2)\), by the triangle inequality for \(N^{1/2}\) and the finite position shifts of size \(O(s)\). Add \(s^{-5/4}f_R\) to the vacuum and normalize. The proof of Corollary~\ref{cor:low}, with \(144B_*\) as the upper bound for \(\B_3(f_R)\), then gives its conclusion also for \(d=3\).
+
+\begin{rem}[Why the packet mechanism stops at three modes]\label{rem:bjorck}
+Take \(m\) squeezed vacua \(\varphi_{\zeta_j}^{\otimes d}\) with \(\abs{\zeta_j}=t\) and nonnegative weights \(w_j\), separated as in Lemma~\ref{lem:decouple}. By Lemmas~\ref{lem:decouple} and \ref{lem:overlap}, the limiting ratio is
+\[
+ \frac{\sum_jw_j^2+(4/\pi)\sum_{i<j}w_iw_jD_{ij}}{B_*\bigl(\sum_jw_j\bigr)^2},\qquad
+ \frac{D_{ij}}{B_*}=\abs{1-t^2e^{\ii(\theta_j-\theta_i)}}^{d/2},
+\]
+where \(\zeta_j=te^{\ii\theta_j}\) and \(B_*=(1-t^2)^{-d/2}\). As \(t\to1\) it tends to
+\[
+ \frac2\pi\iint\abs{x-y}^{d/2}\dd\mu(x)\dd\mu(y),\qquad \mu=\sum_jw_j\delta_{e^{\ii\theta_j}}\Big/\sum_jw_j ,
+\]
+a probability measure on the unit circle. For \(0<\alpha<2\) the maximizing measure of \(\iint\abs{x-y}^\alpha\dd\mu\dd\mu\) is unique \cite{bjorck}, hence uniform on the circle. For \(\alpha=2\) the energy is \(2-2\abs{\int x\dd\mu}^2\). For \(\alpha>2\) the maximizers are two antipodal point masses \cite{bjorck}. With \(\alpha=d/2\), the maximal limiting ratios are \(0.6867\) for \(d=1\), \(8/\pi^2=0.8106\) for \(d=2\), \(1.001904\) for \(d=3\), and \(2^{d/2}/\pi\) for \(d\ge4\). For \(d\ge4\) this is Proposition~\ref{prop:twogauss}. Equally spaced packets in three modes give \((2/(m\pi))\sum_{k=1}^{m-1}(2\sin(\pi k/m))^{3/2}\). This equals \(0.99979\) for \(m=9\), \(1.00028\) for \(m=10\) and \(1.00088\) for \(m=12\), so at least ten equally spaced packets are needed. For \(d\le2\) the limit stays below one. A numerical search over finite squeezing and weights in one and two modes found no ratio above one. One- or two-mode counterexamples, if they exist, need a different mechanism.
+\end{rem}
+
+\section{Optimal constants and fixed Husimi area}\label{sec:area}
+\begin{proof}[Proof of Theorem~\ref{th:constants}]
+By Section~\ref{sec:mixtures}, mixed states give no larger ratio than pure states. For pure states, \(W_{f\otimes g}=W_f\otimes W_g\) and \(A_{f\otimes g}=A_f\otimes A_g\), so both \(\norm{W}_1\) and \(\B\) are multiplicative under tensor products. Hence \(c_{d+d'}\ge c_dc_{d'}\). The vacuum gives \(c_d\ge1\), Proposition~\ref{prop:twogauss} gives \(c_d\ge2^{d/2}/\pi\), and Theorem~\ref{th:universal} gives the upper bound. For \(d=3\), the equally spaced limits in Remark~\ref{rem:bjorck} are Riemann sums converging to \(\frac2\pi\cdot\frac1{2\pi}\int_0^{2\pi}(2\sin(\theta/2))^{3/2}\dd\theta=1.001904\ldots\). Each of them is a limit of ratios of actual states, so \(c_3\ge1.0019\).
+Since \(2^{d+1}/\pi+\kappa_d\le2^d(2/\pi+2^{1-2d}/\pi)\le2^d\), the sequence \(\log c_d\) is superadditive with \(0\le\log c_d\le d\log2\). Fekete's lemma gives \(\lim d^{-1}\log c_d=\sup_d d^{-1}\log c_d\). The lower bound \(c_d\ge2^{d/2}/\pi\) shows that this limit is at least \(\log\sqrt2\).
+\end{proof}
+
+A single strict violation can be amplified. In the next statement the number of modes varies. This matters because the weak inequality bounds the Wigner norm at fixed dimension and fixed Husimi area.
+
+\begin{cor}\label{cor:amplify}
+Fix \(\beta>1\). For every sufficiently large \(d\) there is a normalized pure Schwartz state \(\psi_d\) on \(d\) modes such that
+\[
+ \B_d(\psi_d)=\beta,\qquad
+ \norm{W_{\psi_d}}_1\longrightarrow\infty,\qquad
+ \norm{\psi_d-v_d}_2\longrightarrow0,\qquad
+ \langle\psi_d,N_d\psi_d\rangle\longrightarrow0 .
+\]
+Here \(v_d\) is the vacuum and \(N_d\) the total number operator in \(d\) modes. One may instead prescribe \(\B_d(\psi_d)=1+1/d\). In particular, no function of the Husimi area alone bounds the Wigner norm in all dimensions.
+\end{cor}
+\begin{proof}
+Fix \(s=8\), so \(\sqrt\chi=5.6575\ldots\) and \(c=(s+s^{-1})/2=65/16\). Let \(f_d=F_s/\norm{F_s}_2\) in \(d\) modes, where \(\norm{F_s}_2^2=2+2\chi^{-d/2}\in(2,4]\). Put \(w_d=\norm{W_{f_d}}_1\) and \(S_d=\sqrt{\B_d(f_d)}\). By \eqref{eq:lower} and \eqref{eq:upper},
+\[
+ w_d\ge\tfrac14\bigl(\tfrac98\chi^{d/2}-2\bigr),\qquad S_d^2\le2c^d .
+\]
+The weak bound gives \(S_d^2\ge2^{-d}w_d\to\infty\), because \(\sqrt\chi>2\). Also \(w_d/S_d^2\to\infty\), because \(\sqrt\chi/c=1.3926\ldots>1\).
+
+For \(0\le t<1\) set \(u_d(t)=v_d+tf_d\). The direct and reverse triangle inequalities give
+\[
+ 1-t\le\norm{u_d(t)}_2\le1+t,\qquad
+ \abs{1-tS_d}\le\sqrt{\B_d(u_d(t))}\le1+tS_d .
+\]
+The coherent-amplitude \(L^1\) norm is continuous in \(t\). Let \(\beta_d=\beta\), or \(\beta_d=1+1/d\), and set \(T_d=(2+\sqrt{\beta_d})/S_d\). For large \(d\), \(T_d<1/\sqrt{\beta_d}\). At \(t=0\) the normalized square-root area equals one. At \(T_d\) it is at least \((1+\sqrt{\beta_d})/(1+T_d)>\sqrt{\beta_d}\). Hence some \(0<t_d<T_d\) gives exactly the required area after normalization. The upper triangle bound also implies \(t_d\ge(\sqrt{\beta_d}-1)/(S_d+\sqrt{\beta_d})\).
+
+By Lemma~\ref{lem:vacuumcross}(a),
+\[
+ \norm{W_{u_d(t_d)}}_1\ge t_d^2w_d-1-2t_d S_d .
+\]
+The final term is bounded by \(2(2+\sqrt{\beta_d})\). The first is at least a positive constant times \((\sqrt{\beta_d}-1)^2w_d/S_d^2\), which tends to infinity even when \(\sqrt{\beta_d}-1\sim1/(2d)\), since \(w_d/S_d^2\) grows exponentially. The norms of \(u_d(t_d)\) tend to one and their distances from \(v_d\) equal \(t_d\le T_d\to0\). Finally, the vacuum lies in the kernel of \(N_d\), and \(\langle a+b,N(a+b)\rangle\le2\langle a,Na\rangle+2\langle b,Nb\rangle\). Hence
+\[
+ \langle u_d(t_d),N_du_d(t_d)\rangle=t_d^2\langle f_d,N_df_d\rangle\le T_d^2\,\frac{d(s-s^{-1})^2}{2}
+ =O\bigl(d\,(2/\sqrt\chi)^d\bigr)\to0,
+\]
+using \(T_d^2\le(2+\sqrt{\beta_d})^22^d/w_d\). This proves all assertions for the normalized states \(\psi_d=u_d(t_d)/\norm{u_d(t_d)}_2\).
+\end{proof}
+
+\begin{rem}[Local maximality]\label{rem:local}
+The sequences of Corollary~\ref{cor:low} approach the vacuum in \(L^2\) and in energy, but their Husimi areas diverge. Those of Corollary~\ref{cor:amplify} have fixed area, but their dimension grows. Neither excludes that, in a fixed dimension \(d\ge3\), the vacuum is a local maximizer of \(\norm{W}_1/\B_d\) in the \(M^1\) topology. Since \(\norm{W_f-W_g}_1\le2^d\sqrt{\B_d(f-g)}\bigl(\sqrt{\B_d(f)}+\sqrt{\B_d(g)}\bigr)\) by Lemma~\ref{lem:vacuumcross}(b), the ratio is continuous in that topology. Whether violations exist with \(\B_d\) arbitrarily close to one in a fixed dimension \(d\ge3\) is open.
+\end{rem}
+
+\section{The critical exponential photon moment}\label{sec:threshold}
+Let \(N_d=\sum_{j=1}^d a_j^*a_j\) denote the total photon-number operator. The exact-area phenomenon persists under an exponential energy constraint, up to a sharp threshold.
+
+\begin{thm}\label{th:number}
+For \(0<\sigma<\log 2\) and any fixed \(\beta>1\) there are normalized pure states with finite photon-number support, in increasing dimension, such that
+\[
+ \B_d(\psi_d)=\beta,\qquad \norm{W_{\psi_d}}_1\to\infty,\qquad
+ \langle\psi_d,e^{\sigma N_d}\psi_d\rangle\to1.
+\]
+One may also prescribe \(1+1/d\) in place of \(\beta\). Conversely, for every \(d\) and density operator \(\rho\),
+\begin{equation}\label{eq:energycap}
+ \max\{\B_d(\rho),\,\norm{W_\rho}_1\}\le \tr(2^{N_d}\rho).
+\end{equation}
+The trace is the extended nonnegative sum \(\sum_\nu 2^{\abs\nu}\langle\nu|\rho|\nu\rangle\) in the photon basis. Hence for \(\sigma\ge\log 2\) a vanishing exponential energy excess \(\tr(e^{\sigma N_d}\rho)-1\to0\) forces the Wigner norm and the Husimi area to approach their vacuum values, uniformly in \(d\).
+\end{thm}
+
+\paragraph{The Wick symbol.}
+Let \(\gamma\) be the standard circular complex Gaussian probability measure on \(\C^d\), with density \(\pi^{-d}e^{-\abs z^2}\), and let \(Z=X+Y\) for independent \(X,Y\sim\gamma\). A vector with finite photon support has a Bargmann polynomial \(P(z)=\sum_\nu c_\nu z^\nu/\sqrt{\nu!}\), \(c_\nu=\langle\nu|f\rangle\), and \(\norm f_2^2=\int\abs P^2\dd\gamma\). In the coordinates of Proposition~\ref{prop:wehrl}, \(\abs{A_f}=e^{-\abs z^2/2}\abs{P(z)}\) and \(\dd r=2^d\dd^{2d}z\), so \(\sqrt{\B_d(f)}=\E\abs{P(Z)}\). For two polynomials define the Wick symbol
+\[
+ \Sy(P,R)(z)=\sum_\nu\frac{(-1)^{\abs\nu}}{\nu!}
+                  \partial^\nu P(z)\overline{\partial^\nu R(z)}.
+\]
+For the unnormalized coherent generators \(e^{a\cdot z}\) and \(e^{b\cdot z}\) one has \(\Sy(e^{a\cdot z},e^{b\cdot z})(w)=e^{a\cdot w+\bar b\cdot\bar w-a\cdot\bar b}\). A Gaussian integral shows that this function, multiplied by the vacuum Wigner function \(W_v(r)=\pi^{-d}e^{-\abs r^2}\) and evaluated at \(w=\sqrt2(q-\ii p)\), is the cross-Wigner function of the two coherent vectors. Both sides are entire in \((a,\bar b)\); comparing the coefficients of \(a^\mu\bar b^\nu\) gives, for polynomial vectors \(f_P,f_R\),
+\begin{equation}\label{eq:wick}
+ W(f_P,f_R)(q,p)=W_v(q,p)\,\Sy(P,R)\bigl(\sqrt2(q-\ii p)\bigr).
+\end{equation}
+For one mode and \(P=R=1+te^{\ii\phi}z^n/\sqrt{n!}\) this is the Laguerre formula of Section~\ref{sec:high}. With \(\dd r=2^{-d}\dd^{2d}w\), \eqref{eq:wick} gives \(\norm{W(f_P,f_R)}_1=\E\abs{\Sy(P,R)(Z)}\). By \eqref{eq:wick}, Moyal's identity \(\int\abs{W(f,g)}^2=(2\pi)^{-d}\norm f_2^2\norm g_2^2\) reads
+\[
+ \int \abs{\Sy(P,R)}^2\dd\gamma
+ =\int \abs{P}^2\dd\gamma\,\int \abs{R}^2\dd\gamma .
+\]
+One can also read this equality from the classical orthogonality of the complex Hermite polynomials \cite{ito}.
+
+\paragraph{Proof of \eqref{eq:energycap}.}
+The Wick symbol commutes with simultaneous translation of its two arguments: \(\Sy(P(\cdot+y),R(\cdot+y))=\Sy(P,R)(\cdot+y)\). Apply the last identity to \(P(\cdot+y),R(\cdot+y)\), and use Cauchy--Schwarz first in \(X\) and then in \(Y\):
+\[
+ \E\abs{\Sy(P,R)(Z)}\le\E_Y\bigl(\E_X\abs{P(X+Y)}^2\,\E_X\abs{R(X+Y)}^2\bigr)^{1/2}\le
+  \big(\E\abs{P(Z)}^2\,\E\abs{R(Z)}^2\big)^{1/2}.
+\]
+The squared moment is \(\E\abs{P(Z)}^2=\sum_\nu 2^{\abs\nu}\abs{c_\nu}^2=\langle f,2^{N_d}f\rangle\), since \(\E\abs{Z^\nu}^2=2^{\abs\nu}\nu!\) and distinct monomials are orthogonal under the rotation-invariant law of \(Z\). Thus \(\norm{W(f,g)}_1\le\langle f,2^{N_d}f\rangle^{1/2}\langle g,2^{N_d}g\rangle^{1/2}\) for polynomial vectors. For a general vector of finite weighted norm, the finite photon truncations converge in that norm. The polarized inequality makes their Wigner functions Cauchy in \(L^1\), and pointwise convergence by bounded displaced parity identifies the limit. The Husimi assertion is Cauchy--Schwarz applied to \(\E\abs{P(Z)}\).
+For a density operator \(\rho=\sum_kp_k\ket{\psi_k}\bra{\psi_k}\), the triangle inequality gives \(\norm{W_\rho}_1\le\sum_kp_k\langle\psi_k,2^{N_d}\psi_k\rangle\). For the Husimi area, \((2\pi)^dQ_\rho=\sum_kp_k\abs{A_{\psi_k}}^2\), so \(\sqrt{\B_d(\rho)}\) is the expectation of the \(\ell^2\) norm of the vector \((\sqrt{p_k}P_k(Z))_k\). Cauchy--Schwarz bounds it by \((\sum_kp_k\E\abs{P_k(Z)}^2)^{1/2}\). The spectral sums pass to the limit by the finite trace of the weighted positive operator and monotone convergence for the squared vector norm. If that trace is infinite the inequality is read in the extended reals. This proves \eqref{eq:energycap}.
+
+If \(\tr(e^{\sigma N_d}\rho)\to1\) with \(\sigma\ge\log2\), then \(\tr(2^{N_d}\rho)\to1\). The lower bounds \(\B_d\ge1\) from Proposition~\ref{prop:wehrl} and \(\norm{W_\rho}_1\ge\int W_\rho=1\) squeeze both objectives to one.
+
+\paragraph{Sharpness.}
+Fix \(0<\sigma<\log2\). Choose \(k\ge2\) with \(e^{\sigma k}<2^{k-1}\). In one mode put \(P_\pm=1\pm\epsilon z^k/\sqrt{k!}\), \(\xi=Z^k/\sqrt{k!}\), and \(U=(-1)^k L_k(\abs Z^2)\). Define \(m_\epsilon=\E\abs{1+\epsilon\xi}\), \(\Lambda=\norm{W(P_+,P_-)}_1\) and \(E_\sigma=1+\epsilon^2 e^{\sigma k}\).
+The angular mean gives \(\E(\Ima\xi)^2=2^{k-1}\) and \(\E U=1\). Here \(L_k(x)=\sum_{j=0}^k\binom{k}{j}(-x)^j/j!\), so \(\E\abs Z^{2j}=2^j j!\) gives the latter identity. By \eqref{eq:wick}, the physical cross integrand divided by the vacuum density is \(\Sy(P_+,P_-)(Z)=1+2\ii\epsilon\Ima\xi-\epsilon^2 U\). Hence
+\[
+ m_\epsilon=1+2^{k-2}\epsilon^2+o(\epsilon^2),\qquad
+ \Lambda=1+(2^k-1)\epsilon^2+o(\epsilon^2).
+\]
+For the first expansion use \(0\le\abs{1+u}-1-\Rea u\le \abs u^2/2\) and dominated convergence. For the second, removing \(-\epsilon^2U\) changes the modulus by at most \(\epsilon^2\abs U\), and the pointwise second-order contribution from that term tends to \(-U\). In particular \(\Lambda>m_\epsilon^2>E_\sigma\) for a sufficiently small fixed \(\epsilon>0\).
+
+Now form \(F_d=P_+^{\otimes d}+e^{\ii\theta_d}P_-^{\otimes d}\), identifying polynomials with their wave functions. Some \(\theta_d\) gives \(\norm{W_{F_d}}_1\ge (4/\pi)\Lambda^d\). Indeed, for real \(a\) the uniform phase average of \(\abs{a+2\Rea(e^{\ii\theta}c)}\) is even and convex in \(a\), so its minimum is \(4\abs c/\pi\).
+Let \(\alpha\) be the integral of \(\sqrt{p_+p_-}\) for the two probability densities obtained by normalizing the absolute one-mode coherent amplitudes of \(P_\pm\). They differ on a set of positive measure and have equal unnormalized masses by rotational symmetry; hence \(\alpha<1\). The triangle inequality and \(\abs{a+b}\ge \abs a+\abs b-2\sqrt{\abs a\abs b}\) give
+\[
+ 2m_\epsilon^d(1-\alpha^d)\le\sqrt{\B_d(F_d)}\le2m_\epsilon^d,\qquad
+ \langle F_d,e^{\sigma N_d}F_d\rangle\le4E_\sigma^d .
+\]
+Add \(tF_d\) to the vacuum. Write \(S_d=\sqrt{\B_d(F_d)}\) and \(K_d=\norm{F_d}_2\). Since \(e^{\sigma N_d}\ge I\), the preceding bound gives \(K_d\le2 E_\sigma^{d/2}\). Thus \(K_d/S_d\to0\). For \(a_d=\sqrt{\beta}\) or \(a_d=\sqrt{1+1/d}\), use continuity as in Corollary~\ref{cor:amplify}: at \(t=(a_d+2)/S_d\) the normalized square-root area is at least \((a_d+1)/(1+tK_d)>a_d\). A coefficient attaining the exact level satisfies
+\[
+ \frac{a_d-1}{S_d+a_dK_d}\le t_d\le\frac{a_d+2}{S_d}.
+\]
+The squared norm of the superposition tends to one. Its exponential energy excess has no cross term against the vacuum, since \(e^{\sigma N_d}v=v\), and is \(O((E_\sigma/m_\epsilon^2)^d)\) after normalization. Its Wigner mass before normalization is at least \(t_d^2(4/\pi)\Lambda^d-1-2t_d S_d\). The leading term grows exponentially even when \(a_d-1\) is of order \(1/d\). This proves the stated sharpness with finite photon support.
+
+\begin{rem}[Fixed dimension]\label{rem:fixedd}
+The threshold \(\log2\) concerns uniformity in \(d\). In a fixed dimension, every \(\sigma>0\) suffices: if \(\tr(e^{\sigma N_d}\rho_k)\to1\), then \(\norm{W_{\rho_k}}_1\to1\) and \(\B_d(\rho_k)\to1\). To see this, let \(m_\nu=\sqrt{\B_d(\ket\nu)}=\prod_jM_{\nu_j}\), with \(M_n=2^{n/2}\Gamma(n/2+1)/\sqrt{n!}\) as in Section~\ref{sec:high}. The duplication formula and Wendel's inequality give \(M_n^2=\sqrt\pi\,\Gamma(n/2+1)/\Gamma(n/2+1/2)\le\sqrt{\pi(n+1)/2}\). Hence \(C_{d,\sigma}=\sum_\nu e^{-\sigma\abs\nu}m_\nu^2<\infty\). Write \(\rho_{\mu\nu}=\langle\mu|\rho|\nu\rangle\), so \(\abs{\rho_{\mu\nu}}^2\le\rho_{\mu\mu}\rho_{\nu\nu}\). Put \(a=\sum_{\mu\ne0}\sqrt{\rho_{\mu\mu}}\,m_\mu\). Cauchy--Schwarz gives \(a^2\le C_{d,\sigma}(\tr(e^{\sigma N_d}\rho)-\rho_{00})\). Lemma~\ref{lem:vacuumcross}(b) gives
+\[
+ \norm{W_\rho-W_v}_1\le(1-\rho_{00})+2^d\bigl[(\sqrt{\rho_{00}}+a)^2-\rho_{00}\bigr],\qquad
+ 1\le\sqrt{\B_d(\rho)}\le\sqrt{\rho_{00}}+a .
+\]
+The second chain uses Minkowski's inequality in \(\ell^2\) for the spectral components. Finally \(\tr(e^{\sigma N_d}\rho)-1\ge(e^\sigma-1)(1-\rho_{00})\), so \(\rho_{00}\to1\) and \(a\to0\). The constant \(C_{d,\sigma}\) grows exponentially with \(d\), so this argument gives no uniformity in \(d\). For \(\sigma\ge\log2\) uniformity follows from \eqref{eq:energycap}; for \(\sigma<\log2\) it fails by Theorem~\ref{th:number}.
+\end{rem}
+
+\section{Verification, scope and open problems}\label{sec:check}
+The Lean~4 development (Lean 4.35.0 with Mathlib at the release tag v4.35.0) uses the ordinary Fourier integral for \(W\) and the normalized Gaussian window for \(Q\). The ancillary files contain the 99 source modules used here, the pinned package manifest, and a root file \lean{Campaign.lean} that imports them and prints the axioms of every entry point. Each listed declaration depends only on the standard axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}.
+
+\paragraph{One mode.}
+The pure-state version of Theorem~\ref{th:universal} for \(d=1\) verifies the physical coordinate changes and the affine and homogeneous constants. Its mixed-state endpoint accepts a countable family of \(L^2\) wave functions with total squared norm one, absorbing the mixing probabilities into the vectors. It proves pointwise absolute convergence of both phase-space series and integrability of the summed Wigner function when \(\int\sqrt Q<\infty\). Passing from an abstract positive trace-class operator to this family uses the spectral theorem. For Theorem~\ref{th:sectors} at \(n=1\), the formal statement covers arbitrary complex coefficients of \((a+bx)e^{-x^2/2}\), including the equality condition.
+
+\paragraph{Several modes.}
+The endpoint \lean{GagatsosMultimode.counterexample} constructs, for each integer \(d\ge3\), a wave function of squared \(L^2\) norm one, proves \(\abs W\) and \(\sqrt Q\) integrable, and obtains \(\B_d(f)<\norm{W_f}_1\). For \(d\ge4\), the input is the explicit centered state at width 8, with the minorant of Remark~\ref{rem:leanminorant}; the four-mode specialization also verifies \((132/125)\B_4(f)<\norm{W_f}_1\). For \(d=3\), both the ten- and twelve-packet families have a kernel-checked eventual strict gap at the disk radius \(999999/1000001\). The formal component weights \(\abs{\langle \varphi_{\zeta_j},\varphi_0\rangle}^3\) are equal across the family and cancel upon normalization. The computational separation variable is multiplied by \(\sqrt\pi\) to obtain the physical separation; this leaves the eventual statement unchanged. For the explicit separation \(R=512s\), Lean checks the final finite angular margin, and the strip estimate is proved in the text. Corollary~\ref{cor:amplify} for fixed \(\beta\) is checked by \lean{GagatsosExactAreaStates.fixed\_area}, including the distance to the vacuum and the mean total photon number. The mean number is measured by the quadratic form of the position-space annihilation operators. For Theorem~\ref{th:number}, Lean verifies the polarized Wick bound for finite Bargmann polynomials in any number of variables under the variance-two Gaussian law, the corresponding Husimi estimate, and the strict one-mode seed for every \(0<\sigma<\log2\).
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Mathematical assertion & Lean declaration\\
+\midrule
+Pure-state affine estimate, \(d=1\) & \lean{GagatsosPhysical.pure\_affine}\\
+Countable-mixture affine estimate, \(d=1\) & \lean{GagatsosPhysicalMixture.spectral\_affine}\\
+Uniform multiplier \(1.519162\), \(d=1\) & \lean{GagatsosPhysicalMixture.spectral\_universal}\\
+Radial Gaussian inequality \eqref{eq:rice} & \lean{WignerRiceComparison.rice\_strict}\\
+Vacuum--one-photon bound and equality & \lean{GagatsosVacuumOne.sharp}\\
+Angular comparisons of Lemma~\ref{lem:circle} & \lean{GagatsosAngularAmplitude.interference\_excess}\\
+ & \lean{GagatsosAngularAmplitude.hyperbolic\_lower}\\
+Local radial estimate & \lean{GagatsosLocalTail.ray\_estimate}\\
+Gaussian integral behind \eqref{eq:thermal} & \lean{GagatsosLocalTail.thermal\_overlap}\\
+\midrule
+Counterexamples for every \(d\ge3\) & \lean{GagatsosMultimode.counterexample}\\
+Four-mode gain \(132/125\) & \lean{GagatsosMultimode.four\_gain}\\
+Three-mode packet gaps & \lean{GagatsosThreeMode.ten\_packet\_gap}\\
+ & \lean{GagatsosThreeMode.twelve\_packet\_gap}\\
+Finite margin at \(R=512s\) & \lean{GagatsosMultimode.finite\_strip\_margin}\\
+Near-vacuum violations, \(d\ge4\) & \lean{GagatsosDiluteModes.near\_vacuum\_unbounded}\\
+Fixed area, Corollary~\ref{cor:amplify} & \lean{GagatsosExactAreaStates.fixed\_area}\\
+ & \lean{GagatsosExactAreaStates.no\_dimension\_free\_bound}\\
+Polarized Wick bound & \lean{GagatsosWickEnergy.critical\_cross}\\
+ & \lean{GagatsosWickEnergy.critical\_wigner}\\
+Husimi bound by \(\langle2^N\rangle\) & \lean{GagatsosFockEnergy.husimi\_energy}\\
+Exponential seed for \(\sigma<\log2\) & \lean{GagatsosExponentialSeed.exponential\_witness}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Proved on paper only.}
+The following are presented as mathematical arguments for independent checking: Theorem~\ref{th:universal} for \(d\ge2\) and Proposition~\ref{prop:wehrl}; Theorem~\ref{th:sectors} for \(n\ge2\); the full operator statement in Theorem~\ref{th:local}; Lemma~\ref{lem:altharm}, Proposition~\ref{prop:twogauss} and Theorem~\ref{th:constants}; the strip estimate at the explicit separation and the photon-number bound in three modes; the variant \(1+1/d\) in Corollary~\ref{cor:amplify}; the identification \eqref{eq:wick} with the physical kernel, the passage to density operators, and the tensorization and exact-area interpolation in Theorem~\ref{th:number}; and Remarks~\ref{rem:bjorck} and \ref{rem:fixedd}. For \(2\le n\le11\), Theorem~\ref{th:sectors} rests on exact rational certificates produced by the ancillary Python scripts \lean{certificates.py} and \lean{low\_sectors.py}. An independently written verifier, \lean{sector\_certificate.py}, re-derives the margins for \(2\le n\le11\). These conclusions have not been added to the Lean kernel proof of the case \(n=1\).
+
+\paragraph{Open problems.}
+(1) Is \(c_1=1\), that is, does Gagatsos's one-mode conjecture hold? (2) Is \(c_2=1\)? By Remark~\ref{rem:bjorck}, the packet mechanism cannot decide this. (3) Determine \(\gamma=\lim c_d^{1/d}\in[\sqrt2,2]\). (4) In a fixed dimension \(d\ge3\), is the vacuum a local maximizer of \(\norm W_1/\B_d\) in the \(M^1\) topology (Remark~\ref{rem:local})? (5) In one mode, is the sharp inequality valid in an unrestricted trace-norm neighborhood of the coherent states, and which off-diagonal superpositions of two nonzero number states satisfy it?
+
+\section*{Acknowledgements}
+The arguments, numerical certificates and Lean formalization in this work were developed with extensive assistance from AI systems (OpenAI Codex). Independent checking of the proofs and computations and the preparation of this combined manuscript used Claude (Anthropic). The author takes full responsibility for the content.
+
+\begin{thebibliography}{99}\small
+\bibitem{bjorck} G. Bj\"orck, \emph{Distributions of positive mass, which maximize a certain generalized energy integral}, Ark. Mat. \textbf{3} (1956), 255--269. \href{https://doi.org/10.1007/BF02589412}{doi:10.1007/BF02589412}.
+\bibitem{carlen} E.~A. Carlen, \emph{Some integral identities and inequalities for entire functions and their application to the coherent state transform}, J. Funct. Anal. \textbf{97} (1991), 231--249. \href{https://doi.org/10.1016/0022-1236(91)90022-W}{doi:10.1016/0022-1236(91)90022-W}.
+\bibitem{fnt} R.~L. Frank, F. Nicola and P. Tilli, \emph{The generalized Wehrl entropy bound in quantitative form}, J. Eur. Math. Soc., online first (2025). \href{https://doi.org/10.4171/JEMS/1674}{doi:10.4171/JEMS/1674}. \href{https://arxiv.org/abs/2307.14089}{arXiv:2307.14089}.
+\bibitem{gagatsos} C.~N. Gagatsos, \emph{Wigner negativity costs phase-space area: A conjectured refinement of the Lieb--Solovej inequality at R\'enyi order one half}, preprint (2026). \href{https://arxiv.org/abs/2611.30969}{arXiv:2611.30969}.
+\bibitem{groechenig} K. Gr\"ochenig, \emph{Foundations of Time-Frequency Analysis}, Birkh\"auser, Boston, 2001.
+\bibitem{he} Z. He, \emph{Wigner entropy below vacuum: physical counterexamples and stability limits}, preprint (2026). \href{https://arxiv.org/abs/2609.13312}{arXiv:2609.13312}.
+\bibitem{ito} K. It\^o, \emph{Complex multiple Wiener integral}, Jpn. J. Math. \textbf{22} (1952), 63--86. \href{https://doi.org/10.4099/jjm1924.22.0_63}{doi:10.4099/jjm1924.22.0\_63}.
+\bibitem{jakobsen} M.~S. Jakobsen, \emph{On a (no longer) new Segal algebra: a review of the Feichtinger algebra}, J. Fourier Anal. Appl. \textbf{24} (2018), 1579--1660. \href{https://doi.org/10.1007/s00041-018-9596-4}{doi:10.1007/s00041-018-9596-4}.
+\bibitem{kz} A. Kenfack and K. \.Zyczkowski, \emph{Negativity of the Wigner function as an indicator of non-classicality}, J. Opt. B: Quantum Semiclass. Opt. \textbf{6} (2004), 396--404. \href{https://doi.org/10.1088/1464-4266/6/10/003}{doi:10.1088/1464-4266/6/10/003}.
+\bibitem{kulikov} A. Kulikov, \emph{Functionals with extrema at reproducing kernels}, Geom. Funct. Anal. (2022). \href{https://doi.org/10.1007/s00039-022-00608-5}{doi:10.1007/s00039-022-00608-5}.
+\bibitem{leenha} S.-Y. Lee and H. Nha, \emph{Quantum state engineering by a coherent superposition of photon subtraction and addition}, Phys. Rev. A \textbf{82} (2010), 053812. \href{https://doi.org/10.1103/PhysRevA.82.053812}{doi:10.1103/PhysRevA.82.053812}.
+\bibitem{lieb78} E.~H. Lieb, \emph{Proof of an entropy conjecture of Wehrl}, Commun. Math. Phys. \textbf{62} (1978), 35--41. \href{https://doi.org/10.1007/BF01940328}{doi:10.1007/BF01940328}.
+\bibitem{ls} E.~H. Lieb and J.~P. Solovej, \emph{Proof of an entropy conjecture for Bloch coherent spin states and its generalizations}, Acta Math. \textbf{212} (2014), 379--398. \href{https://doi.org/10.1007/s11511-014-0113-6}{doi:10.1007/s11511-014-0113-6}.
+\bibitem{cats} F. Nicacio, R.~N.~P. Maia, F. Toscano and R.~O. Vallejos, \emph{Phase space structure of generalized Gaussian cat states}, Phys. Lett. A \textbf{374} (2010), 4385--4392. \href{https://doi.org/10.1016/j.physleta.2010.08.076}{doi:10.1016/j.physleta.2010.08.076}.
+\bibitem{nt} F. Nicola and P. Tilli, \emph{The Faber--Krahn inequality for the short-time Fourier transform}, Invent. Math. \textbf{230} (2022), 1--30. \href{https://doi.org/10.1007/s00222-022-01119-8}{doi:10.1007/s00222-022-01119-8}.
+\bibitem{sst} F. Stra, E.~A.~T. Svela and S.~I. Trapasso, \emph{On the existence of optimizers for nonlinear time-frequency concentration problems: the Wigner distribution}, J. Math. Pures Appl. \textbf{212} (2026), 103919. \href{https://doi.org/10.1016/j.matpur.2026.103919}{doi:10.1016/j.matpur.2026.103919}.
+\bibitem{veitch} V. Veitch, S.~A.~H. Mousavian, D. Gottesman and J. Emerson, \emph{The resource theory of stabilizer quantum computation}, New J. Phys. \textbf{16} (2014), 013009. \href{https://doi.org/10.1088/1367-2630/16/1/013009}{doi:10.1088/1367-2630/16/1/013009}.
+\bibitem{wang} X. Wang, \emph{A sharp Wigner--Husimi inequality for phase-invariant bosonic states}, manuscript, 27 November 2026. \href{https://github.com/vexpaer/justsomepaper/blob/0ba5e43c6aeda41ce8c7d10485e43a462e12779e/papers/f19/paper/manuscript.pdf}{Versioned manuscript}; \href{https://github.com/jpbruneton/open_quantum_problems/issues/30}{review record}.
+\end{thebibliography}
+
+\appendix
+\section{Completion of the vacuum--number sectors}\label{sec:low}
+This appendix proves Theorem~\ref{th:sectors} for the six degrees \(2\le n\le7\) by rigorous integration bounds. A coherent superposition of two arbitrary nonzero number levels is a separate question.
+
+\begin{prop}\label{prop:low}
+For \(2\le n\le7\) and every \(u\ge0\), the unnormalized state \(u\ket0+\ket n\) satisfies the Gagatsos inequality strictly.
+\end{prop}
+\begin{proof}
+A phase-space rotation and an overall scalar account for all relative phases and amplitudes with nonzero \(n\)-photon coefficient. Let \(s\) have density \(e^{-s}\) on the positive half-line and let \(\theta\) be independent and uniform on \([0,\pi]\). Set
+\[
+ y(s)=\frac{(2s)^{n/2}}{\sqrt{n!}},\qquad L(s)=(-1)^n L_n(2s),\qquad
+ N(u,s,\theta)=\big[-u^2-L(s)-2uy(s)\cos\theta\big]_+ .
+\]
+Since \(\E L(s)=1\), the Wigner norm is \(u^2+1+2\E N\). The angular lower bound from Lemma~\ref{lem:circle} gives \(\sqrt{\B}\ge u+\E \ell(u,y)\), where
+\[
+ \ell(u,y)=
+ \begin{cases}y^2/(4u),& 0\le y\le u,\ u>0,\\
+               y-u+u^2/(4y),&y>u.
+ \end{cases}
+\]
+Set \(\ell(0,0)=0\). This function is nonnegative, increases with \(y\), and decreases with \(u\). It suffices to bound the gap from below by verifying
+\begin{equation}\label{eq:intervalgap}
+ (\E\ell)^2+2u\E\ell-1-2\E N>0 .
+\end{equation}
+For small \(u\) we use a simpler direct comparison.
+
+\paragraph{Small and large amplitude ratios.}
+For \(0\le u\le1/64\), the triangle inequality gives
+\(\norm W_1\le D_n+2uM_n+u^2\), and averaging over angle gives \(\sqrt{\B}\ge M_n\). In these six degrees, \(M_n<2\) and \eqref{eq:wang} gives \(D_n<M_n^2-4/64-1/4096\). The script checks these six inequalities using the factorial formulas for \(M_n^2\) and rational bounds for \(\pi\).
+
+For large \(u\) put \(b=2n+8\). Choose a power of two \(U\) so that for \(u\ge U\) and \(s\le b\), \(u\ge y(s)\) and \(u^2-2uy(s)\ge\abs{L(s)}\). The table below gives valid \(U\); the bounds on \(L\) are checked with its Bernstein coefficients on each radial panel. Then \(N=0\) on \(s\le b\). For every \(s\), completion of the square gives \(N\le y^2+\abs L\). Write \(T_y(b),T_L(b)\) for upper bounds on the two integrals of \(y^2,\abs L\) over \(s>b\), with weight \(e^{-s}\). Since \(\E y^2=2^n\), a sufficient lower bound in \eqref{eq:intervalgap} is
+\((2^n-T_y(b))/2-1-2(T_y(b)+T_L(b))\).
+It is strictly positive in all six cases. The tail bounds use \(e^{-b}\) times the sum of the absolute Taylor derivatives at \(b\) for each of the polynomials \(y^2,L\).
+
+\paragraph{Closed intervals in the amplitude ratio.}
+It remains to cover \([1/64,U]\). Take radial panels of width \(1/64\) up to \(T=\max(36,4n+12)\), and 128 equal angular panels on \([0,\pi]\).
+On an amplitude panel \([u_-,u_+]\) and a radial panel \([s_-,s_+]\),
+use \(\ell(u_+,y(s_-))\) as a lower bound. For the negative part, take the lower Bernstein-coefficient bound \(L_-\) on that radial panel and an upper bound \(c_+\) for \(-\cos\theta\) on the angular panel. An upper integrand is
+\[
+ \left[-u_-^2-L_-+2c_+
+ \begin{cases}
+ u_- y(s_-),&c_+\le0,\\
+ u_+ y(s_+),&c_+>0
+ \end{cases}\right]_+ .
+\]
+In particular the sign of \(c_+\) determines which endpoints to use. For \(s>T\) add \(T_y(T)+T_L(T)\) only to the upper negative-part bound; the lower increment is nonnegative. Using the lower endpoint \(u_-\) in \(2u\E\ell\) now encloses \eqref{eq:intervalgap} over the whole amplitude panel.
+
+The script \lean{low\_sectors.py} uses scales \(2^{26}\) and \(2^{100}\) for the amplitude values and the exponential weights. Each radical is enclosed by integer square roots. Alternating Taylor bounds enclose \(e^{-1/64}\); the degree-18 Taylor polynomial bounds \(\cos z\) from below for \(0\le z\le\pi\). At an interior right endpoint \(j\pi/128\) it is evaluated at \(22j/(7\cdot128)\), which is greater than the endpoint and below \(\pi\). The last endpoint has \(-\cos\pi=1\). Lower quantities are rounded down and upper quantities up. Starting at \(u=1/64\), the next right endpoint on the integer grid is obtained by multiplying by \(65/64\), rounding up and clipping at \(U\); it is reused as the next left endpoint. The table records lower bounds after rounding down to six decimal places.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+\(n\)&2&3&4&5&6&7\\ \midrule
+\(U\)&64&256&512&2048&8192&32768\\
+Closed amplitude panels&537&626&671&761&850&939\\
+Lower gap on these panels&.190421&.275081&.365669&.434296&.513816&.572395\\
+\bottomrule
+\end{tabular}
+\end{center}
+The small, intermediate and large ranges cover all \(u\ge0\); their strict estimates prove the proposition. Convexity and common displacement give the mixed-state and equality assertions in Theorem~\ref{th:sectors}.
+\end{proof}
+
+\end{document}

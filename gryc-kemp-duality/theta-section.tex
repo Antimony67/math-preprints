@@ -1,0 +1,232 @@
+\section{A square-lattice counterexample for every conjugate pair}
+\label{sec:gk-theta}
+
+Set \(s=|1-2/p|\), and denote the ratio
+in \eqref{eq:gk-problem} at \(\alpha=1\) by \(\mathcal R_p(f,g)\).
+
+\begin{theorem}\label{thm:gk-theta}
+For \(1<p<\infty\), \(p\ne2\), put
+\[
+ L=\sqrt\pi,\qquad
+ G(z)=2^{1/4}\sum_{j\in\mathbb Z}e^{-\pi j^2+2Ljz-z^2/2},
+ \qquad
+ \delta=s^2/10^4,\quad a=\sqrt{1-\delta/p},\quad b=\sqrt{1-\delta/q}.
+\]
+Then \(\mathcal R_p(G(a\,\cdot),G(b\,\cdot))>
+e^{s^2/1000}\sqrt{C_p}\). In particular,
+\(S_{p,n}>e^{ns^2/1000} C_p^{n/2}\) for every \(n\ge1\).
+\end{theorem}
+
+\begin{proof}
+Put \(w(z)=|G(z)|e^{-|z|^2/2}\), \(X=w^2\), and let \(\mathbb E\)
+denote the probability average over \([0,L]^2\). The theta series
+converges normally on compact sets. Its weighted modulus is
+\[
+ w(x+iy)=2^{1/4}\left|\sum_{j\in\mathbb Z}
+             e^{-(x-Lj)^2}e^{2iLjy}\right|,
+\]
+which is \(L\)-periodic in both coordinates. The \(n\)th Fourier
+coefficient of \(X(x+iy)\) in the \(y\) variable is
+\[
+ \sqrt2\, e^{-\pi n^2/2}\sum_{j\in\mathbb Z}e^{-2(x-L(j+n/2))^2}.
+\]
+Poisson summation in \(x\) gives
+\[
+ \widehat X(m,n)=(-1)^{mn}e^{-\pi(m^2+n^2)/2},\qquad
+ \mathbb EX=1,\qquad
+ \beta:=\mathbb EX^2=\left(\sum_{j\in\mathbb Z}e^{-\pi j^2}\right)^2 .
+\]
+Here and below the Fourier basis is \(e^{2iL(mx+ny)}\). The last identity
+follows from Parseval. The resulting fourth moment is the square-lattice
+Abrikosov parameter \cite{abr}.
+The periodized Gaussian \(\sum_j e^{-(x-Lj)^2}\) has nonnegative Fourier
+coefficients, hence is largest at zero. Equality in the triangle
+inequality for \(w\) holds at \(z=0\), giving \(\max X=\sqrt2\,\beta\).
+Since \(e^\pi>22\) and \(j^2\ge1+3(j-1)\) for \(j\ge1\),
+\[
+ \sum_{j\in\mathbb Z}e^{-\pi j^2}
+   <1+\frac{2}{22(1-22^{-3})}<\frac{1091}{1000}.
+\]
+We will use \(\mathbb EX=1,\ \beta\le B:=6/5,\ X\le M:=17/10\).
+
+\smallskip
+\noindent\emph{The cell estimate.}
+We claim that
+\begin{equation}\label{eq:gk-theta-cell}
+ \log\frac{\sqrt{C_p}}{\|w\|_{L^p(\mathrm{cell})}
+                           \|w\|_{L^q(\mathrm{cell})}}\ge s^2/600 .
+\end{equation}
+By symmetry take \(p\le2\). Write \(D(s)=\log C_p\), so that
+\[
+ D(s)=\tfrac12[(1+s)\log(1+s)+(1-s)\log(1-s)]\ge s^2/2
+\]
+by \(D(0)=D'(0)=0\) and \(D''(s)=(1-s^2)^{-1}\).
+For \(0<s\le1/2\), write \(v=s/(1+s)\), \(t=s/(1-s)\).
+Under the probability measure \(d\nu=X\,d\mu\), with \(d\mu\) the
+cell measure, set \(H=\log X\) and \(K(r)=\log\mathbb E_\nu e^{rH}\).
+Values of \(H\) on \(\{X=0\}\) are immaterial. Then
+\[
+ 2\log(\|w\|_p\|w\|_q)=(1+s)K(-v)+(1-s)K(t).
+\]
+The inequalities \(\log y\le y-1\) and
+\(e^y\le1+y+\tfrac12 y^2\max(1,e^y)\) give
+\[
+ K(r)\le r\mathbb E_\nu H+\tfrac12r^2
+                    \mathbb E_\nu[H^2\max(1,X^r)].
+\]
+Let \(V=\mathbb E(X-1)^2\le1/5\). The elementary inequality
+\(\sqrt x\,|\log x|\le|x-1|\) gives
+\(\mathbb E_\nu[H^2\max(1,X^t)]\le M^t V\).
+For \(0<x\le1\), applying it to \(x^{1-v}\) gives
+\(x^{1-v}(\log x)^2\le(1-v)^{-2}(1-x)^2\); for \(x>1\) use the
+original inequality. Thus the corresponding bound for \(r=-v\) is
+\((1-v)^{-2}V\). These estimates also give integrability.
+The first-order terms cancel, leaving
+\[
+ 2\log(\|w\|_p\|w\|_q)\le
+ \frac{Vs^2}{2}\left(1+s+\frac{M^t}{1-s}\right)
+ \le \frac{49}{50}\frac{s^2}{2}.
+\]
+This gives the stronger bound \(s^2/200\) in \eqref{eq:gk-theta-cell}.
+
+For \(1/2\le s<1\), \(p\le2\) and \(q\ge4\), so
+\(\|w\|_p\le1\) and \(\mathbb Ew^q\le M^{(q-4)/2}B\).
+Put \(h=(1+s)/2,\ j=(1-s)/2\). Twice the logarithm of the norm
+product is at most \(h\log M+j\log(B^2/M^3)\). Subtracting
+\(D(s)=h\log(2h)+j\log(2j)\) and using \(\log y\le y-1\)
+bounds the difference by \((M+B^2/M^3)/2-1\).
+Consequently the left-hand side of \eqref{eq:gk-theta-cell} is at least
+\((2-M-B^2/M^3)/4=339/196520>1/600\).
+
+\smallskip
+\noindent\emph{Passage to the entire functions.}
+For a periodic function \(J\ge0\) set
+\(\mathcal A_\lambda J=(\lambda/\pi)\int_{\mathbb C}
+e^{-\lambda |z|^2}J(z)\,dA(z)\). A change of variables and
+orthogonality of the monomials in \(L^2(\gamma_1)\) yield
+\[
+ \|G(c\,\cdot)\|_r^r=
+       \frac{\mathcal A_{r(1-c^2)/(2c^2)}(w^r)}{1-c^2},
+ \qquad
+ \langle G(a\,\cdot),G(b\,\cdot)\rangle
+       =\|G(\sqrt{ab}\,\cdot)\|_2^2 .
+\]
+Indeed both sides of the second identity equal
+\(\sum_{l\ge0}l!|[z^l]G|^2(ab)^l\). Boundedness of \(w\) makes
+each dilation with \(0<c<1\) integrable to every required power.
+The three averaging parameters are
+\(\delta/(2a^2),\delta/(2b^2),(1-ab)/(ab)\); all are at most
+\(2\delta\) since \(a^2,b^2,ab\ge1-\delta\).
+The normalized periodized Gaussian has Fourier coefficients
+\(e^{-\pi(m^2+n^2)/\lambda}\). With \(v_0=e^{-\pi/\lambda}\),
+the sum of the nonconstant coefficients is at most
+\(4v_0/(1-v_0)^2\). For \(\lambda\le2\delta\),
+\(v_0\le2\lambda^2/\pi^2<\delta^2\), so this sum is at most
+\(\delta\). Thus \(\mathcal A_\lambda J\) lies between
+\((1-\delta)\mathbb EJ\) and \((1+\delta)\mathbb EJ\).
+Finally \(1-ab=(\delta-\delta^2/(pq))/(1+ab)\le\delta/(2-\delta)\),
+whence
+\[
+ \mathcal R_p(G(a\,\cdot),G(b\,\cdot))\ge
+ \frac{1-\delta}{1+\delta}(1-\delta/2)
+ \frac{C_p}{\|w\|_{L^p(\mathrm{cell})}\|w\|_{L^q(\mathrm{cell})}} .
+\]
+The logarithm of the prefactor is at least \(-4\delta\), by
+\(-\log(1-x)\le x/(1-x)\). Now \(s^2/600-4\delta>s^2/1000\).
+The ratios multiply under tensor products, which proves the theorem.
+\end{proof}
+
+For \(p=4/3,\ q=4\), the limit \(\delta\downarrow0\) gives the
+additional estimate
+\[
+ \left(S_{4/3,1}/\sqrt{C_{4/3}}\right)^8
+     \ge \frac{27/16}{(6/5)^2}=\frac{75}{64}>(51/50)^8 .
+\]
+Here \(C_{4/3}^4=27/16\), \(\|w\|_{4/3}\le1\), and
+\(\|w\|_4^4=\beta\). The last step is the integer comparison
+\(64\cdot51^8<75\cdot50^8\).
+
+\section{A dimension-independent gap below H\"older's bound}
+\label{sec:gk-gap}
+
+\begin{theorem}\label{thm:gk-gap}
+There is an absolute \(c>0\) such that for \(1<p<\infty\), \(n\ge1\),
+and entire functions \(f,g\) in the indicated spaces,
+\[
+ \int_{\mathbb C^n}|f g|\,d\gamma_1^{(n)}
+ \le C_p^n\bigl(1-c(1-2/p)^2\bigr)\|f\|_p\|g\|_q .
+\]
+\end{theorem}
+
+\begin{proof}
+In one variable let \(u=|f|e^{-|z|^2/2},\,v=|g|e^{-|z|^2/2}\).
+Passing from Gaussian probability measures to Lebesgue measure divides
+the proposed pairing constant by \(C_p\). By symmetry assume \(p<2\)
+and normalize \(\int u^p=\int v^q=1\).
+If the asserted one-dimensional bound fails, there are exponents
+\(p_j\to p_0\in[1,2]\) and fields \(u_j,v_j\) so that the nonnegative
+Young defect satisfies
+\[
+ h_j=\frac{u_j^{p_j}}{p_j}+\frac{v_j^{q_j}}{q_j}-u_jv_j,\qquad
+ \epsilon_j=\int h_j=o((2-p_j)^2).
+\]
+Tile the plane by half-open unit squares \(Q\) and write
+\(m_j(Q)=\int_Q u_j^{p_j}\). The squares \(3Q\) cover almost every
+point nine times. Squares on which
+\(\int_{3Q}(u_j^{p_j}+v_j^{q_j})>72m_j(Q)\) carry together
+at most \(1/4\) of the \(m_j\)-mass. The same is true of squares on
+which \(\int_{3Q}h_j>36\epsilon_j m_j(Q)\), with the latter family
+empty if \(\epsilon_j=0\). Choose a square outside both families with
+\(m_j(Q)>0\).
+
+Translate its center \(\zeta\) to zero by replacing \(f(z)\) by
+\(e^{-\bar\zeta z-|\zeta|^2/2}f(z+\zeta)\), and likewise for \(g\).
+This translates both weighted moduli exactly. Divide the two functions
+by \(m_j(Q)^{1/p_j}\) and \(m_j(Q)^{1/q_j}\), respectively, and
+use the same notation for the new fields. On the fixed small square
+\(\int_Q u_j^{p_j}=1\); on the triple square both power integrals are
+bounded and \(\int_{3Q}h_j=o((2-p_j)^2)\).
+The unweighted holomorphic functions have uniformly bounded local
+\(L^1\) norms there, by H\"older and boundedness of the inverse Gaussian
+weight. The submean inequality and Montel's theorem give local uniform
+convergence along a subsequence to \(f_*,g_*\) in the interior of
+\(3Q\). Write their weighted moduli as \(u_*,v_*\).
+Convergence on \(\overline Q\) gives \(\int_Q u_*^{p_0}=1\).
+
+If \(1<p_0<2\), zero limiting defect implies \(u_*^{p_0}=v_*^{q_0}\).
+On a disk where both are nonzero, the harmonic function
+\(p_0\log|f_*|-q_0\log|g_*|\) would equal
+\((p_0-q_0)|z|^2/2\), a contradiction.
+If \(p_0=1\), then \(q_j\to\infty\) and \(v_*\le1\) in the interior:
+otherwise \(\int_{3Q}v_j^{q_j}\) would diverge. Drop the nonnegative
+term \(v_j^{q_j}/q_j\) from \(h_j\), integrate on interior disks and
+pass to the limit. This gives \(u_*(1-v_*)=0\), forcing
+\(\log|g_*|=|z|^2/2\) on a disk.
+
+Finally suppose \(p_0=2\). Then \(u_*=v_*\); choose a disk with compact
+closure on which this common modulus is positive. The quantities
+\(A_j=u_j^{p_j}\), \(B_j=v_j^{q_j}\) are bounded above and away from
+zero there. For \(0<t<1\), weighted arithmetic--geometric mean gives
+\[
+ tA+(1-t)B-A^t B^{1-t}\ge
+          \min(t,1-t)(\sqrt A-\sqrt B)^2 .
+\]
+For example, if \(t\ge1/2\), apply it with weights \(2t-1,2(1-t)\)
+to \(A,\sqrt{AB}\). With \(t=1/p_j\), this implies
+\(\int_{\mathrm{disk}}|\log A_j-\log B_j|^2=o((2-p_j)^2)\).
+Since \(p_j-q_j=p_j(p_j-2)/(p_j-1)\), the harmonic functions
+\[
+ \frac{p_j\log|f_j|-q_j\log|g_j|}{p_j-q_j}
+\]
+converge in local \(L^2\) on the disk to \(|z|^2/2\). The
+distributional Laplacian of the limit must vanish, whereas
+\(\Delta(|z|^2/2)=2\). This proves the one-dimensional bound.
+For \(n>1\), apply it in one coordinate for almost every choice of the
+remaining variables, then use ordinary H\"older for the two resulting
+slice norms. The Gaussian probability normalizations supply \(C_p^n\).
+\end{proof}
+
+The localization is related to planar geometric zero packing, where a single
+weighted holomorphic modulus is compared with a constant
+\cite[Secs.~6--7]{hedenmalm}. Here the Young defect measures the local
+discrepancy between the two power densities.

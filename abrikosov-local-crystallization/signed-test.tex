@@ -1,0 +1,169 @@
+\section{A linear energy bound for the fourth-order differential}
+\label{sec:signed-test}
+
+Write \(g(x)=e^{-\pi|x|^2}\), \(b=\sqrt3/2\), and let
+\(\mathcal L_4(u)=\sum_{j=0}^4\binom4j(-u)^j/j!\).
+We use the Fourier convention \(e^{-2\pi i x\cdot y}\).
+
+\begin{theorem}\label{thm:signed-hirota}
+Let \(F\) represent a scalar magnetic-periodic lowest-Landau-level
+field of unit mean intensity, and take \(c\) uniformly in a period cell.
+Then
+\[
+ \E_c|\mathcal H(T_cF)(0)|^2
+  \le 10^{30}\left(\av |u_F|^4-b_\triangle\right),\qquad
+ \mathcal H(F)=FF^{(4)}-4F'F^{(3)}+3(F'')^2.
+\]
+More generally, let \(\mu\) be a positive translation-bounded measure
+on \(\mathbb R^2\) such that \(\int f\,d\mu=\int\widehat f\,d\mu\)
+for real radial Schwartz functions \(f\), and write \(w_0=\mu(\{0\})\).
+For \(\Phi(x)=g(x)\mathcal L_4(2\pi|x|^2)\) one has
+\begin{equation}\label{eq:signed-spectral}
+ \left|\int\Phi\,d\mu-w_0\sum_{x\in A_2}\Phi(x)\right|
+ \le 10^{25}\left(\int g\,d\mu-w_0\sum_{x\in A_2}g(x)\right).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+We use the interpolation operators in \cite[Sections 3--6]{atomic}.
+There are two separate interpolation problems. The original Gaussian
+problem supplies a nonnegative comparison function. For the signed
+Laguerre problem we use the same inverse operators with new right-hand
+sides. Only the second problem's coefficient bounds are used to
+control the derivatives of its solution.
+
+\smallskip\noindent\emph{The signed interpolation.}
+Use \(s=b|x|^2\), \(h=17/50\), \(H=27/50\) and the common positive
+node set
+\[
+ \mathcal N=(36\mathbb Z+
+   \{0,1,3,4,7,9,12,13,16,19,21,25,27,28,31\})\cap(0,\infty).
+\]
+For the two inputs \(U_1,U_2\) in equation (9) of \cite{atomic},
+set each fixed zero-node and constant-column coefficient to zero:
+\(c_{i,0}=d_{i,0}=C_i=0\). The unknowns on each side consist of
+twenty finite real coefficients (a pair at each of the first ten
+nodes) and an \(\ell^1\) list of coefficient pairs on the remaining
+nodes. Put \(f=U_1+\widehat U_2\), so
+\(\widehat f=U_2+\widehat U_1\). We prescribe
+\[
+  f=\Phi,\quad \partial_s f=\partial_s\Phi,\quad
+  \widehat f=0,\quad \partial_s\widehat f=0
+     \qquad\text{at every }s\in\mathcal N .
+\]
+For a finite node take \(v=H\), and for a tail node take \(v=h\).
+Writing
+\[
+ T_v(s)=e^{-\pi(1/b-v)s}\mathcal L_4((2\pi/b)s),
+\]
+the first-side right-hand pair at a node \(n\), in the coefficient
+coordinates of their equation (19), is
+\[
+       Q_n^{-1}\bigl(T_v(n),\,T_v'(n)-D_nT_v(n)\bigr).
+\]
+The second-side pairs are zero. Here \(Q_n,D_n\) depend only on
+the periodic sine product. Lemma 4.1 gives
+\(0.157<Q_n<40\) and \(|D_n|<2.83\).
+
+For explicit norm bounds put \(\lambda=\pi(1/b-v)\) and \(d=2\pi/b\),
+so \(1<\lambda<4\) and \(d<8\). For \(s\ge0\) the absolute values
+of the polynomial \(\mathcal L_4(ds)\) and its first two derivatives
+are bounded respectively by
+\((1+8s)^4,\ 32(1+8s)^3,\ 768(1+8s)^2\), by the binomial formula.
+It follows that \(|T_v|,|T_v'|,|T_v''|\) are bounded by
+\(5000,40000,300000\), respectively, times \((1+s)^4e^{-s}\).
+The sum of this last weight over integers \(n\ge1\) is at most
+\(24\sum_{n\ge0}\binom{n+4}{4}2^{-n}=768\).
+In particular the finite and tail right-hand lists each have
+\(\ell^1\) norm less than \(10^9\).
+
+To check solvability with these data, denote by \(u_\pm,w_\pm\)
+the sums and differences of the two finite and tail solution lists,
+and by \(r_\pm,s_\pm\) the corresponding right-hand lists.
+The matrices in equations (33)--(36) of \cite{atomic} depend only on
+the interpolation columns. With \(\varepsilon=\pm1\) and
+\(L_\varepsilon=(1-\varepsilon R)^{-1}\), the equations read
+\begin{align*}
+ [1-\varepsilon D-(\varepsilon C-A)L_\varepsilon\varepsilon B]w_\varepsilon
+     &=s_\varepsilon+(\varepsilon C-A)L_\varepsilon r_\varepsilon,\\
+ u_\varepsilon&=L_\varepsilon(r_\varepsilon+\varepsilon B w_\varepsilon).
+\end{align*}
+The source gives \(\|L_\varepsilon\|\le17\),
+\(\|B\|<340,\ \|D\|<3\cdot10^{-8},\
+\|C\|+\|A\|<3\cdot10^{-10}\).
+The perturbation of the identity in the first line has norm less
+than \(1/2\). Since the second-side data are zero,
+\(\|r_\varepsilon\|,\|s_\varepsilon\|<10^9\).
+The Neumann inverse gives \(\|w_\varepsilon\|<3\cdot10^9\) and then
+\(\|u_\varepsilon\|<2\cdot10^{13}\).
+The half-sums and half-differences satisfy the same bounds.
+The spectral column estimates in Section 3 of \cite{atomic} establish
+Schwartz convergence for these summable lists, so \(f,\widehat f\)
+are a real radial Schwartz pair with the prescribed jets.
+
+\smallskip\noindent\emph{A common weight for the signed and positive
+remainders.}
+Let \(d_{\mathcal N}(s)=\operatorname{dist}(s,\mathcal N)\).
+Both \(Z(s)=e^{\pi h s}(\Phi-f+\widehat f)(x)\) and its first
+derivative vanish on \(\mathcal N\).
+Lemma 6.1 of \cite{atomic}, with starting point \(s_0=0\), bounds half
+the second derivative in absolute value of each divided side
+\(e^{\pi hs}f,\ e^{\pi hs}\widehat f\) by
+\[
+ 1510\,(2\cdot10^{13})+26500\,(3\cdot10^9)<4\cdot10^{16}.
+\]
+There is no constant-column contribution for these signed data.
+For the target, \(e^{\pi hs}\Phi=T_h\), and
+\(\sup_{s\ge0}(1+s)^4 e^{-s}\le384\) by
+\(e^s\ge s^4/24\) for \(s\ge1\) and a direct bound on \([0,1]\).
+Thus \(\sup |Z''|/2<10^{17}\). Taylor's formula about a nearest
+positive node, including \(0<s<1\), gives
+\begin{equation}\label{eq:signed-upper}
+       |\Phi-f+\widehat f|
+       \le 10^{17} e^{-\pi hs} d_{\mathcal N}(s)^2 .
+\end{equation}
+
+Let \(f_1\) be the \emph{original Gaussian} minorant for \(g\) in
+\cite{atomic}, with its original fixed columns. At parameter one both
+\(g-f_1\) and \(\widehat f_1\) are at least
+\(10^{-8}e^{-\pi hs}d_{\mathcal N}(s)^2\) for \(s>0\).
+Here are details of the uniform lower bound. Before exponential
+damping and final normalization, Proposition 6.4 gives deleted-jet
+margins \(0.032\) on the left half-cell at node one, \(0.007\) on
+the right half-cell there for the Fourier side, and \(0.00024\)
+on the remaining initial cells. For the exceptional right half-cell
+on the direct side let \(z_1=1/(\pi(1/b-h))\) and \(Z_*=0.391\).
+After error subtraction, the four Bernstein coefficients in \(z_1/Z_*\)
+of the comparison numerator are nonnegative and the last three exceed
+\(0.0095\). Since \(z_1>1/4\) and \(z_1/Z_*>1/2\), their total
+Bernstein weight exceeds \(7/8\). The positive quadratic denominator
+is less than \(3.5\). Thus this margin also exceeds \(0.0002\).
+On \(14.5\le s\le23\) and \(s>23\) the sine-product comparison after
+Lemma 6.5 gives margins \(0.0039891\) and \(0.00024037\) on both
+sides. All these margins multiply the squared displacement from
+the selected positive node. The final divisor is
+\(Q_1z_1e^{1/z_1}<40e^4<3240\); consequently
+\(0.0002/(Q_1z_1e^{1/z_1})>10^{-8}\).
+In particular, \eqref{eq:signed-upper} is bounded by
+\(10^{25}(g-f_1+\widehat f_1)\) off the origin.
+
+\smallskip\noindent\emph{Subtraction at the origin.}
+The nonzero radii of both the unit-area triangular lattice \(A_2\)
+and its dual are nodes in the coordinate \(s\).
+Poisson summation on \(A_2\) therefore yields
+\(\sum_{A_2}\Phi=\Phi(0)-f(0)+\widehat f(0)\).
+The radial self-duality of \(\mu\) now gives
+\[
+ \int\Phi\,d\mu-w_0\sum_{A_2}\Phi
+       =\int_{x\ne0}(\Phi-f+\widehat f)(x)\,d\mu(x).
+\]
+The same identity holds for \(g,f_1\). Translation boundedness gives
+absolute convergence of all integrals. Applying the pointwise comparison
+proves \eqref{eq:signed-spectral}.
+
+For the normalized torus Weyl measure \(w_0=1\).
+The Gaussian--Laguerre identity of \cite[Section 4]{core} identifies the mean squared
+differential with \(6(2\pi)^4\int\Phi\,d\mu\).
+Its value on triangular theta is zero, so \(\sum_{A_2}\Phi=0\).
+Since \(6(2\pi)^4<3\cdot10^4\), this proves the asserted bound.
+\end{proof}

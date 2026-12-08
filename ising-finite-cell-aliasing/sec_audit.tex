@@ -1,0 +1,75 @@
+\section{Finite-cell operator audit}
+\label{sec:audit}
+
+\subsection{Model class}
+Let $\theta_x\in[0,2\pi)$ describe a classical planar spin on an $L\times L$ periodic lattice $\Lambda_L=(\mathbb Z/L\mathbb Z)^2$ with $N=L^2$ sites.
+A local model reading a prescribed set of offsets $S=\{s_1,\ldots,s_n\}$ defines a density
+\begin{equation}
+ f_L(\theta;c)=\frac1N\sum_x\sum_a c_a\phi_a(T_x\theta),
+ \label{eq:density}
+\end{equation}
+where $T_x$ translates by $x$ and the $\phi_a$ are integer Fourier monomials in the local angles.
+One or two affine-square layers give a finite expansion with maximum total harmonic order $p=2$ or $4$, contained in the complete local envelope
+\begin{equation}
+ \phi_m(\theta)=\exp\Big(i\sum_{j=1}^{n}m_j\theta_{s_j}\Big),
+ \qquad m_j\in\mathbb Z,\quad\sum_j|m_j|\le p.
+ \label{eq:envelope}
+\end{equation}
+Reality imposes conjugate pairing of the coefficients, and unit-circle identities of the input components are removed before the periodic geometry is applied.
+Ranks of this envelope are properties of a linear function space; they are not counts of zero modes of a neural-parameter Hessian, and not every envelope function is realizable by a fixed-width network.
+Explicit realizability of the functions used below is shown in Appendix~\ref{app:stability}.
+
+\subsection{Patterns, kernels and identifiability}
+A Fourier mode is encoded by a finite integer-charge pattern $q=\{(s_j,m_j)\}$.
+Coincident sites are combined by adding charges, and sites with zero net charge are deleted.
+Integer translations define a reference map $A_{\mathbb Z}$ from local coefficients to translation orbits of patterns in $\mathbb Z^2$; this is a space of translated patterns, not a thermodynamic limit of a spatial average.
+Reducing positions modulo $L$ gives $A_L=F_LA_{\mathbb Z}$, and hence
+\begin{equation}
+ \begin{aligned}
+ K_{\rm common}&=\ker A_{\mathbb Z}\subseteq\ker A_L,\\
+ K_{\rm extra}(L)&=\ker A_L/K_{\rm common}.
+ \end{aligned}
+ \label{eq:kernels}
+\end{equation}
+Common null functions are local rearrangements that leave the global density unchanged on every lattice; they never change a test observable.
+The finite-cell ambiguity is the quotient $K_{\rm extra}$: local coefficient changes that leave the global density unchanged for every configuration of the training cell, but not on other cells.
+
+For transfer from training sizes $\mathcal L$ to a test size $L'$, the exact identifiability condition is
+\begin{equation}
+ \ker A_{\mathcal L}\subseteq\ker A_{L'},
+ \qquad
+ A_{\mathcal L}=\mathop{\mathrm{stack}}_{L\in\mathcal L}A_L,
+ \label{eq:kernel}
+\end{equation}
+and the dimension of its failure is
+\begin{equation}
+ d_{\rm extra}=\rank\begin{pmatrix}A_{\mathcal L}\\ A_{L'}\end{pmatrix}-\rank A_{\mathcal L}.
+ \label{eq:dimension}
+\end{equation}
+This is the familiar linear identifiability condition underlying operator and aliasing analyses~\cite{Transtrum2025GeneralizedAliasing}, not a new null-space theorem.
+It identifies functions; optimization and finite-sample fitting remain separate questions.
+Every finite-temperature Gibbs density used below is strictly positive on the configuration torus, so for continuous functions in the envelope, equality almost everywhere under such a measure has the same kernel as equality on the whole domain.
+Approximate errors, their conditioning, and finite-sample estimates remain measure dependent.
+
+\subsection{Symmetry projection}
+Let $P_{\mathcal G}$ be the Reynolds average over a spatial symmetry group $\mathcal G$~\cite{Cohen2016GroupCNN,Elesedy2021EquivariantBenefit}, acting on the full direction envelope $V$ closed under $\mathcal G$.
+Local coefficients of a single branch enter $V$ through an inclusion map before projection.
+The periodic folding map intertwines the spatial group actions, so $K_{\rm common}$ and $K_{\rm extra}$ are invariant subspaces.
+A projected model transfers uniquely modulo common null functions only when
+\begin{equation}
+ \ker(A_{\mathcal L}P_{\mathcal G})\subseteq\ker(A_{L'}P_{\mathcal G}).
+ \label{eq:projected}
+\end{equation}
+Projection removes the noninvariant part of $K_{\rm extra}$ and leaves any $\mathcal G$-invariant part unchanged.
+Consequently, enlarging the directional support and imposing a symmetry are different interventions, even when they use the same trainable parameters.
+
+\subsection{Uniform-measure risk}
+For independent uniform angles, distinct global Fourier characters are orthogonal.
+For a translation orbit $\Gamma$ of $n_\Gamma$ distinct characters, let $\Psi_\Gamma=n_\Gamma^{-1}\sum_{q\in\Gamma}\exp(iq\cdot\theta)$.
+Writing an error density as $e_L=\sum_\Gamma b_\Gamma\Psi_\Gamma$,
+\begin{equation}
+ \mathbb E_{\rm unif}|e_L|^2=\sum_\Gamma\frac{|b_\Gamma|^2}{n_\Gamma}.
+ \label{eq:risk}
+\end{equation}
+The orbit size is the actual finite-period size, including stabilizers; it must not be set to $N$ at a resonant cell.
+This coefficient diagnostic complements the finite-temperature risks measured in Secs.~\ref{sec:correlation} and \ref{sec:energy}; it does not replace them.

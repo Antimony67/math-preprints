@@ -1,0 +1,232 @@
+\section{Rigidity of scalar periodic minimizers}
+\label{sec:scalar-rigidity}
+
+\begin{theorem}\label{thm:scalar-rigidity}
+Let $\Lambda\subset\mathbb C$ have integral flux $N\ge1$, and let
+$u$ be a nonzero scalar magnetic-periodic lowest-Landau-level section.
+Then $\beta_Q(u)=\Theta_{A_2}(1)$ if and only if there is a covolume-one
+triangular lattice $L\supset\Lambda$ such that $u$ is the lift of a
+one-flux theta section on $\mathbb C/L$. Up to rotation, magnetic translation
+and a nonzero scalar, there is one such section. At equality the squared
+ambiguity weight on $M=\Lambda^\sigma$ is $A_x=\mathbf1_L(x)$.
+\end{theorem}
+
+We use purity in two places: it makes the two weights in
+\eqref{eq:mac} coincide, and it turns an arithmetic constraint on
+their support into a common magnetic period lattice. We first extract
+the arithmetic constraint.
+
+\begin{lemma}\label{lem:scalar-radial}
+At scalar equality, for each $t\ge0$,
+\[
+ \sum_{\substack{x\in M\\|x|^2=t}} A_x
+   =\#\{v\in A_2:|v|^2=t\}.
+\]
+\end{lemma}
+
+\begin{proof}
+Normalize the field to unit norm, so $A_x=B_x$ and $A_0=1$.
+Put $g_\alpha(x)=e^{-\pi\alpha|x|^2}$ and $b=\sqrt3/2$.
+We need a property of the particular Gaussian minorants
+constructed in \cite{atomic}. For every $\alpha\ge1$ that construction
+gives a radial $h_\alpha\le g_\alpha$, $\widehat h_\alpha\ge0$, with
+\[
+ (g_\alpha-h_\alpha)(x)=\widehat h_\alpha(x)=0
+ \quad\text{when } b|x|^2\in\mathcal N ,
+\]
+where the common node set is
+\[
+ \mathcal N=(36\mathbb Z+
+ \{0,1,3,4,7,9,12,13,16,19,21,25,27,28,31\})\cap(0,\infty).
+\]
+Moreover $\widehat h_1(x)>0$ for $x\ne0$ off these nodes.
+For this last assertion, in the notation of \cite{atomic} equation~(10)
+gives the interpolation conditions, and $\widehat h_\alpha$ is a positive
+multiple of $e^{-\pi h s}J_2(s)$ with $s=b|x|^2$. In the proof of
+Proposition~6.4 the lower bounds on the side-two remainder after division
+by the squared distance to its node are strictly positive. Up to $s=14.5$
+the margins are at least $0.032$, $0.007$ and $0.00024$ on the respective
+half-cells. In the two outer ranges the comparison following Lemma~6.5
+leaves $0.0039891$ and $0.00024037$. The normalization in Section~6.4
+preserves their signs. This is where the explicit certificate, beyond
+the contact conditions at triangular radii, is used.
+
+Equations \eqref{eq:mac} and \eqref{eq:contact} give
+\begin{equation}\label{eq:scalar-defect}
+ \sum_{x\in M}g_\alpha(x)A_x-\sum_{v\in A_2}g_\alpha(v)
+ =\sum_{0\ne x\in M} A_x
+     \bigl((g_\alpha-h_\alpha)(x)+\widehat h_\alpha(x)\bigr).
+\end{equation}
+Indeed $A_2^*$ is a rotation of $A_2$, and the constant terms at the
+origin cancel by Poisson summation on $A_2$.
+Call $x$ active if $A_x>0$. At $\alpha=1$ the left side vanishes by
+hypothesis. Every nonzero active point therefore belongs to a common
+node, so the right side also vanishes for every $\alpha\ge1$. The two
+locally finite measures of squared radii now have identical Laplace sums.
+If their masses differed at some radius, take the least such squared
+radius $t$, subtract the common lower terms, multiply by
+$e^{\pi\alpha t}$ and let $\alpha\to\infty$. Gaussian summability
+justifies passage to the limit and gives a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:scalar-rigidity}]
+Let $E=\mathbb Z[\omega]$, $\omega=(1+i\sqrt3)/2$, and
+$K=\mathbb Q(\omega)$. Rescale lengths by $\sqrt b$, so $A_2$ becomes
+a rotation of $E$ and its shortest length is one. By
+Lemma~\ref{lem:scalar-radial}, each active point has squared length
+equal to the norm of an Eisenstein integer. All points of $\Lambda$ are
+active. After the rescaling and a rotation, write $\Gamma$ for the
+period lattice, choosing the rotation to take a basis vector $\lambda$
+to an element of $E$ of the same length. For the other basis vector $\mu$,
+\[
+ 2\operatorname{Re}(\bar\lambda\mu)
+    =|\lambda+\mu|^2-|\lambda|^2-|\mu|^2\in\mathbb Z,\qquad
+ \operatorname{Im}(\bar\lambda\mu)=\pm bN .
+\]
+Hence $\mu\in K$. The alternating form in the new coordinates is
+$[z,w]=\operatorname{Im}(\bar z w)/b$. Denoting its integral dual
+by a superscript $\#$, we have $E^\#=E$ since $[1,\omega]=1$, and
+$\Gamma^\#=N^{-1}\Gamma\subset K$. Activity descends to
+$\Gamma^\#/\Gamma$. The norm $z\bar z$ is an integer throughout each
+active coset $z+\Gamma$.
+
+\smallskip\noindent\emph{A local lattice at each prime.}
+For a rational prime $\ell$ set $K_\ell=K\otimes\mathbb Q_\ell$ and
+write $\Gamma_\ell,E_\ell$ for the $\mathbb Z_\ell$-lattices.
+Integrality of the norm on $z+\Gamma$ implies its $\ell$-adic
+integrality on $z+\Gamma_\ell$ by continuity. We construct
+$J_\ell$ with
+\[
+ \Gamma_\ell\subset J_\ell\subset J_\ell^\#\subset\Gamma_\ell^\#,
+ \qquad z\in J_\ell^\#\quad\text{for every active }z .
+\]
+At an inert or ramified prime $K_\ell$ is a field. The valuation of its
+norm is the residue degree times the normalized extension valuation.
+Thus any point of integral norm belongs to $E_\ell$. We may take
+$J_\ell=E_\ell=E_\ell^\#$, also at $\ell=2,3$.
+
+The remaining primes split, so $\ell\equiv1\bmod3$ and $\ell\ge7$.
+In the identification $K_\ell=\mathbb Q_\ell^2$,
+$E_\ell=\mathbb Z_\ell^2$, the norm is $z_1z_2$, and the alternating
+form is a unit times the determinant by self-duality of $E_\ell$.
+Let $\ell^i\mathbb Z_\ell,\ell^j\mathbb Z_\ell$ be the two coordinate
+projections of $\Gamma_\ell$. The integers $i,j$ may be negative.
+For an active $z$,
+\begin{equation}\label{eq:scalar-minimal-valuations}
+ \min(v_\ell(z_1),i)+\min(v_\ell(z_2),j)\ge0 ,
+\end{equation}
+with $v_\ell(0)=+\infty$. Indeed, for $z+\gamma$ each minimum is
+attained unless the reduction of $\gamma$ in
+$\Gamma_\ell/\ell\Gamma_\ell$ belongs to at most one affine line:
+the coordinate projection divided by its generator is surjective
+modulo $\ell$. Two lines cannot cover $\mathbb F_\ell^2$.
+Thus both minima can be attained at once and their sum is the
+valuation of an integral norm.
+Taking $z=0$ gives $i+j\ge0$. Set
+\[
+ J_\ell=\ell^i\mathbb Z_\ell\times\ell^j\mathbb Z_\ell,\qquad
+ J_\ell^\#=\ell^{-j}\mathbb Z_\ell\times\ell^{-i}\mathbb Z_\ell .
+\]
+Equation \eqref{eq:scalar-minimal-valuations} separately implies
+$v_\ell(z_1)\ge-j$ and $v_\ell(z_2)\ge-i$, as required.
+
+For all but finitely many primes $\Gamma_\ell=E_\ell$. Taking the
+inverse image of the product of the primary subgroups
+$J_\ell/\Gamma_\ell$ in $\Gamma^\#/\Gamma$ gives a lattice $J$ with
+$\Gamma\subset J\subset J^\#\subset\Gamma^\#$. All active classes
+lie in $J^\#/\Gamma$. The quotient $J^\#/J$ has contributions
+only from the split primes. At such a prime let $e=i+j$ and use
+coordinates $(u,v)=(\ell^jz_1,\ell^iz_2)\bmod\ell^e$.
+The group is $(\mathbb Z/\ell^e)^2$, with its alternating pairing a
+unit multiple of the standard one. For active points the product
+$uv$ vanishes modulo $\ell^e$ by integrality of $z_1z_2$.
+Multiplying one coordinate at each prime by a unit normalizes the
+pairing and preserves this condition. The Chinese remainder theorem
+therefore identifies $J^\#/J$ with $(\mathbb Z/d)^2$ with its standard
+alternating pairing, where $d=\prod_{\ell\ {\rm split}}\ell^e$ is odd.
+Every active class in this quotient satisfies $uv=0\bmod d$.
+
+\smallskip\noindent\emph{The reduced pure state.}
+Set $S=J/\Gamma$. In the Weyl expansion of the pure projection
+$\rho$, only operators indexed by $S^\perp=J^\#/\Gamma$ occur.
+Thus $\rho$ commutes with the Weyl operators of $S$, and its range
+vector is a simultaneous eigenvector. Let $H_0$ be the common
+eigenspace with these eigenvalues. Dividing the $S$-operators by their
+eigenvalues gives a linear representation whose average projects onto
+$H_0$. Nonidentity Weyl operators have trace zero, so
+$\dim H_0=N/|S|=d$, the last equality following from
+$|S^\perp/S|=N^2/|S|^2$.
+The $S^\perp$-operators preserve $H_0$; on it the lifts of a class
+modulo $S$ differ only by a phase. The two standard generators of the
+quotient act with commutator $e^{2\pi i/d}$. After rephasing their
+$d$th powers to identity, diagonalize one and apply the other to an
+eigenvector. This gives the usual modulation and translation basis of
+the $d$-dimensional space. The case $d=1$ requires no reduction.
+
+Consequently the normalized vector $c$ on $\mathbb Z/d$ satisfies
+\[
+ \sum_{t\bmod d} c_{t+v}\bar c_t\,e^{-2\pi iut/d}=0
+                  \qquad\text{whenever }uv\ne0\bmod d.
+\]
+For fixed $v$, Fourier inversion says that $c_{t+v}\bar c_t$ is
+invariant under $t\mapsto t+v$. If $t,t+v$ lie in the support,
+so does $t+2v$. Reflection about any support point therefore preserves
+the support. Two such reflections give translation by twice the
+difference of their centers. Since $d$ is odd, the support is
+a coset of the subgroup $H$ generated by its differences. Along
+each cycle obtained from a difference $v$, the identity gives
+$|c_{t+2v}|=|c_t|$; odd order gives constant modulus. Translate the
+coset to $H$ and normalize its phase $\varphi$ by $\varphi(0)=1$.
+The identity now reads
+$\varphi(t+2v)\varphi(t)=\varphi(t+v)^2$ for $t,v\in H$.
+It gives $\varphi(2v)=\varphi(v)^2$ and then, by taking midpoints,
+$\varphi(x+y)=\varphi(x)\varphi(y)$. Thus $c$ is a constant multiple
+of a character on a coset. Its squared ambiguity function is one on
+the subgroup $H^\perp\times H$ of order $d$ and zero elsewhere, by
+character orthogonality. Lifting to $\Gamma^\#/\Gamma$ makes the
+squared weight the indicator of a subgroup of order $d|S|=N$.
+
+\smallskip\noindent\emph{The period lattice.}
+Returning to the original coordinates, the inverse image of that
+subgroup is a lattice $L\supset\Lambda$ of covolume one.
+Lemma~\ref{lem:scalar-radial} gives its shortest length equal to
+that of $A_2$. The planar lattice bound
+$\operatorname{covol}(L)\ge\sqrt3\,\lambda_1(L)^2/2$ has equality
+only for triangular lattices: extend a shortest vector to a basis and
+subtract its nearest multiple from the second vector. Equality forces
+equal lengths and an angle of $60$ or $120$ degrees.
+
+For each $x\in L$, $|\langle W_xu,u\rangle|=1$ with both vectors
+normalized, so $W_xu$ is a phase multiple of $u$. The section
+descends to the triangular torus $\mathbb C/L$ with this boundary
+character. Its LLL has dimension one, and magnetic translations
+act transitively on the boundary characters. Conversely a one-flux
+triangular theta section and every admissible lift attain equality
+by Lemma~\ref{lem:parseval}.
+\end{proof}
+
+\begin{corollary}\label{cor:scalar-fixed-flux}
+Fix the flux $N$. Let a sequence of scalar periodic states, with the
+lattice shape allowed to vary, have quartic ratios tending to
+$\Theta_{A_2}(1)$. After changes of marking, rotations and magnetic
+translations, every such sequence has a subsequence converging in
+marked-lattice and projective theta coordinates to a lift described
+in Theorem~\ref{thm:scalar-rigidity}.
+\end{corollary}
+\begin{proof}
+Since $A_x=1$ on $\Lambda$, Lemma~\ref{lem:parseval} bounds the
+ratio below by $\sum_{x\in\Lambda}e^{-\pi|x|^2}$. If a shortest
+nonzero period tends to zero, its integer multiples alone make this
+sum diverge. By lattice compactness at fixed covolume, choose bases
+converging to a nonsingular limiting basis. Boundary characters may be
+matched by magnetic translation. In these markings the finite Weyl
+system is the standard order-$N$ translation and modulation system,
+up to phases, and the normalized coefficient vectors have a
+projectively convergent subsequence. The Gaussian sum in
+Lemma~\ref{lem:parseval} converges uniformly on compact sets of
+nonsingular bases, being dominated by a constant multiple of
+$\sum_{m\in\mathbb Z^2}e^{-c|m|^2}$ there. Each finite ambiguity
+weight is continuous in the coefficient vector. The limiting state
+therefore attains equality, and the theorem applies.
+\end{proof}
+

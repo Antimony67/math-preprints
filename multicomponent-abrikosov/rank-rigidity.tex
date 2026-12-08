@@ -1,0 +1,202 @@
+\section{Rigidity when the number of components has no split prime divisor}
+\label{sec:rank-rigidity}
+
+\begin{theorem}\label{thm:rank-rigidity}
+Let \(\Lambda\subset\C\) have flux \(N\in\mathbb Z_{>0}\), and let the
+\(r\) components of a nonzero field have a common magnetic boundary
+phase on \(\Lambda\). For every \(r\), equality
+\(\beta_Q(u)=\Theta_{A_2}(r)\) implies \(r\mid N\).
+Suppose in addition that no prime divisor of \(r\) is \(1\bmod 3\).
+Then equality holds precisely when there is a triangular lattice
+\(L\supset\Lambda\) of covolume \(r\) such that the components are
+lifts of a full orthonormal basis of the theta space on \(\C/L\), with
+a common boundary phase and a common nonzero scale factor.
+At unit mean total density the scale factor has modulus \(1/\sqrt r\).
+In particular this classifies all common-phase equality fields for
+\(r=2\) and arbitrary flux. The choice of basis amounts to a constant
+\(U(r)\) mixing of the components.
+\end{theorem}
+
+\begin{proof}
+Write \(M=\Lambda^\sigma\), let \(\av_Q I=1\), and assume equality.
+By \eqref{eq:purity} and strict decrease of the triangular theta sum
+in its positive parameter, \(\tr(\rho^2)=1/r\). Cauchy--Schwarz
+on the eigenvalues and \(\operatorname{rank}\rho\le r\) give
+\(\rho=P/r\) for an orthogonal projection \(P\) of rank \(r\).
+
+\smallskip\noindent\emph{The radial measure.}
+Set \(b=\sqrt3/2\) and \(g_t(x)=e^{-\pi t|x|^2}\).
+Write \(h_\alpha\) for the minorants of \cite{atomic} and
+\(\mathcal N\) for the common interpolation nodes in the proof of
+Lemma~\ref{lem:scalar-radial}. For the specific construction there,
+both \(g_\alpha-h_\alpha\) and \(\widehat h_\alpha\) are strictly
+positive at every nonzero point off the nodes \(b|x|^2\in\mathcal N\),
+for every finite \(\alpha\ge1\). The Fourier-side margins used in
+Lemma~\ref{lem:scalar-radial} are uniform over that construction's
+Gaussian parameter. On the first side the same proof of
+\cite[Proposition 6.4]{atomic} gives positive deleted-jet margins
+on the ordinary half-cells. On the exceptional right half-cell at
+node \(1\), the first Bernstein coefficient after error subtraction
+exceeds \(0.017v\) for positive displacement \(v\); the other three
+exceed \(0.0095\). Hence the first-side inequality is strict
+off that node as well. On the two outer intervals the positive margins
+following Lemma 6.5 apply to both sides. Section 6.4 rescales by a
+strictly positive factor. Equation (10) of that paper imposes exact
+contacts for both sides at the same \(\mathcal N\) for all
+\(\alpha\ge1\).
+
+For \(t\ge1/r\) take \(H_t(x)=h_{rt}(x/\sqrt r)\), so that
+\(\widehat H_t(y)=r\widehat h_{rt}(\sqrt r\,y)\). With
+\(B_0=1/r\), equations \eqref{eq:mac} and \eqref{eq:contact} give
+\begin{align*}
+ &\sum_{x\in M}A_xg_t(x)-\sum_{v\in\sqrt r A_2}g_t(v)\\
+ &\hspace{1em}=
+    \sum_{0\ne x\in M}A_x(g_t-H_t)(x)
+       +\sum_{0\ne y\in M}B_y\widehat H_t(y).
+\end{align*}
+Both sums on the right are nonnegative. At \(t=1\) they vanish.
+Consequently \(A_x>0\) forces \(b|x|^2/r\in\mathcal N\) for
+\(x\ne0\), whereas \(B_y>0\) forces \(br|y|^2\in\mathcal N\)
+for \(y\ne0\). The exact contacts now annul both sums for every
+\(t\ge1/r\). Uniqueness of the discrete Laplace sums, as in
+Lemma~\ref{lem:scalar-radial}, proves that the squared-radius measure
+of \(A_x\) is exactly that of \(\sqrt r A_2\), including multiplicities.
+
+\smallskip\noindent\emph{Arithmetic in the rescaled plane.}
+Rescale all lengths by \(\sqrt{b/r}\) and write \(\Gamma\) for the
+image of \(\Lambda\). In these coordinates the form
+\([z,w]_0=\operatorname{Im}(\bar z w)/b\) is unimodular on the
+Eisenstein lattice \(E=\mathbb Z[(1+i\sqrt3)/2]\). The physical
+form is \(r[\,\cdot,\cdot\,]_0\). Denote the integral dual for
+\([\,\cdot,\cdot\,]_0\) by a superscript \(\#\); thus the finite
+physical phase module is \(V=(r^{-1}\Gamma^\#)/\Gamma\).
+Call a point active if \(A_x>0\). Its rescaled squared length is
+the norm of an Eisenstein integer. Every point of \(\Gamma\) is
+active, since a period acts by a scalar. For a basis \(\lambda,\mu\)
+of \(\Gamma\), the three integral norms of \(\lambda,\mu,\lambda+\mu\)
+give
+\[
+  3(N/r)^2=4|\lambda|^2|\mu|^2-
+              \bigl(2\operatorname{Re}(\bar\lambda\mu)\bigr)^2
+       \in\mathbb Z .
+\]
+The denominator of \(N/r\) in lowest terms has square dividing three.
+Hence \(r\mid N\), so \(\Gamma\subset\Gamma^\#\).
+Rotate \(\lambda\) onto an Eisenstein integer of the same norm.
+Since \(\operatorname{Im}(\bar\lambda\mu)=\pm bN/r\) and
+\(2\operatorname{Re}(\bar\lambda\mu)\in\mathbb Z\), this puts
+\(\Gamma\), \(\Gamma^\#\), and \(r^{-1}\Gamma^\#\) in
+\(\mathbb Q(\sqrt{-3})\).
+
+Apply the local construction in the proof of
+Theorem~\ref{thm:scalar-rigidity} for the form \([\,\cdot,\cdot\,]_0\).
+Its sole input for an active \(z\) is that the norm is integral
+throughout \(z+\Gamma\), which follows from periodicity of \(A\).
+It gives \(\Gamma\subset J\subset J^\#\) and puts every active
+point in \(J^\#\). Explicitly, at an inert or ramified prime \(\ell\)
+one takes \(J_\ell=E_\ell=J_\ell^\#\). At a split prime
+\(\ell\equiv1\bmod3\), let \(\ell^i\mathbb Z_\ell,\ell^j\mathbb Z_\ell\)
+be the two coordinate projections of \(\Gamma_\ell\). Then
+\[
+ J_\ell=\ell^i\mathbb Z_\ell\times\ell^j\mathbb Z_\ell,\qquad
+ J^\#_\ell=\ell^{-j}\mathbb Z_\ell\times\ell^{-i}\mathbb Z_\ell,
+ \qquad e_\ell=i+j\ge0 .
+\]
+Indeed the two projections each exclude at most one affine line modulo
+\(\ell\) when attaining their minimal valuations on \(z+\Gamma_\ell\).
+This proves \eqref{eq:scalar-minimal-valuations} independently of \(r\).
+The local lattices glue to \(J\) since \(J_\ell=E_\ell=\Gamma_\ell\)
+away from finitely many primes. Put \(D=\prod_{\ell\ {\rm split}}
+\ell^{e_\ell}\); then \(|J^\#/J|=D^2\), and an oriented basis
+of \(J\) has \([\,\cdot,\cdot\,]_0\)-area \(D\).
+
+\smallskip\noindent\emph{The forced matrix factor.}
+The following reduction needs only \(\gcd(r,D)=1\), as holds under
+the prime-divisor hypothesis in the theorem. Define subgroups of \(V\)
+by
+\[
+ C=(r^{-1}J)/\Gamma,\qquad C^\perp=J^\#/\Gamma,\qquad
+ I=C\cap C^\perp=J/\Gamma .
+\]
+The perpendicular is taken in the physical pairing. To see the
+intersection, at each \(\ell\mid r\) coprimality implies
+\(J_\ell^\#=J_\ell\), giving
+\(\ell\)-local intersection \(J_\ell\). At each \(\ell\nmid r\)
+one has \(r^{-1}J_\ell=J_\ell\subseteq J_\ell^\#\), with the same
+intersection. Thus \(I\) is the radical of \(C\), and is isotropic.
+Since the Weyl expansion of \(\rho\) is supported on \(C^\perp\),
+\(\rho\) commutes with every Weyl operator of \(C\).
+
+Decompose the original \(N\)-dimensional space into simultaneous
+eigenspaces of the commuting operators indexed by \(I\). On each
+occurring eigenspace their eigenvalues remove their projective
+multiplier; averaging the rephased operators on the ambient space
+projects onto this eigenspace. Their nonidentity traces vanish, so
+each such eigenspace has dimension \(N/|I|=rD\). Here
+\(|I|=[J:\Gamma]=(N/r)/D\).
+The groups
+\[
+ C/I=(r^{-1}J)/J,\qquad C^\perp/I=J^\#/J
+\]
+act projectively within every eigenspace. They are perpendicular, have
+trivial intersection, and their direct sum is
+\(I^\perp/I=(r^{-1}J^\#)/J\), by cardinality.
+The first group is \((\mathbb Z/r)^2\) with generator commutator
+\(e^{2\pi iD/r}\), a primitive \(r\)-th root.
+Rephasing its shift and modulation to have \(r\)-th powers one, then
+cycling the modulation eigenspaces by the shift, exhibits its action
+as the full matrix algebra on \(\mathbb C^r\) tensored with the
+identity on \(\mathbb C^D\). The perpendicular group acts on the
+second factor. In its local split coordinates
+\((u,v)=(\ell^jz_1,\ell^iz_2)\bmod\ell^{e_\ell}\), the physical
+pairing differs from the standard one by a unit, since \(\ell\nmid r\).
+After multiplying one coordinate by a unit and applying the Chinese
+remainder theorem, it is the standard Weyl pairing on
+\((\mathbb Z/D)^2\). The \(D\)-dimensional second factor consequently
+carries the usual shift and modulation representation, by the same
+cycling argument. Trivial factors of dimension one are included.
+
+The operator \(\rho\) is block diagonal for \(I\), and on each block
+it has the form \(1_{\mathbb C^r}\otimes S\) because it commutes
+with \(C\). Its rank \(r\) therefore allows exactly one nonzero
+block and in that block
+\(\rho=(1_{\mathbb C^r}/r)\otimes|d\rangle\langle d|\) for a
+unit vector \(d\in\mathbb C^D\).
+For \(x\in C^\perp\), its weight is exactly the squared ambiguity
+of \(d\) at the image of \(x\) modulo \(I\); changing the lift
+only multiplies the operator by its scalar \(I\)-eigenvalue.
+Integrality of \(z_1z_2\) at an active lift implies
+\(uv=0\bmod\ell^{e_\ell}\). The unit changes above preserve this
+condition, so \(uv=0\bmod D\) on the active quotient classes.
+All prime factors of \(D\) split, hence \(D\) is odd.
+The finite pure-state argument of Theorem~\ref{thm:scalar-rigidity}
+now applies: for each \(v\), Fourier inversion makes
+\(d_{t+v}\bar d_t\) invariant under \(t\mapsto t+v\); on an odd
+cyclic group this forces \(d\) to be a constant times a character
+on a coset. Its squared ambiguity is a subgroup indicator of order
+\(D\). Since \(A\) vanishes outside \(C^\perp\), it is the indicator
+of the lifted subgroup \(K\subset V\) of order \(D|I|=N/r\).
+
+\smallskip\noindent\emph{From the weights to the actual fields.}
+Return to physical coordinates. The inverse image \(L\) of \(K\)
+in \(M\) contains \(\Lambda\) with index \(N/r\), hence has
+covolume \(r\). The radial measure proved above shows that its
+shortest vector has the length of a shortest vector of \(\sqrt r A_2\).
+Equality in the planar Hermite bound therefore makes \(L\) triangular.
+For each \(x\in L\) we have \(|\tr(\rho W_x)|=1\).
+In an orthonormal basis of the range of \(P\), this trace is the average
+of \(r\) diagonal entries of a unitary, each of modulus at most one.
+Equality forces all entries to be the same unimodular number. Equality
+in Cauchy--Schwarz then gives \(W_xv=\eta_xv\) for every vector \(v\)
+in the range. The scalars \(\eta_x\) define a common magnetic boundary
+phase on \(L\). Thus the range descends to the theta space on \(\C/L\)
+with that phase. Its dimension is \(r\), so the range is the entire
+space. From \(\sum_j|u_j\rangle\langle u_j|=P/r\) with exactly \(r\)
+components, the vectors \(\sqrt r\,u_j\) form an orthonormal basis
+of that range. Cell averages of their pair products agree on the
+original and reduced cells.
+Conversely a full basis of an \(r\)-flux triangular theta space
+gives \(\Theta_{A_2}(r)\) by Theorem~\ref{thm:planar}'s construction,
+and lifting it to a supercell does not change the ratio.
+Magnetic translations act transitively on the common boundary phases.
+\end{proof}

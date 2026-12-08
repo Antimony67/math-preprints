@@ -1,0 +1,200 @@
+\section{Microscopic bulk profiles in a harmonic trap}
+\label{sec:trapped}
+
+Consider the two-dimensional Gross--Pitaevskii functional of
+Di Fratta and Slastikov \cite[(1.1)--(1.3)]{ds}, with interaction coefficient one,
+\[
+ E_\Omega(\Psi)=\int_{\R^2}
+ \left(|(\nabla-i\Omega y^\perp)\Psi|^2+
+ (1-\Omega^2)|y|^2|\Psi|^2+|\Psi|^4\right)\,dy,\qquad
+ y^\perp=(-y_2,y_1).
+\]
+Here $0<\Omega<1$, $\Psi\in H^1(\R^2;\C)$, $|y|\Psi\in L^2$,
+and $\|\Psi\|_2=1$. Write $e_\Omega=\inf E_\Omega$ in this class.
+Put $\varepsilon=\sqrt{1-\Omega}$ and
+\[
+ x=\sqrt\varepsilon\,y,\quad
+ v_\varepsilon(x)=\varepsilon^{-1/2}\Psi_\Omega(x/\sqrt\varepsilon),
+ \quad b=b_\triangle,\quad
+ \rho_*(x)=\frac{(s-|x|^2)_+}{b},\qquad
+ s=\sqrt{2b/\pi}.
+\]
+Let $p_\varepsilon=P_\varepsilon v_\varepsilon$, where $P_\varepsilon$
+is the orthogonal projection onto
+$\ker(2\partial_{\bar z}+z/\varepsilon)$ in the macroscopic coordinate.
+For $a$ with $\rho_*(a)>0$ and a macroscopic wave function $h$, set
+\begin{equation}
+ U_{\varepsilon,a}[h](z)=
+ \frac{\exp(-i\sqrt{\pi/\varepsilon}\,a^\perp\cdot z)}
+ {\sqrt{\rho_*(a)}}\,h(a+\sqrt{\pi\varepsilon}\,z).
+ \label{eq:trap-blowup}
+\end{equation}
+The coordinate $z$ has one magnetic flux quantum per unit area.
+In particular $U_{\varepsilon,a}[p_\varepsilon](z)e^{\pi|z|^2/2}$
+is entire. In laboratory coordinates the center is
+$y=a/\sqrt\varepsilon$, the displacement is $\sqrt\pi\,z$, and the
+physical amplitude $\Psi_\Omega(y+\sqrt\pi\,z)$ is divided by
+$\sqrt{\varepsilon\rho_*(a)}$. The limiting triangular cell thus
+has laboratory area $\pi$.
+
+\begin{corollary}[Typical bulk windows]\label{cor:trapped-microscopic}
+Suppose $\Omega\uparrow1$ and $E_\Omega(\Psi_\Omega)=e_\Omega+o(\varepsilon)$.
+Let $a$ be uniform on a fixed measurable set $U$ of positive area whose
+closure is compact in $\{\rho_*>0\}$. For every fixed disk $B_R$ and every integer
+$k\ge0$, as $\Omega\uparrow1$,
+\begin{align}
+ \operatorname{dist}_{C^k(\overline B_R)}
+       (U_{\varepsilon,a}[p_\varepsilon],\mathcal O_\triangle)
+       &\longrightarrow0 \quad\text{in probability},\label{eq:trap-proj}\\
+ \operatorname{dist}_{H^1(B_R)}
+       (U_{\varepsilon,a}[v_\varepsilon],\mathcal O_\triangle)
+       &\longrightarrow0 \quad\text{in probability}.\label{eq:trap-full}
+\end{align}
+If each $\Psi_\Omega$ is an exact minimizer of the unrestricted GP
+functional, \eqref{eq:trap-full} also holds in $C^k(\overline B_R)$ for
+every fixed $k$. These conclusions hold for every sequence tending to
+critical rotation. The orientation and translation in the orbit may
+depend on the sample and on $\Omega$.
+\end{corollary}
+
+\begin{proof}
+Write $D_\varepsilon=\nabla-i x^\perp/\varepsilon$,
+$A_\varepsilon=2\partial_{\bar z}+z/\varepsilon$, and
+$K_\varepsilon(v)=\|A_\varepsilon v\|_2^2$. Under the spatial scaling,
+$(E_\Omega-2\Omega)/\varepsilon$ is the energy (2.10) in \cite{ds}.
+On its bounded sublevels it differs by $O(\sqrt{\varepsilon})$ from
+\[
+ K_\varepsilon(v)+2\int |x|^2|v|^2+\int |v|^4 .
+\]
+The minimum of the latter tends to the Thomas--Fermi minimum, and
+$|v_\varepsilon|^2\rightharpoonup\rho_*$ in $L^2$
+\cite[Theorem~2.3, Proposition~2.4 and Corollary~2.5]{ds}.
+The interaction lower bound \cite[Proposition~5.3]{ds} and lower
+semicontinuity of confinement give the corresponding lower limits
+$b\int\rho_*^2$ and $2\int|x|^2\rho_*$. Their sum is the limit of
+the whole energy. Consequently $K_\varepsilon(v_\varepsilon)\to0$
+and $\int|v_\varepsilon|^4\to b\int\rho_*^2$ for the almost
+minimizers in the statement as well.
+
+For $r_\varepsilon=v_\varepsilon-p_\varepsilon$ the projection estimates
+\cite[Lemma~3.1]{ds} give
+\begin{equation}
+ \|r_\varepsilon\|_2\le\tfrac12\sqrt{\varepsilon K_\varepsilon},
+ \qquad \|D_\varepsilon r_\varepsilon\|_2\le\sqrt{3K_\varepsilon/2},
+ \qquad \|r_\varepsilon\|_4\le C\varepsilon^{1/4}\sqrt{K_\varepsilon}.
+ \label{eq:trap-rem}
+\end{equation}
+In particular $p_\varepsilon$ has uniformly bounded $L^4$ norm. The
+inequality $\||p_\varepsilon|^2-|v_\varepsilon|^2\|_2
+\le(\|p_\varepsilon\|_4+\|v_\varepsilon\|_4)\|r_\varepsilon\|_4$
+transfers weak density convergence and convergence of the integrals
+of the fourth powers to $p_\varepsilon$.
+
+Tile the whole macroscopic plane by half-open squares of side
+$h_\varepsilon=\varepsilon^{1/4}$. Let $m_\varepsilon$ be constant
+on each tile $Q$, with value $m_Q=\av_Q |p_\varepsilon|^2$. Tile
+averaging converges strongly to the identity on fixed $L^2$ test
+functions by density. Its self-adjointness thus gives
+$m_\varepsilon\rightharpoonup\rho_*$ in $L^2$. In the convention
+of \cite[(2.6)]{ds} the free-cell side is
+$L_\varepsilon=h_\varepsilon/\sqrt{\varepsilon}\to\infty$.
+Magnetic translation on each tile gives
+\[
+ e_Q:=\av_Q|p_\varepsilon|^4-c_{L_\varepsilon}m_Q^2\ge0,
+ \qquad c_{L_\varepsilon}\longrightarrow b .
+\]
+After summation, $c_{L_\varepsilon}\|m_\varepsilon\|_2^2
+\le\|p_\varepsilon\|_4^4$. The weak lower bound for the norm and its
+matching upper bound give
+\[
+ m_\varepsilon\to\rho_*\ \text{in }L^2,\qquad
+ \sum_Q |Q|e_Q=\|p_\varepsilon\|_4^4
+                 -c_{L_\varepsilon}\|m_\varepsilon\|_2^2\to0 .
+\]
+
+Choose a bounded neighborhood of $\overline U$ still inside the
+positive bulk. All tiles meeting $U$ eventually lie in this neighborhood.
+Outside tiles of total area $o(1)$ among these, $m_Q$ is bounded below by
+a fixed positive number and $e_Q=o(1)$ uniformly: choose a threshold
+tending to zero sufficiently slowly in the preceding nonnegative sum.
+For the lower bound on $m_Q$ use strong convergence and the positive
+minimum of $\rho_*$ on the neighborhood's closure. Each retained tile,
+after division by $\sqrt{m_Q}$, is a normalized free square of
+quartic ratio $c_{L_\varepsilon}+e_Q/m_Q^2\to b$.
+In the unit-area convention of \cite[Theorem~1.1]{core}, the side is
+$h_\varepsilon/\sqrt{\pi\varepsilon}$. That theorem applies uniformly
+over the retained tiles: a sequence of tiles on which a positive bad
+fraction persisted would contradict the theorem. A boundary strip
+of fixed microscopic width occupies a vanishing fraction of each tile.
+Summing the bad areas over the bounded neighborhood, then restricting
+to $U$, proves convergence in probability for tile-normalized profiles.
+Changing the denominator from $\sqrt{m_Q}$ to $\sqrt{\rho_*(a)}$
+preserves the conclusion since their ratio tends to one in probability.
+Successive magnetic translations contribute a constant phase allowed
+in $\mathcal O_\triangle$. Local uniform convergence of the holomorphic
+representatives on a slightly larger disk gives all derivatives on
+$\overline B_R$ by Cauchy's formula. This proves \eqref{eq:trap-proj}.
+
+For the residual in \eqref{eq:trap-blowup}, the Jacobian gives
+\[
+ \|U_{\varepsilon,a}[r_\varepsilon]\|_{L^2(B_R)}^2
+ \le \frac{\|r_\varepsilon\|_2^2}{\pi\varepsilon\,\rho_*(a)}.
+\]
+The phase cancels the constant vector potential. Differentiating shows
+that the squared $L^2(B_R)$ norm of
+$(\nabla_z-i\pi z^\perp)U_{\varepsilon,a}[r_\varepsilon]$ equals
+$\rho_*(a)^{-1}\int_{a+\sqrt{\pi\varepsilon}B_R}|D_\varepsilon r_\varepsilon|^2$.
+The ordinary gradient differs by a multiplier bounded by $\pi R$ on
+the disk. Thus \eqref{eq:trap-rem} gives
+$\sup_{a\in U}\|U_{\varepsilon,a}[r_\varepsilon]\|_{H^1(B_R)}\to0$.
+Together with \eqref{eq:trap-proj} this proves \eqref{eq:trap-full}.
+
+For an exact minimizer the Euler--Lagrange multiplier is
+$\mu_\Omega=E_\Omega(\Psi_\Omega)+\int|\Psi_\Omega|^4=2\Omega+O(\varepsilon)$.
+Use the exact rotating gauge, replacing $a^\perp$ by $\Omega a^\perp$
+in \eqref{eq:trap-blowup}, and denote the resulting physical profile by $V$.
+The change of phase tends to one in every $C^k(\overline B_R)$
+uniformly on the bulk set, since $1-\Omega=\varepsilon^2$.
+Writing $y=a/\sqrt{\varepsilon}$, the rescaled equation is
+\[
+ -(\nabla_z-i\pi\Omega z^\perp)^2 V
+ =\pi\bigl(\mu_\Omega-(1-\Omega^2)|y+\sqrt\pi z|^2
+                    -2\varepsilon\rho_*(a)|V|^2\bigr)V .
+\]
+On every fixed disk the linear coefficients and their derivatives are
+bounded uniformly for $a\in U$. If the $H^1$ norms are bounded on a
+slightly larger disk, the two-dimensional Sobolev embedding bounds
+the cubic term in $L^2$. The interior $W^{2,2}$ estimate, followed
+by $W^{2,t}$ estimates for finite $t>2$ and differentiation of the
+equation, bounds every $C^{k+1}$ norm on $\overline B_R$. Apply this
+to good windows for \eqref{eq:trap-full} on the larger disk. By
+compactness any sequence of such windows whose $H^1$ distances tend to
+zero has a subsequence converging in $C^k(\overline B_R)$ to the same
+theta orbit. This proves the assertion in probability for exact
+minimizers.
+\end{proof}
+
+The projected fields have the triangular local vortex pattern by
+holomorphic convergence. For exact unrestricted minimizers the
+$C^1$ conclusion controls their actual vortices as well. Near a simple
+theta zero, the real derivative of the limiting complex map is
+invertible and orientation preserving. On a sufficiently small
+disk, $C^1$ perturbations are injective by comparison with this
+derivative, and boundary degree gives a zero in the disk. Away from
+these disks the limiting modulus is bounded below on compact sets.
+Thus on an observation window whose limiting boundary misses the
+zeros, they converge locally one for one, with positive winding.
+
+For general almost minimizers the topology in \eqref{eq:trap-full}
+controls local $L^t$ norms for every finite $t$. The sampling hypothesis
+is essential. At a prescribed bulk center $a$ one can add to an
+LLL almost minimizer a magnetically translated coherent packet of fixed
+macroscopic peak height and width $\sqrt{\varepsilon}$. Its $L^2$ and
+$L^4$ norms are respectively $O(\sqrt{\varepsilon})$ and
+$O(\varepsilon^{1/4})$, its confinement norm is $O(\sqrt{\varepsilon})$,
+and it lies in $\ker A_\varepsilon$. After mass normalization the
+simplified energy changes by $o(1)$, so the physical energy excess
+remains $o(\varepsilon)$. The packet phase can increase the modulus
+at the prescribed center above the largest normalized theta modulus.
+This illustrates why the theorem specifies positive-area bulk sampling
+even when the almost-minimizing fields already lie in the LLL.

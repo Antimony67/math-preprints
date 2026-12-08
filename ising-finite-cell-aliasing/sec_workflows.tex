@@ -1,0 +1,74 @@
+\section{Cross-size workflows and the limits of a footprint audit}
+\label{sec:workflows}
+
+Published size transfer takes two different forms: comparison with reference labels at a new size, and deployment to larger systems where an equally resolved reference is unavailable.
+Table~\ref{tab:workflows} separates these evidence levels and the observable being learned.
+The sources include successful size transfer; they do not provide a controlled attribution of an error to the finite-cell kernel studied here.
+
+The geometry of the actual readout matters.
+For an additive energy $E=\sum_x\varepsilon(\mathcal P_x)$, a bound on the coordinate spans of all realizable patterns provides the sufficient condition of Sec.~\ref{sec:geometry}.
+A scalar model with $T$ nearest-neighbor message-passing steps and on-site inputs has an input diameter at most $2T$ in each coordinate before summation.
+For a \emph{directly supervised local output}, the relevant collision check is instead injectivity of the map from its input offsets to the periodic cell.
+A width-$w$ window is collision free when $w\le L$; this does not imply statistical identification from a finite sample.
+An energy-gradient label retains all energy null directions because differentiation annihilates any identically zero training-cell energy.
+It must not be treated as direct supervision of the latent local energy.
+
+These footprint observations concern local function envelopes, not automatic certificates for arbitrary published networks.
+Global pooling followed by a nonlinear head, virtual nodes, winding loops, and size-dependent preprocessing require their own observation maps.
+For non-Abelian link variables the scalar-spin Fourier theorem also cannot simply be invoked without specifying the function basis and its algebraic identities.
+A conservative footprint bound that exceeds the sufficient threshold means that the certificate is unavailable; it does not prove a realizable collision or a failed prediction.
+
+\begin{table*}[t]
+\caption{Cross-size evidence from primary sources. ``Deployment'' means a larger-system application, not a new-size reference-error test. Sizes refer to linear lattice dimensions; non-square cells are written explicitly. Detailed source locations and limitations are in the Supplemental Material.}
+\label{tab:workflows}
+{\small
+\begin{tabular}{p{3.0cm}p{2.8cm}p{4.0cm}p{6.2cm}}
+\toprule
+Workflow & Supervision & Size-transfer evidence & What the audit can conclude\\
+\midrule
+\raggedright Double-exchange force field~\cite{ZhangChern2021ArrestedPhaseSeparation}
+& \raggedright Fields derived from a summed local energy
+& \raggedright $30^2$ training, $100^2$ deployment
+& \raggedright Related code suggests $r_c=\sqrt{26}$, hence a local spin span bound 10. The cutoff has not been bound to this paper's released checkpoint, so no unconditional safety certificate is assigned.\tabularnewline
+\raggedright Itinerant-magnet CNN~\cite{Cheng2023CNNMagnets}
+& \raggedright Direct local torque
+& \raggedright $48^2$ training, $96^2$ deployment; reference comparison at $48^2$
+& \raggedright Ten $5\times5$, stride-one convolutions give width 41. The input window is collision free on the training cell; the total-energy criterion $L>2D$ is not the criterion for this direct-output model.\tabularnewline
+\raggedright Holstein GNN~\cite{FanChern2026HolsteinGNN}
+& \raggedright Direct force; separate energy-gradient architecture
+& \raggedright ED comparison at $40^2$ and direct-force deployment at $200^2$
+& \raggedright Tables specify eight direct-force layers and four energy blocks. The examined preprint does not fix the source size in the dataset paragraph; the large-system result is not assigned to the energy-gradient variant.\tabularnewline
+\raggedright Wilson-loop GNN~\cite{RayatChern2026WilsonLoopGNN}
+& \raggedright Energy, local density, or energy-gradient forces
+& \raggedright Examined benchmarks use $20^2$
+& \raggedright The described architecture includes winding-loop virtual nodes communicating globally. A local-layer footprint alone does not certify this full architecture.\tabularnewline
+\raggedright L-CNN~\cite{Favoni2022LCNN}
+& \raggedright Site-resolved Wilson loops
+& \raggedright Reference-label tests from $8^2$ to $16^2,32^2,64^2$
+& \raggedright Supplementary Sec.~III uses shifts $0\le k\le K$. Local support bounds may wrap even for the small model. The reported accuracy does not isolate a causal wrapping penalty.\tabularnewline
+\raggedright Translation-equivariant CNN~\cite{Bulusu2021TranslationalEquivariance}
+& \raggedright Global lattice observables
+& \raggedright $60\times4$ training; tests include $100\times5$, $125\times8$, $200\times10$
+& \raggedright A $2\times2$ local window is reported for the EQ model; any nonlinear post-pooling readout must also be included in an operator audit. Cross-size prediction is demonstrated, not aliasing attribution.\tabularnewline
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+The direct-torque model of Cheng \emph{et al.}~\cite{Cheng2023CNNMagnets} is a concrete additional workflow: its $48\times48$ training and $96\times96$ skyrmion deployment are explicit, as is the width-41 receptive field.
+It provides an experimentally relevant distinction between a local-output model and a summed-energy model, even when both ultimately produce spin torques.
+Fan and Chern~\cite{FanChern2026HolsteinGNN} provide direct-force and energy-gradient variants in the same scalar-lattice setting; their large-system figure uses the direct-force variant.
+This is a useful starting point for a future matched-supervision comparison, provided the source cell, boundary conditions, and exact checkpoint are first fixed.
+Neither paper establishes that an energy alias causes its observed errors.
+
+Two previously tempting shortcuts are invalid.
+The Wilson-loop architecture includes global winding information through virtual nodes, so counting only local message-passing layers omits a dependency path.
+For L-CNNs, the primary text uses the inclusive range $0\le k\le K$, rather than $0\le k<K$.
+For the $4\times4$-loop architectures in its Table~5, the sums of positive shift bounds are 10, 14, and 16 before adding the plaquette extent.
+These are conservative dependency bounds, not counts of surviving independent loop patterns; a model-specific loop audit is still required.
+Their Table~15 reports small cross-size errors, which demonstrates successful prediction but neither proves nor excludes a finite-cell ambiguity.
+
+The survey supports three practical checks.
+Report the complete dependency graph, training geometry, and supervision interface.
+Audit the realized model class, or use a clearly labeled sufficient envelope bound, before relying on same-cell validation.
+Compare predictions with reference quantities on at least one new size, and retain matched sufficient-size or mixed-size controls when testing an aliasing mechanism.
+The present evidence justifies these checks without claiming that a published model is harmed by aliasing.

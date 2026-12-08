@@ -1,0 +1,22 @@
+# LaTeX build files (keep the .bbl files: the Ising paper has no .bib)
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.toc
+*.blg
+*.bcf
+*.run.xml
+*.xdv
+
+# Lean build output
+.lake/
+
+# Python
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store

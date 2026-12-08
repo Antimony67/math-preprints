@@ -1,0 +1,163 @@
+\section{Shear, sharp observation scales and the square-flux gap}
+\label{sec:shear-flux}
+
+For weighted fields use $M_a u(z)=e^{-\pi i\sigma(a,z)}u(z+a)$ with
+$\sigma(a,z)=\operatorname{Im}(\bar a z)$. The commutator is
+\begin{equation}
+ M_aM_v=e^{2\pi i\sigma(a,v)}M_vM_a .
+ \label{eq:shear-comm}
+\end{equation}
+It detects a small mismatch of periods even when the positions,
+orientations and global phases of the comparison fields are free.
+
+\begin{lemma}\label{lem:period-mismatch}
+Suppose $u,g$ are weighted fields on the plane,
+$M_a u=\alpha u$, $M_v g=\zeta g$ with $|\alpha|=|\zeta|=1$,
+and $\|u-g\|_{L^\infty(B_R)}\le\eta$. Let integers $k,l\ge1$
+and $z$ be such that $z,z+ka,z+lv,z+ka+lv$ belong to $B_R$.
+Then
+\[
+ |e^{2\pi i kl\sigma(a,v)}-1|\,|u(z)|\le4\eta .
+\]
+If $|u(z)|\ge c_0>0$ and the four corners lie in $B_R$ for all
+$1\le k\le K$, $1\le l\le M$, then, for sufficiently small
+$\eta/c_0$,
+\[
+ \operatorname{dist}(\sigma(a,v),\Z)\le C\eta/(c_0 KM).
+\]
+\end{lemma}
+\begin{proof}
+At $x=z$ and $x=z+ka$ the closeness hypothesis gives
+$|M_{lv}u(x)-\zeta^l u(x)|\le 2\eta$.
+In \eqref{eq:shear-comm} with $ka,lv$, use these two inequalities
+and $M_{ka}u=\alpha^ku$ to obtain the first claim. Since
+$|e^{2\pi it}-1|\ge4\operatorname{dist}(t,\Z)$, all the numbers
+$kl\sigma(a,v)$ lie within $h=\eta/c_0$ of an integer.
+If $\operatorname{dist}(jb,\Z)\le h<1/3$ for $1\le j\le m$,
+write $n_j$ for the nearest integer to $jb$. The integer
+$n_{j+1}-n_j-n_1$ has absolute value at most $3h<1$, so $n_j=jn_1$
+and $|b-n_1|\le h/m$. Apply this first in $l$ with $b=k\sigma(a,v)$,
+then in $k$ with the improved tolerance $h/M$.
+\end{proof}
+
+Let $\ell=(2/\sqrt3)^{1/2}$ and take the unit-area triangular
+lattice $\Lambda$ with basis $(\ell,0),(\ell/2,\sqrt3\ell/2)$.
+Write $D_s=\operatorname{diag}(e^s,e^{-s})$ and choose a
+one-flux theta field $u_s$ on $\Lambda_s=D_s\Lambda$, normalized
+to unit mean intensity. Its quartic energy is
+\[
+ b(s)=\sum_{(x,y)\in\Lambda}
+       \exp[-\pi(e^{2s}x^2+e^{-2s}y^2)].
+\]
+Indeed the symplectic dual of a planar lattice of covolume one is
+the lattice itself. All its translations act by scalars on the
+one-flux section, so the squared normalized Weyl coefficients in the
+periodic Parseval formula equal one. Gaussian decay permits two
+termwise derivatives uniformly near $s=0$. On each shell, sixfold
+symmetry gives mean zero for $x^2-y^2$ and mean $|v|^4/2$ for
+$(x^2-y^2)^2$. Thus $b'(0)=0$ and
+\[
+ b''(0)=\sum_{v\in\Lambda\setminus\{0\}}
+ 2\pi |v|^2(\pi |v|^2-2)e^{-\pi |v|^2}>0,
+\]
+since the first squared radius is $2/\sqrt3$. In particular,
+$b(s)-b_\triangle\asymp s^2$ for all sufficiently small $|s|$.
+
+\begin{theorem}\label{thm:shear-obstruction}
+There are absolute constants $c,s_0,R_0>0$ such that for
+$|s|\le s_0$, $R\ge R_0$, and every center $a_0$,
+\[
+ \inf_{g\in\mathcal O}\|M_{a_0}u_s-g\|_{L^\infty(B_R)}
+ \ge c\min\{1, |s|R^2\}.
+\]
+Consequently the power $R^4$ in Theorem~\ref{thm:growing-windows}
+is sharp up to a constant for large $R$. There are sequences with
+energy excess $\delta\downarrow0$ and $R\asymp\delta^{-1/4}$
+on which the window error stays bounded below at every center.
+\end{theorem}
+\begin{proof}
+The horizontal period $a=(\ell e^s,0)$ remains a magnetic
+eigenperiod after translation, although its boundary phase can change.
+Any $g\in\mathcal O$ has two primitive basis periods $v_1,v_2$ of
+length $\ell$ forming a positively oriented area-one parallelogram.
+For all small $s$ a disk of an absolute radius about zero contains a
+fundamental cell of the intensity of $M_{a_0}u_s$. Its cell mean
+is one, so choose $z$ in that disk with $|M_{a_0}u_s(z)|\ge1$.
+For $1\le k,l\le\lfloor c_1R\rfloor$ and either basis vector,
+the four corners of Lemma~\ref{lem:period-mismatch} stay in $B_R$
+if $c_1>0$ is sufficiently small and $R_0$ sufficiently large.
+
+If the comparison error $\eta$ is below a fixed small constant,
+both $\sigma(a,v_i)$ are within $C\eta/R^2$ of integers.
+The coefficients of $a$ in the basis $(v_1,v_2)$ are
+$\sigma(a,v_2)$ and $-\sigma(a,v_1)$.
+Thus $a$ is within $C'\eta/R^2$ of a vector in the comparison
+lattice. Its length tends to $\ell$ as $s\to0$. The positive gap
+between the first and second triangular shells forces that lattice
+vector to have length $\ell$, giving
+$\ell |e^s-1|\le C'\eta/R^2$. This proves the bound, including the
+case of errors above the fixed threshold by reducing $c$.
+The lower bound holds pointwise in the center. At any fixed large
+$R$, taking $s\to0$ and dividing its square by $b(s)-b_\triangle$
+forces any universal prefactor of $\delta$ to be at least $c'R^4$.
+Taking $R=|s|^{-1/2}$ gives the sequence at the critical scale.
+\end{proof}
+
+\begin{corollary}[Finite square flux]\label{cor:square-flux-gap}
+For a square torus of side $L=\sqrt N$, $N\in\mathbb N$, $N\ge1$,
+let $b_N$ be the infimum of the quartic energy of scalar LLL sections
+of mean intensity one, with any prescribed admissible boundary phase.
+There is an absolute $c>0$ such that
+\[
+ b_N-b_\triangle\ge cN^{-2}\qquad (N\ge1).
+\]
+For the infinite sequence $N_j=2p_jq_j$ defined by
+$p_j+\sqrt3\,q_j=(2+\sqrt3)^j$, $j\ge1$, one has
+$b_{N_j}-b_\triangle\asymp N_j^{-2}$.
+\end{corollary}
+\begin{proof}
+Every section on the square, as well as each of its magnetic
+translates, has eigenperiods $a_1=(L,0)$ and $a_2=(0,L)$.
+Take $R=C_1L$ for a sufficiently large absolute $C_1$.
+Suppose such a field $u$ were within $\eta$ of some $g\in\mathcal O$
+on $B_R$. Select $z$ in a fixed-size disk about zero with $|g(z)|\ge1$
+by its unit cell mean, so $|u(z)|\ge1-\eta$. For each of the four
+pairs $(a_i,v_j)$ as above, the four corners fit for $k=1$ and
+$1\le l\le\lfloor L\rfloor$. Indeed $L\ge1$ and their distances
+from zero are at most $|z|+L+\ell L$.
+Lemma~\ref{lem:period-mismatch}, with $\lfloor L\rfloor\ge L/2$,
+produces comparison-lattice vectors $w_i$ with
+$|w_i-a_i|\le C_2\eta/L$ for sufficiently small $\eta$.
+In particular
+\[
+ \big||w_i|^2-N\big|\le C_3\eta,\qquad
+ |w_1\cdot w_2|\le C_3\eta .
+\]
+Squared lengths in an area-one triangular lattice belong to
+$(2/\sqrt3)\Z$ and pairwise dot products to $(1/\sqrt3)\Z$.
+For an absolute $\eta_0>0$ sufficiently small, $\eta<\eta_0$
+would therefore force the two vectors to have the same nonzero length
+and to be orthogonal. Their absolute determinant would equal their
+common squared length, a nonzero element of $(2/\sqrt3)\Z$. But
+the determinant of two vectors in an area-one lattice is an integer.
+This is impossible. Thus every center has error at least $\eta_0$ at
+radius $C_1L$. Theorem~\ref{thm:growing-windows} gives
+$\eta_0^2\le C(1+C_1L)^4(\av|u|^4-b_\triangle)$, proving the
+lower bound.
+
+For the upper bound, take a positive Pell solution
+$p^2-3q^2=1$ from the displayed sequence, and set
+$e^{2s}=\sqrt3\,q/p$. The lattice $\Lambda_s$ contains perpendicular
+rectangular periods of lengths $A=\ell e^s$ and
+$B=\sqrt3\,\ell e^{-s}$. Since $B/A=p/q$, their multiples
+$pA=qB$ generate a square supercell of area
+$N=pqAB=2pq$. The one-flux theta on $\Lambda_s$ is a section on
+this square with the same cell means. Any prescribed admissible pair
+of square boundary phases can be attained by a further magnetic
+translation: the two phases acquire characters
+$e^{2\pi i\sigma(a_i,c)}$, which range over the full two-torus as $c$
+varies. Finally $s=\tfrac14\log(1-p^{-2})=O(p^{-2})=O(N^{-1})$.
+The energy estimate for $b(s)$ proves the stated upper bound along
+this sequence. It also realizes the sharpness examples of
+Theorem~\ref{thm:shear-obstruction} on square magnetic tori.
+\end{proof}

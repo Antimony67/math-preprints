@@ -1,0 +1,176 @@
+\section{The Ginzburg--Landau order parameter on a torus with prescribed field}
+\label{sec:frozen-gl}
+
+Let \(L^2\) be a positive integer and impose magnetic-periodic boundary
+conditions on \(Q_L\), with any fixed choice of its allowed boundary
+phases. In the symmetric gauge put
+\[
+ A_0(x)=\pi(-x_2,x_1),\qquad D_j=-i\partial_j-(A_0)_j,\qquad
+ a=D_1+iD_2=-2i(\partial_{\bar z}+\pi z/2).
+\]
+Thus \(\operatorname{curl} A_0=2\pi\) and \(\ker a\) consists of the
+weighted holomorphic fields $u_F$ of the companion theorem. Consider the energy on magnetic
+\(H^1\) sections
+\[
+ E_{b,L}(u)=\int_{Q_L}\left\{\frac{b}{2\pi}|Du|^2-|u|^2
+                                     +\tfrac12|u|^4\right\},
+ \qquad e_{b,L}=\inf_u E_{b,L}(u).
+\]
+The factor \(1/(2\pi)\) makes the linear threshold \(b=1\).
+For \(c\in\mathbb C\), write
+\((W_cv)(z)=e^{-\pi i\operatorname{Im}(\bar c z)}v(z+c)\) for the
+magnetic translation of a field on the cover.
+
+\begin{theorem}\label{thm:frozen-gl}
+Let \(L_j\to\infty\), \(L_j^2\in\mathbb N\), and
+\(0<b_j\uparrow1\). Put \(\epsilon_j=1-b_j\). Without any relation
+between the two rates,
+\[
+        \frac{e_{b_j,L_j}}{\epsilon_j^2 L_j^2}
+                \longrightarrow-\frac1{2b_\triangle}.
+\]
+If \(E_{b_j,L_j}(u_j)-e_{b_j,L_j}=o(\epsilon_j^2L_j^2)\), put
+\(v_j=u_j/\sqrt{\epsilon_j}\). Then
+\[
+ \av_{Q_{L_j}}|v_j|^2\longrightarrow b_\triangle^{-1},\qquad
+ \av_{Q_{L_j}}|v_j|^4\longrightarrow b_\triangle^{-1},\qquad
+ \av_{Q_{L_j}}|a v_j|^2=o(\epsilon_j).
+\]
+For a uniform center \(c\in Q_{L_j}\) and every fixed disk \(B_R\),
+\[
+  \inf_{F\in\mathcal T}
+    \|W_cv_j-b_\triangle^{-1/2}u_F\|_{H^1(B_R)}
+          \longrightarrow0\quad\hbox{in probability}.
+\]
+If the sections \(u_j\) are also critical points, the same conclusion
+holds in \(C^k(\overline B_R)\) for each fixed nonnegative integer \(k\).
+\end{theorem}
+
+\begin{proof}
+The magnetic boundary conditions cancel boundary terms in integration
+by parts. Since \([D_1,D_2]=2\pi i\), one has \(D_1^2+D_2^2=a^*a+2\pi\).
+For \(u=\sqrt\epsilon\,v\), \(\epsilon=1-b\), this gives the exact identity
+\begin{equation}\label{eq:frozen-decomposition}
+ \frac{E_{b,L}(u)}{\epsilon^2 L^2}
+   =\frac{b}{2\pi\epsilon}\av|av|^2-\av |v|^2+\tfrac12\av |v|^4 .
+\end{equation}
+All averages in the proof are over the period square in question.
+
+For an upper bound start with a fixed, bounded, unit-mean-intensity
+triangular field \(u_\triangle\) on the plane. Cut it off smoothly
+inside \(Q_L\), using a cutoff \(\chi_L\) equal to one except in a
+boundary strip of fixed width and with uniformly bounded gradient.
+Using the periodized right inverse \(K\) for
+\(\partial_{\bar z}+\pi z/2\) from \cite[Section~2]{core},
+form the exact lowest-level section
+\[
+     t_L=\chi_L u_\triangle-K((\partial_{\bar z}\chi_L)u_\triangle).
+\]
+Both cutoff expressions are extended with the boundary phases prescribed
+on the square. For \(p=2,4\) the source has normalized \(L^p\) norm
+\(O(L^{-1/p})\), since the strip has area \(O(L)\). The absolute
+kernel bound for \(K\) is independent of \(L\) and the phases.
+It follows that \(t_L-u_\triangle\) tends to zero in the normalized
+\(L^2\) and \(L^4\) norms on \(Q_L\).
+The bounded periodic intensity of \(u_\triangle\) therefore gives
+\(\av|t_L|^2\to1\) and \(\av|t_L|^4\to b_\triangle\).
+Optimizing a constant multiple of \(t_L\) in
+\eqref{eq:frozen-decomposition} gives the required upper limit,
+independently of \(\epsilon\).
+
+For the lower bound it suffices to take a sequence with bounded-above
+normalized energy. Writing \(m_j=\av|v_j|^2,\ t_j=\av|v_j|^4\),
+one has \(m_j\le t_j^{1/2}\). Equation \eqref{eq:frozen-decomposition}
+therefore bounds \(t_j,m_j\), gives \(\av |av_j|^2=O(\epsilon_j)\),
+and bounds \(\av|Dv_j|^2\). Pass to a subsequence on which \(t_j,m_j\)
+converge. Sample \(c\) uniformly on the square and multiply \(W_cv_j\)
+by an independent uniform phase. The resulting laws are magnetically
+stationary, since changing the lift of the center or composing magnetic
+translations only adds a constant phase.
+On each fixed disk their expected squared \(H^1\) norms are bounded:
+the translated covariant derivatives have the same averaged mass, and
+\(A_0\) is bounded on that disk. Markov's inequality, Rellich compactness
+and diagonal extraction give a subsequential local law in \(L^2_{\rm loc}\).
+Since the expected squared local \(L^2\) norm of \(av_j\) after translation
+tends to zero, the limiting random field \(V\) satisfies \(aV=0\)
+in distributions almost surely. Equivalently, after removing the
+Gaussian, \(V\) has an entire representative.
+
+For a fixed disk \(B\), square integrability of the random variable
+\(|B|^{-1}\int_B|W_cv_j|^2\) is uniform by Jensen and the bound on
+\(t_j\). Uniform integrability and stationarity give
+\(\mathbb E|V(0)|^2=m=\lim m_j\). Lower semicontinuity of
+\(\int_B |V|^4\) for local \(L^2\) convergence gives
+\(\mathbb E|V(0)|^4\le\liminf t_j\). The stationary lowest-level
+inequality yields
+\(\mathbb E|V(0)|^4\ge b_\triangle m^2\). This also follows by applying
+the finite free-square bound to every realization, taking expectations,
+using Jensen and letting the square grow. Consequently
+\[
+ \liminf_j\frac{E_{b_j,L_j}(u_j)}{\epsilon_j^2 L_j^2}
+   \ge -m+\tfrac12 b_\triangle m^2
+   =-\frac1{2b_\triangle}
+       +\frac{b_\triangle}{2}(m-b_\triangle^{-1})^2 .
+\]
+For near minimizers equality throughout is forced by the trial bound.
+Thus \(m=b_\triangle^{-1}\),
+\(\lim t_j=\mathbb E|V(0)|^4=b_\triangle^{-1}\), and the nonnegative
+first term in \eqref{eq:frozen-decomposition} tends to zero.
+The stationary equality classification \cite[Section~6]{core}, applied to \(\sqrt{b_\triangle}V\),
+shows that every subsequential local law is supported on
+\(\{b_\triangle^{-1/2}u_F:F\in\mathcal T\}\).
+This compact family is phase invariant, so local \(L^2\) distance
+to it tends to zero in probability for the original random translates.
+
+To upgrade the distance, choose a cutoff \(\eta\) supported on \(B_{R+1}\)
+and equal to one on \(B_R\). For the difference \(w\) of a translated
+field and any member of the limiting family, integration by parts
+and the product rule give
+\[
+  \|w\|_{H^1(B_R)}^2\le C_R
+  \left(\|a(W_cv_j)\|_{L^2(B_{R+1})}^2+
+                    \|w\|_{L^2(B_{R+1})}^2\right).
+\]
+Indeed \(\|D(\eta w)\|_2^2=\|a(\eta w)\|_2^2+2\pi\|\eta w\|_2^2\)
+and the comparison field is killed by \(a\). The first term on the
+right tends to zero in mean. Taking the infimum proves the \(H^1\)
+assertion.
+For critical points one additionally has
+\[
+ \frac{b_j}{2\pi}D^2(W_cv_j)=W_cv_j-\epsilon_j|W_cv_j|^2 W_cv_j ,
+ \qquad D^2=D_1^2+D_2^2 .
+\]
+On each disk the \(H^1\) norms are bounded in probability.
+The planar embedding into local \(L^6\) bounds the cubic term in
+\(L^2\) in probability. Interior elliptic estimates first give the
+same property in \(H^2\) on a smaller disk. Iteration by the Sobolev
+algebra property above order one gives it in every fixed Sobolev
+order on interior disks. Compact embedding then gives tightness in
+\(C^k(\overline B_R)\). The local \(L^2\) limit already identified
+determines each such subsequential law.
+\end{proof}
+
+For critical near minimizers the \(C^1\) conclusion also controls
+vortices on typical observation windows. On any subsequence realizing
+a local limit, its zeros are simple and the limiting Haar translate has
+almost surely no zero on a prescribed circular boundary. Near each
+interior zero the limiting real differential is invertible with
+positive determinant. On a sufficiently small disk the differentials
+of \(C^1\)-nearby fields stay close to this fixed matrix, giving
+injectivity there. Boundary degree gives existence of a zero in the
+disk, and uniform separation from zero on the remaining compact set
+excludes any others. Thus the local zeros of the approximants on such
+windows converge to the triangular zeros, each with winding number one.
+
+The Landau-level reduction and the bulk energy coefficient have
+earlier proofs. Aftalion and Serfaty \cite[Proposition~1.1]{as} estimate the
+lowest-level projection of a minimizing order parameter divided by
+\(\sqrt{1-b}\). Their stated H\"older estimate for the remainder carries
+a factor proportional to the torus size.
+Fournais and Kachmar \cite{fk} related the bulk term in the bounded-domain
+superconducting energy to the periodic Abrikosov problem.
+Kachmar records the field-one periodic quadratic form, the lowest-level
+quartic energy, and the thermodynamic identity in \cite[(1.3)--(1.9)]{kachmar}.
+The conclusion above concerns the microscopic local law for
+near-minimizing order parameters in the prescribed constant field.
+

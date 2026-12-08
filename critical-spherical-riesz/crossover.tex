@@ -1,0 +1,91 @@
+\section{Critical energies and the varying-exponent transition}
+\label{sec:sphere-crossover}
+
+We retain $p=d/2$, $u=s/2$, $\rho=\pi^p/\Gamma(p)$ and the finite
+part $K_L$ of $Z_L(2u)$ at $u=p$. Put $r=\rho/A$. The meromorphic
+continuation of the continuous energy is
+\[
+ V_{2u,d}=4^{-u}\frac{\Gamma(2p)\Gamma(p-u)}
+                          {\Gamma(p)\Gamma(2p-u)} .
+\]
+
+\begin{theorem}\label{thm:sphere-crossover}
+For every sequence \(s_N\to d\),
+\begin{equation}\label{eq:crossover-meromorphic}
+ \frac{\mathcal E_{s_N}(N)}{N^2}
+  =V_{s_N,d}+\frac{a_N^{s_N}}{N}\,Z_L(s_N)
+     +o\!\left(N^{s_N/d-1}\right).
+\end{equation}
+At \(s_N=d\) the two terms on the right are evaluated together by continuity in the exponent at fixed \(N\). In particular, if
+\(s_N=d(1+\lambda/\log N)\), then uniformly on bounded real \(\lambda\)-intervals,
+\begin{equation}\label{eq:crossover-window}
+ \frac{\mathcal E_{s_N}(N)}{N^2}
+  =\frac rp\frac{e^\lambda-1}{\lambda}\log N
+     +C_{\rm sph}+e^\lambda C_{\rm lat}+o(1),
+\end{equation}
+where the quotient at zero is one and
+\[
+ C_{\rm sph}=r(\log4-\gamma-\psi(p)),\qquad
+ C_{\rm lat}=\frac{K_L}{A}-\frac rp\log A.
+\]
+Thus the critical quadratic coefficient on \(\mathbb S^8\) and \(\mathbb S^{24}\) is \(C_{\rm sph}+C_{\rm lat}\). These are the finite parts in \cite[Conjecture~5]{bhs}; the estimate here has remainder \(o(N^2)\) at \(s=d\).
+\end{theorem}
+
+\begin{proof}
+Set $D=4\pi a_N^2$. For a fixed pole and a uniform point, the squared
+chord length divided by four has the $\mathrm{Beta}(p,p)$ law.
+Together with $A=(4\pi)^p\Gamma(p)/\Gamma(2p)$ this gives
+\[
+ B_N(t)=\frac{D^p}{\Gamma(p)}\int_0^1 e^{-Dtw}w^{p-1}(1-w)^{p-1}\,dw .
+\]
+The factor $(1-w)^{p-1}$, extended by zero at $w>1$, differs from
+one by at most $C_pw$. Comparison with the full gamma integral gives
+\begin{equation}\label{eq:crossover-background}
+ 0\le t^{-p}-B_N(t)\le\frac{C_p}{D t^{p+1}},\qquad
+ R_N(u):=\int_1^\infty t^{u-1}(B_N(t)-t^{-p})\,dt=O_p(D^{-1})
+\end{equation}
+uniformly for $|u-p|\le 1/2$. For $0<u<p$ the continuous row on
+$[1,\infty)$ integrates against $t^{u-1}$ to $-1/(u-p)+R_N(u)$.
+Combining \eqref{eq:finite-s} and \eqref{eq:lattice-mellin} now gives
+the exact identity
+\begin{equation}\label{eq:crossover-exact}
+ \frac{E_{2u}(X)}{N^2}=V_{2u,d}+\frac{a_N^{2u}}N Z_L(2u)
+       +\frac{\pi^u a_N^{2u}}{N\Gamma(u)}\bigl[J_N(u)-J_L(u)-R_N(u)\bigr].
+\end{equation}
+Both sides are real analytic on $0<u<p+1$ after cancellation of the
+pole at $p$. Indeed, \eqref{eq:crossover-background} permits any
+fixed power of $\log t$ in the local bounds for the derivatives of
+$R_N$. The identity extends to that interval, taking the joint limit
+at $p$.
+
+For any $u_N\to p$, \eqref{eq:fatou} lower bounds
+$\liminf_N\inf_X J_N(u_N)$ by $J_L(p)$. For the reverse inequality
+use the logarithmic minimizers in dimension two and the
+$s_0=d-1/2$ minimizers in the other two dimensions.
+The uniform convergence in the proof of
+Theorem~\ref{thm:riesz-anchor-transfer} holds on a compact interval
+about $p$ for these arrays. Therefore
+\begin{equation}\label{eq:crossover-recovery}
+ \inf_{\# X=N}J_N(u_N)\longrightarrow J_L(p).
+\end{equation}
+Taking infima in \eqref{eq:crossover-exact} gives
+\eqref{eq:crossover-meromorphic}.
+
+Finally, put $h=u-p$. Direct expansion gives
+\[
+ V_{2p+2h,d}=-\frac rh+C_{\rm sph}+O(h),\qquad
+ A^{-1-h/p} Z_L(2p+2h)=\frac rh+C_{\rm lat}+O(h).
+\]
+Setting $h=p\lambda/\log N$ multiplies the second term by
+$N^{h/p}=e^\lambda$. Combining the poles gives
+\eqref{eq:crossover-window}, with its value at $h=0$ defined by
+continuity. The error is uniform on bounded $\lambda$-intervals
+because \eqref{eq:crossover-recovery} holds along every $u_N\to p$.
+\end{proof}
+
+For the two-sphere, \(r=1/4\), \(C_{\rm sph}=(\log4)/4\), and \(C_{\rm sph}+C_{\rm lat}=c_*\) by Theorem~\ref{thm:sphere-critical}. Thus the ordered inverse-power minimum on either side of \(s=2\) satisfies
+\[
+ \frac{\mathcal E_{2+2\lambda/\log N}(N)}{N^2}
+   =\frac{e^\lambda-1}{4\lambda}\log N+e^\lambda c_*
+        +(1-e^\lambda)\frac{\log4}{4}+o(1).
+\]

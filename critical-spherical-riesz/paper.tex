@@ -1,0 +1,377 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,margin=1.04in]{geometry}
+\usepackage{amsmath,amsthm,mathtools,newtxtext,newtxmath,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Critical Riesz energy and microscopic crystals on spheres},pdfauthor={Shen Shuhe}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}\newcommand{\aTri}{a_\triangle}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.25em}
+\title{Critical Riesz energy and microscopic crystals on spheres}
+\author{Shen Shuhe\\[3pt]\small Southern University of Science and Technology, Shenzhen, China}\date{}
+\begin{document}
+\maketitle\vspace{-2.7em}
+\begin{abstract}
+We determine the coefficient of $N^2$ in the critical inverse-square
+energy on the unit two-sphere, obtaining the value in Brauchart's UP24
+Conjecture 2.1. The proof combines sharp Euclidean Gaussian energy
+bounds with an exact finite-size background subtraction. A second
+conclusion concerns the points themselves. At the natural spacing,
+near minimizers of the logarithmic, Thomson and critical energies have
+triangular local limits about a random area point or a random particle.
+Every family of elliptic Fekete sets attains the sharp microscopic energy
+coefficient for each positive inverse power. We give analogous transfer
+and local structure results in dimensions eight and twenty-four. In all three
+dimensions we compute the transition on both sides of the critical exponent,
+including its profile on a window of width $1/\log N$.
+\end{abstract}
+\section{Problem and statements}
+Use chordal distances on the unit $d$-sphere and count ordered pairs.
+Put $E_s(X)=\sum_{i\ne j}|x_i-x_j|^{-s}$ for $s\ne0$ and
+$E_{\log}(X)=-\sum_{i\ne j}\log|x_i-x_j|$. Positive powers are
+minimized and negative powers maximized. Write $A_d=|\mathbb S^d|$
+and $a_N=(N/A_d)^{1/d}$. Throughout, $p=d/2$ is fixed and $u=s/2$ is
+the variable half-exponent. We use the distance exponent for the Epstein
+zeta function $Z_L(s)=\sum_{v\in L\setminus\{0\}}|v|^{-s}$, initially
+defined for $s>d$. Thus $\frac{d}{du}Z_L(2u)=2Z_L'(2u)$.
+In the metric dilated by $a_N$, the sphere
+has area $N$ and average particle intensity one.
+
+Our critical result on $\mathbb S^2$ is
+\[
+ \min_X E_2(X)=\tfrac14N^2\log N
+             -0.0857684103009\ldots\,N^2+o(N^2).
+\]
+Theorem~\ref{thm:sphere-critical} gives the exact constant. The order
+of the remainder here is the one in UP24 \cite[Conjecture 2.1]{up24}.
+The stronger bounded remainder in \cite[Conjecture 5]{bhs} remains open.
+Steinerberger supplies the upper bound by an explicit construction
+\cite{steinerberger}. Kitamura's Gaussian localization and subcritical
+energy results \cite{kitamura} stop short of the critical exponent.
+The logarithmic coefficient on $\mathbb S^2$ follows from
+B\'etermin--Sandier and triangular planar minimality \cite{bs,oailog}.
+For the geometric conclusions we prove a local-process version of
+the Gaussian comparison.
+
+\begin{theorem}\label{thm:local-sphere}
+Let $d=2,8,24$, and let $L$ be respectively the covolume-one triangular,
+$E_8$ or Leech lattice. Fix $s\in(-2,\infty)$, using logarithmic energy
+at zero. Suppose $X_N$ differs from the optimum at exponent $s$ by
+$o(Na_N^s)$ in absolute energy (by $o(N)$ in the logarithmic case).
+Choose an area-uniform root and a uniform orthonormal tangent frame.
+In exponential coordinates multiplied by $a_N$ the point pattern
+converges in law, locally as a counting measure, to a uniformly
+translated copy of $UL$, where $U$ is Haar distributed on $O(d)$ and
+the translation is uniform modulo $UL$ conditional on $U$. Choosing
+one of the $N$ particles uniformly as the root gives the law of $UL$
+with a lattice point at the origin. Thus on $\mathbb S^2$ the six nearest
+neighbours of a typical particle approach an equilateral six-star of
+radius $(2/\sqrt3)^{1/2}$. No separation hypothesis is made on the
+given near optimizers. A finite number or a vanishing fraction of
+defective particles is consistent with the conclusion.
+\end{theorem}
+The fixed subcritical energy values come from \cite{kitamura}.
+The transfer in Theorem~\ref{thm:riesz-anchor-transfer} gives the
+energy input at and above the critical exponent, and gives an alternative
+proof on $\mathbb S^2$ for every positive exponent using logarithmic
+Fekete sets. The scale for $s>d$ is the leading energy scale.
+Theorems on elliptic Fekete configurations and their Riesz energies
+in \cite{etayo,hms} motivate the distinction between local structure,
+energy coefficients and uniform estimates at every individual node.
+For particles in the plane, Muratov and Simon recently announced
+periodic $1/r$ crystallization and rigidity, as well as a forthcoming
+logarithmic extension \cite{ms}. Their periodic model has different
+geometry from the spherical model here. We use the previously
+established lattice values throughout.
+
+\begin{corollary}[Spherical cap discrepancy]\label{cor:sphere-discrepancy}
+Write $D_2(X)$ for the root-mean-square discrepancy of the fraction of
+points in a cap, integrated against uniform center measure and Lebesgue
+height measure on $[-1,1]$. Put $D_N^*=\inf_{\#X=N}D_2(X)$. If
+\[
+ D_2(X_N)^2-(D_N^*)^2=o(N^{-1-1/d}),
+\]
+then both local limits in Theorem~\ref{thm:local-sphere} hold. In
+particular they hold whenever $D_2(X_N)/D_N^*\to1$.
+\end{corollary}
+\begin{proof}
+Stolarsky's invariance principle \cite{stolarsky} gives
+\[
+ D_2(X)^2=\kappa_d\!\left(V_{-1,d}-N^{-2}E_{-1}(X)\right),
+ \qquad \kappa_d=\frac{\Gamma((d+1)/2)}{d\sqrt\pi\,\Gamma(d/2)} .
+\]
+The assumed squared-discrepancy excess is therefore equivalent to a
+distance-sum deficit $o(N^{1-1/d})$. Apply the theorem with $s=-1$.
+The sharp asymptotic $(D_N^*)^2\asymp N^{-1-1/d}$ follows, for example,
+from \cite[Theorem~1.4]{kitamura}.
+\end{proof}
+
+\section{Spherical backgrounds and flat local limits}
+Let $g_t(z)=e^{-\pi t|z|^2}$ and define
+\[
+ G_N(t)=N^{-1}\sum_{i,j}g_t(a_N(x_i-x_j)),\qquad
+ B_N(t)=N\int_{\mathbb S^d}g_t(a_N(x-y))\,d\sigma_d(y),
+ \qquad \Theta(t)=\sum_{v\in L}g_t(v),
+\]
+where $\sigma_d$ is uniform probability and $x$ any point of the sphere.
+With $p=d/2$, spherical polar coordinates in the dilated sphere give
+\begin{equation}\label{eq:row-general}
+ B_N(t)=|\mathbb S^{d-1}|\int_0^{2a_N}
+      e^{-\pi tr^2}r^{d-1}(1-r^2/(4a_N^2))^{p-1}\,dr
+       \ \longrightarrow\ t^{-p},\qquad B_N(t)\le t^{-p}.
+\end{equation}
+In these dimensions $p\ge1$. The positive definite ambient Gaussian,
+tested on the signed measure $\sum_i\delta_{a_N x_i}-$ surface area
+measure, gives $G_N-B_N\ge0$. The diagonal gives $G_N-1\ge0$.
+The two inequalities apply at every finite $N,t$.
+
+\begin{lemma}\label{lem:process}
+For every fixed $t>0$ and every array, $\liminf_N G_N(t)\ge\Theta(t)$.
+If one $G_N(t_0)$ remains bounded, the area-rooted laws are locally
+tight and all subsequential limits $P$ are stationary of intensity one.
+For their reduced ordered factorial pair measure $\alpha_P$,
+\begin{equation}\label{eq:process}
+  \liminf_j (G_{N_j}(t)-1)\ge\int g_t\,d\alpha_P\ge\Theta(t)-1
+\end{equation}
+along the convergent subsequence, at every $t>0$.
+\end{lemma}
+\begin{proof}
+The first assertion for spherical Gaussian rows is also
+\cite[Proposition 5.1]{kitamura}. We provide the marked local argument.
+Let $\xi_N$ be the counting measure of particles in a frame at the random
+root on the dilated sphere; omit its cut locus, a null event.
+For fixed $R$, $\E\xi_N(B_R)^2\le C_{R,t_0}G_N(t_0)$:
+if two particles are seen, their chord distance is at most $2R$ and
+the probability the root sees the first is at most $C_R/N$.
+The resulting local bounds give tightness and preserve the first moment
+by uniform integrability. The root density in these coordinates is
+$N^{-1}(\sin(r/a_N)/(r/a_N))^{d-1}$, so the limiting intensity is one.
+The limiting process is invariant under orthogonal transformations and translations.
+For the latter, move the root by a fixed vector in its frame and parallel
+transport the frame along that geodesic. This transformation preserves
+the uniform frame law by rotation equivariance and uniqueness of Haar
+measure on the orthonormal frame bundle (or by writing it as a fixed
+right multiplication of an orthogonal matrix). On bounded coordinate
+sets the resulting change of chart converges uniformly to a Euclidean
+translation, by the exponential map on the round sphere. The local
+count bounds justify replacing the charts in continuous tests.
+
+For $0\le\chi\in C_c(\R^d)$ with $\int\chi=1$ and
+$0\le\phi\le g_t$ continuous with compact support, test the factorial
+sum $\sum_{u\ne v}\chi(u)\phi(v-u)$; unequal labels are counted even if
+a limiting position has multiplicity. This is a continuous nonnegative
+function of locally finite counting measures: subtract the diagonal
+from the product measure on a compact set. The exponential map on a
+tangent ball of radius $\pi a_N$ contracts Euclidean lengths into chord
+lengths. Moreover the chart Jacobian is at most one. The expectation of
+this sum before passage to the limit is consequently at most $G_N(t)-1$.
+The lower semicontinuity of nonnegative expectations gives the first
+inequality in \eqref{eq:process} by monotone approximation. Stationarity
+defines $\alpha_P$ by this factorial Campbell formula.
+
+The positive measure $\gamma_P=\delta_0+\alpha_P$ is translation
+bounded, by the second-moment bound on unit cubes and Cauchy--Schwarz
+on two translated cubes. Its Fourier transform dominates $\delta_0$:
+the reduced covariance $\gamma_P-dx$ of the random measure minus
+Lebesgue measure is positive definite, hence has positive Fourier
+transform as a tempered distribution. Equivalently test the covariance on
+$f*\widetilde f$ and use the Bochner--Schwartz theorem. At scale $t$
+take the sharp radial Gaussian minorant $h\le g_t$, $\widehat h\ge0$
+with direct and reciprocal lattice contact away from zero
+\cite{atomic,ckmrv}. Then
+\[
+ \int g_t\,d\alpha_P\ge\int h\,d\gamma_P-h(0)
+     \ge\widehat h(0)-h(0)=\Theta(t)-1
+\]
+by lattice Poisson summation. Possible multiplicities in $P$ do not
+affect the inequality, since $g_t\ge h$ also at zero.
+For the unrestricted liminf at one fixed $t$, choose a subsequence
+realizing it and take $t_0=t$ if it is finite.
+\end{proof}
+
+\section{Mellin saturation and microscopic classification}\label{sec:saturation}
+For $u=s/2$ (including $u=0$) define the nonnegative functional
+\begin{equation}\label{eq:JN}
+ J_N(u)=\int_0^1(G_N-B_N)t^{u-1}dt+
+                \int_1^\infty (G_N-1)t^{u-1}dt .
+\end{equation}
+Let $J_L(u)$ be the same expression with $(G_N,B_N)$ replaced by
+$(\Theta,t^{-p})$. The lattice expressions are finite for all real $u$
+by Poisson summation. For $u>-1$ the finite expression is finite for
+distinct points: $G_N-B_N=O_N(t)$ at zero and the off-diagonal sum
+decays exponentially at infinity. For $s>0$ put $c_s=\pi^u/\Gamma(u)$.
+Termwise integration gives for all $s>0$
+\begin{equation}\label{eq:all-positive}
+ \frac{E_s(X)}{Na_N^s c_s}=J_N(u)+\int_0^1(B_N-1)t^{u-1}\,dt.
+\end{equation}
+For $-2<s<d$, $s\ne0$, the convenient common identity is
+\begin{equation}\label{eq:finite-s}
+ J_N(u)=\frac{E_s(X)-N^2V_{s,d}}{Na_N^s c_s}
+                +\frac1u+\int_1^\infty B_N(t)t^{u-1}\,dt ,
+\end{equation}
+where $V_{s,d}$ is the uniform-probability double integral of
+$|x-y|^{-s}$. For $s<0$, $c_s<0$ and the convergent representation
+uses $g_t-1$, with the diagonal included. This gives the indicated
+constant for both signs. At $s=0$, putting $V_{\log,d}$ for the
+corresponding logarithmic double integral, the Frullani identity gives
+\begin{align}
+ J_N(0)&=2\left[\frac{E_{\log}(X)-N^2V_{\log,d}}{N}+\log a_N\right]
+  +\int_0^1 (1-e^{-\pi t})\frac{dt}t
+         +\int_1^\infty(B_N(t)-e^{-\pi t})\frac{dt}t . \label{eq:log-J}
+\end{align}
+The reference evaluation for $u\ne 0,p$ is the continued Mellin formula
+\begin{equation}\label{eq:lattice-mellin}
+ Z_L(2u)=\frac{\pi^u}{\Gamma(u)}
+       \left[J_L(u)-\frac1u-\frac1{p-u}\right]
+\end{equation}
+for the Epstein zeta function in the distance exponent. It follows by
+splitting at one and applying Poisson summation, first in the convergent
+half-plane and then by continuation. At zero it gives $Z_L(0)=-1$ and
+$J_L(0)=2Z_L'(0)+\gamma+\log\pi+1/p$, with the prime in the distance
+exponent. These identities match all constants in \eqref{eq:finite-s}
+and \eqref{eq:log-J} using \eqref{eq:row-general}.
+
+If $u_N\to u>-1$, Fatou applied separately on the two intervals gives
+\begin{equation}\label{eq:fatou}
+                \liminf_N J_N(u_N)\ge J_L(u).
+\end{equation}
+This uses \eqref{eq:row-general} and Lemma~\ref{lem:process} at fixed
+$t$, without first replacing the finite background under a singular integral.
+For $-2<s<d$ the known sharp energy coefficients \cite{kitamura}
+(or the classical log recovery on $\mathbb S^2$ plus the transfer
+below) identify the infimum limit in \eqref{eq:fatou}. Thus any array
+within the error in Theorem~\ref{thm:local-sphere} saturates it.
+The corresponding assertion for $s\ge d$ follows from the upper recovery
+proved below using separated minimizers at a lower exponent.
+
+Here is the consequence of saturation, also valid at varying exponents.
+Boundedness of $J_N(u_N)$ bounds each $G_N(t_0)$ by monotonicity on a
+compact interval to its left and the bounded background there. For any
+convergent area-rooted subsequence, the two liminf bounds in
+\eqref{eq:process} and equality of the two nonnegative integrals force
+$\int g_t\,d\alpha_P=\Theta(t)-1$ for almost all $t$. Gaussian
+domination and translation boundedness extend this equality to every
+$t>0$. Equivalently the radial pair measure is exactly the lattice
+shell measure: take the Laplace transform in $|x|^2$, weight the
+measures by $e^{-\pi|x|^2}$, and use polynomial density in
+$e^{-\pi|x|^2}\in[0,1]$. In particular there are no multiple points.
+The rows $G_N(t)$ themselves converge to $\Theta(t)$ for every $t$:
+a positive excess on a subsequence at $t_0$ persists on a fixed interval
+to its left by monotonicity and continuity, contradicting saturation
+in Fatou's lemma. The pointwise convergence and convergence of total
+mass give $L^1(dt)$ convergence of the nonnegative weighted integrands
+of \eqref{eq:JN} (with the relevant varying power included).
+
+\smallskip\noindent\emph{From radial pairs to the entire configuration.}
+Campbell's formula and a countable exhaustion show that almost surely
+every nonzero pair separation belongs to a true lattice shell.
+In dimension two the nearest distance is at least that of the unit-area
+triangular packing. One can apply the stationary equality characterization
+for densest disks \cite{radin}; we give a common arithmetic proof for the
+three dimensions. Multiply all coordinates in dimension two by $3^{1/4}$
+and leave the other dimensions unscaled. Squared pair distances now
+belong to $2\mathbb Z$. Take one point as anchor. Differences generate
+an additive group all of whose squared norms are even integers, by
+polarization of pair differences. This group is a discrete even integral
+lattice on its linear span, since every nonzero element has squared
+norm at least two. The original configuration lies in its affine coset.
+
+At full rank the integral Gram determinant is at least one in dimensions
+eight and twenty-four; in dimension two it is positive and $0$ or $3$
+modulo four, hence at least three. Undoing the planar scaling gives
+covolume at least one in all dimensions. Lower-rank cosets have zero
+ambient density. At each sample take centered boxes tending to infinity.
+The fraction of points per volume has limsup at most one in the original
+units; a uniform packing bound supplies domination. Its expectation is
+one at every size, so reverse Fatou forces full rank and covolume one
+almost surely. The intrinsically defined containing coset is covariant
+under translations; it has a uniformly positive shortest spacing and
+density one. Its stationary difference from the configuration has zero
+intensity (average on growing boxes and use dominated convergence).
+Hence almost surely the entire coset is filled.
+One can select an anchor measurably by taking a nearest point with
+lexicographic tie-breaking; the resulting coset is independent of
+that choice. All measurability assertions also follow by enumerating
+integer combinations of the countable differences.
+
+The resulting full lattice on each sample has Gaussian energy at least
+the optimal value. Its expected energy at a typical particle equals
+the lattice value by the radial identity. More explicitly a stationary
+law on full cosets has, conditional on the lattice, its unique uniform
+translation in the fundamental cell. All these lattices have unit density,
+so Palm conditioning leaves the distribution of the lattice unchanged.
+Equality therefore holds samplewise. The planar lattice uniqueness theorem
+and the exceptional-dimensional periodic uniqueness theorem identify
+the lattice with $L$ up to an orthogonal transformation \cite{montgomery,ckmrv}.
+The use of integrality to classify equality is related to the periodic
+argument in \cite[Corollary 5.2]{circle}. The sampling frame was uniform over both orientations. The sole
+$O(d)$-invariant probability on the orthogonal orbit of $L$ is its
+Haar image, including both handedness classes if they are distinct.
+The limit law is consequently unique.
+
+For particle-root sampling, test by a bounded continuous local observable
+with a smooth compactly supported unit-integral weight on the root particle
+in the area window. Averaging these weighted sums and then moving the
+root to that particle is the finite spherical Campbell identity: the
+transported tangent frame is Haar conditional on that fixed particle,
+and the total expected weight is $\int \chi(v)\operatorname{Jac}_N(v)dv
+\to1$. A radial $\chi$ suffices. In a bounded pair of windows the
+recentring differs from flat translation by $o(1)$; truncating the local
+counts first and using their uniformly integrable first moments justifies
+this change. Thus the limit is the Palm law of the identified random
+lattice. Equivalently work first with bounded Lipschitz cylinder tests
+of smooth compactly supported point observables and then use truncation.
+The gap to the next lattice shell and simplicity imply the nearest-neighbour
+claim. This proves the geometric assertions given saturation.
+
+\input{critical}
+\input{transfer}
+\input{crossover}
+
+\section*{Limits of the conclusions}
+These are statements about a typical microscopic observation, permitting
+defects and changes of orientation. The critical remainder proved here
+is subquadratic. Neither an optimal defect count on the sphere nor a
+bounded critical remainder follows from the compactness argument.
+The proofs in this paper use the cited Gaussian bounds and separation
+theorems. Accompanying Lean source treats finite identities appearing
+in the argument. The separate review record describes its scope and
+verification status; the limiting and classification theorems here
+are established by the mathematical proofs above.
+
+\section*{Acknowledgements}
+This work was developed with extensive assistance from AI systems. The author takes full responsibility for the content.
+
+\begin{thebibliography}{20}
+\bibitem{stolarsky} J. S. Brauchart and J. Dick,
+\href{https://arxiv.org/abs/1101.4448}{A simple proof of Stolarsky's invariance principle},
+Proc. Amer. Math. Soc. 141 (2013), 2085--2096.
+\bibitem{rsz} E. A. Rakhmanov, E. B. Saff and Y. M. Zhou,
+\href{https://doi.org/10.4310/MRL.1994.v1.n6.a3}{Minimal discrete energy on the sphere},
+Math. Res. Lett. 1 (1994), 647--662.
+\bibitem{up24} J. Brauchart, problem in Section 2 of M. Manskova (ed.),
+\href{https://arxiv.org/html/2504.04845v1#S2}{Open Problems UP24} (2025).
+\bibitem{bhs} J. S. Brauchart, D. P. Hardin and E. B. Saff,
+\href{https://arxiv.org/abs/1202.4037}{The next-order term for optimal Riesz and logarithmic energy asymptotics on the sphere}.
+\bibitem{steinerberger} S. Steinerberger, \href{https://arxiv.org/abs/2607.08049}{A set of points on the sphere with small Riesz energy} (2026).
+\bibitem{kitamura} K. Kitamura, \href{https://github.com/KitaKen1/riesz-energy-spheres/blob/d539850b0e90165c6a51d5e01f88c71dce2f69ea/PDF/riesz-energy-spheres.pdf}{Next-order Riesz and logarithmic energy on spheres of dimensions 2, 8 and 24}, preprint (2026).
+\bibitem{kss} A. B. J. Kuijlaars, E. B. Saff and X. Sun, \href{https://perswww.kuleuven.be/~u0017946/publications/Papers07/art2007a-Kuijlaars-Saff-Sun-JCAM/Kuijlaars-Saff-Sun-JCAM2007.pdf}{On separation of minimal Riesz energy points on spheres in Euclidean spaces}, J. Comput. Appl. Math. 199 (2007), 172--180.
+\bibitem{bs} L. B\'etermin and E. Sandier, \href{https://arxiv.org/abs/1404.4485}{Renormalized energy and asymptotic expansion of optimal logarithmic energy on the sphere}.
+\bibitem{oailog} OpenAI, \href{https://github.com/openai/math/tree/main/preprints/Triangular-minimality-for-planar-Coulomb-renormalized-energy-September-23-2026}{Triangular minimality for planar Coulomb renormalized energy} (2026).
+\bibitem{atomic} OpenAI, \href{https://github.com/openai/math/tree/main/preprints/An-atomic-certificate-for-triangular-lattice-universal-optimality-September-26-2026}{An atomic certificate for triangular-lattice universal optimality} (2026).
+\bibitem{circle} OpenAI, \href{https://github.com/openai/math/tree/main/preprints/A-sharp-Fourier-certificate-for-planar-circle-packing-September-23-2026}{A sharp Fourier certificate for planar circle packing} (2026).
+\bibitem{ckmrv} H. Cohn, A. Kumar, S. D. Miller, D. Radchenko and M. Viazovska,
+\href{https://arxiv.org/abs/1902.05438}{Universal optimality of the $E_8$ and Leech lattices and interpolation formulas}.
+\bibitem{radin} L. Bowen, C. Holton, C. Radin and L. Sadun, \href{https://www.maia.ub.es/mpej/Vol/11/1.pdf}{Uniqueness and symmetry in problems of optimally dense packings} (2005).
+\bibitem{montgomery} H. L. Montgomery, \href{https://doi.org/10.1017/S0013091500005170}{Minimal theta functions}.
+\bibitem{hms} D. P. Hardin, T. J. Michaels and E. B. Saff, \href{https://arxiv.org/abs/1607.04590}{A comparison of popular point configurations on $\mathbb S^2$}.
+\bibitem{etayo} U. Etayo, \href{https://arxiv.org/abs/2610.41660}{Elliptic Fekete points: separation, Riesz energies, and polynomial conditioning} (2026).
+\bibitem{ms} C. B. Muratov and T. M. Simon, \href{https://arxiv.org/abs/2612.00414}{Wigner crystallization in the plane}, research announcement (2026).
+\end{thebibliography}
+\end{document}

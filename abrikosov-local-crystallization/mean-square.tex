@@ -1,0 +1,165 @@
+\section{Mean-square distance to the triangular orbit}
+\label{sec:mean-square}
+\begin{theorem}\label{thm:mean-square}
+For each fixed $R>0$ there is $C_R<\infty$ such that every scalar
+magnetic-periodic field of unit mean intensity satisfies
+\[
+          \E_c d_R(T_cF,\mathcal T)^2\le C_R(\av I_F^2-b_\triangle).
+\]
+The constant is uniform over the flux, period lattice and field.
+\end{theorem}
+We give the argument because a compactness threshold at each fixed tolerance
+alone does not imply this stronger estimate.
+
+Let $h_1$ denote the Gaussian minorant used in Section~\ref{sec:signed-test}.
+Its transform is nonnegative, and $\widehat h_1(0)>0$ by the Fourier-side
+deleted-jet estimate at $s=0$ (the first positive node is $s=1$).
+Use a second convolution kernel $J=h_1*h_1/\widehat h_1(0)^2$.
+This real even kernel has integral one. It satisfies $|J(x)|\le C e^{-c|x|^2}$:
+the bounded second derivative of the divided auxiliary
+$e^{\pi h b|x|^2}h_1(x)$ as a function of $s=b|x|^2$ gives at most
+quadratic growth before reinstating Gaussian damping. Convolution preserves
+a Gaussian upper bound. At every nonzero dual triangular frequency,
+$\widehat J$ and all its derivatives through order three vanish because
+$\widehat h_1$ has double radial zeros there. Also
+$g|\widehat J|^2\le C\widehat h_1$, since $\widehat h_1$ is bounded
+and nonnegative. The same intensity Parseval argument as in
+Section~\ref{sec:window-coercivity} gives
+\[
+        \av |J*I_F-1|^2\le C(\av I_F^2-b_\triangle).
+\]
+Keep the nonnegative kernel $K$ and weight $w(z)=(1+|z|^2)^{-3}$ used
+in that section. Put
+$D(F)=\mathcal D(F)+\int w|J*I_F-1|^2$.
+It suffices to prove $d_R(F,\mathcal T)\le C_R\sqrt{D(F)}$ for entire
+fields of polynomially bounded intensity with finite $D$. In fact the
+cell mean of the augmented defect of a random translate is bounded by
+the excess energy times a fixed constant.
+
+Suppose this deterministic estimate fails and pass to a sequence with
+unbounded ratio. The weighted mass estimate \eqref{eq:window-mass-control}
+and submean give $\sup_{B_R} I_F\le C_R(1+\sqrt D)$ for arbitrary $D$.
+Hence we can take $D_j\downarrow0$. A zero-defect field belongs to
+$\mathcal T$ by Lemma~\ref{lem:deterministic-window-coercivity}.
+The compactness argument of that lemma gives $F_j\to F_0\in\mathcal T$
+locally uniformly with all derivatives. Fix a point where $F_0$ is nonzero
+and recenter magnetically there. This multiplies the defect by at most a
+fixed factor, since $w$ is comparable to each fixed translate of itself.
+Enlarging $R$ by the length of this shift bounds the original local
+distance. Thus we can work at a nonzero origin. Below we omit the index
+$j$ and write $\rho=\sqrt{D}$ for the recentered defect size.
+
+\smallskip\noindent\emph{Matching four complex jets.}
+Fix the unit triangle representative $T$ with a zero at $0$ and let
+$h=-(T'/T)'$. For
+$G(z)=e^{az+c}T(\lambda z+t)$ the corresponding logarithmic data at
+zero are $(\lambda^2 h(t),\lambda^3h'(t))$. Their complex Jacobian
+in $(\lambda,t)$ is
+\[
+ \lambda^4(2hh''-3(h')^2)=3\lambda^4 g_3,\qquad
+      g_3=4h^3-(h')^2\ne0 .
+\]
+Here $h''=6h^2$ by \cite[Section 5]{core}. If $g_3=0$, the pole
+germ in that proof is exactly $z^{-2}$, incompatible by continuation with
+the other poles of $h$. The limiting translate has $T(t)\ne0$.
+The complex inverse function theorem therefore matches these two data
+of $F$ near those of $F_0$. Choose $c,a$ near their limiting values to
+match $F(0)$ and $F'(0)/F(0)$. As $F(0)\ne0$, these choices match the
+four derivatives of orders zero through three. We have
+\begin{equation}\label{eq:normal-parameters}
+ I_G(z)=A\exp\{\pi(q-1)|z|^2+d\cdot z\}\,I_T(\sqrt q\,O z+t).
+\end{equation}
+Here $q=|\lambda|^2$, $O$ is a rotation, and $d\in\R^2$.
+The transverse displacement
+$\eta=|A-1|+|q-1|+|d|$ tends to zero. On each fixed disk
+$d_R(G,\mathcal T)\le C_R\eta$: keep $O,t$ and the constant phase,
+replace $q,A,d$ by $1,1,0$ and use smooth dependence on parameters.
+The replacements give a unit-mean magnetic translate of a rotated $T$.
+All parameters remain in one bounded local chart.
+
+\smallskip\noindent\emph{Propagation in magnetic coordinates.}
+For fixed $R$, matching the four jets gives
+$\sup_{B_R}|u_F-u_G|\le C_R\rho$, by the argument below restricted
+to a fixed disk. If $\eta\le\rho$ this already suffices.
+Otherwise let $S=M\sqrt{\log(1/\eta)}$, with $M$ a fixed sufficiently
+large constant. We show the pointwise estimate
+\begin{equation}\label{eq:jet-track}
+ |u_F(z)-u_G(z)|\le C e^{C(1+|z|)}(1+|z|)^3\rho
+        \qquad (|z|\le S).
+\end{equation}
+On $B_{S+C_1}$, $\eta(S+C_1)^2=o(1)$ for every fixed $C_1$.
+Equation \eqref{eq:normal-parameters} hence bounds the weighted
+model uniformly there, with a positive lower bound away from small fixed
+disks around its separated simple zeros. The anchor is chosen outside
+these disks. On disks of radius two centered in this region, Cauchy
+estimates bound the first three jets of each recentered model by an
+absolute constant along the smaller disk. On the same smaller disks
+\[
+ |\mathcal H(T_xF)(s)|\le C(1+|x|)^3\rho \qquad(|s|\le1).
+\]
+Indeed apply submean to the holomorphic second-power section
+$\mathcal H(F)$, use its exponential covariance and the weighted
+integral in $D$. Here and below constants may depend on the limiting
+chart but are fixed along the contradiction sequence.
+
+To reach a point outside the zero disks, follow the line segment from zero,
+detouring around each disk along its boundary. Their uniform separation
+gives a path of length $C(1+|z|)$ inside $B_{|z|+C_1}$, uniformly
+away from the zeros. Partition it into steps of length at most one, with
+at most $C(1+|z|)$ steps. In the magnetic chart at the start of a step
+the four-component jet solves a first-order system whose last component is
+\[
+ Y_0^{-1}\big(4Y_1Y_3-3Y_2^2+\mathcal H(T_xF)\big).
+\]
+On a fixed neighborhood of the model jets along the path,
+$|Y_0|$ is bounded below; the rational part is uniformly Lipschitz.
+Integrating the system along arclength and applying Gronwall controls
+the outgoing jet error by $C$ times the incoming error plus
+$C(1+|z|)^3\rho$. Changing the magnetic chart at the next step
+uses an exponential of a linear function whose linear coefficient is
+bounded by $\pi$ and a common unit phase. The transition matrix on jets
+of order at most three has uniformly bounded norm. Iteration from zero
+initial error gives the right side of \eqref{eq:jet-track}, including
+the same bound at all intermediate points. The bound at radius $S+C_1$
+is $o(1)$ because $\rho<\eta$ and $S=O(\sqrt{\log(1/\eta)})$.
+A first-exit argument thus keeps the jets inside the indicated neighborhood.
+For points inside a zero disk use the maximum modulus principle on the
+difference of the two holomorphic representatives in the chart at its center.
+The Gaussian factors are uniformly comparable on this fixed disk.
+This proves \eqref{eq:jet-track}; the same proof with $S$ fixed is valid
+without comparing $\rho$ and $\eta$.
+
+\smallskip\noindent\emph{Detection of the transverse parameters.}
+Uniformly for $y\in B_1$,
+\[
+ |J*(I_F-I_G)(y)|\le C\rho+O(\eta^2).
+\]
+Inside $B_S$, the pointwise (radius-dependent) bound
+\eqref{eq:jet-track} is integrable against the Gaussian tail of $J$,
+with a constant independent of $S$; the two fields are bounded there.
+Outside $B_S$ use \eqref{eq:window-global-bound} for $F$ and
+\eqref{eq:normal-parameters} for $G$. The tail is
+$O(e^{-c' S^2})=O(\eta^2)$ for a sufficiently large fixed $M$.
+On the other hand a first-order expansion of
+\eqref{eq:normal-parameters} yields, uniformly on $B_1$,
+\[
+ J*I_G(y)-1=(A-1)+\pi(q-1)(|y|^2+m_2)+d\cdot y+O(\eta^2),
+ \qquad m_2=\int |x|^2 J(x)\,dx .
+\]
+To verify it, expand about $q=A=1,d=0$ with the same $O,t$.
+A nonzero Fourier harmonic of the periodic intensity or its dilational
+derivative is multiplied by a polynomial of degree at most two in $z$.
+Convolution kills it because $\widehat J$ and its derivatives through
+order two vanish on the rotated reciprocal triangle. The Fourier series
+with its derivatives is absolutely convergent. The constant mode is one,
+and evenness gives zero first moment of $J$. The Taylor remainder after
+integration is uniform by Gaussian decay against the slightly growing
+quadratic exponential and bounded derivatives of $I_T$.
+
+The four real functions $1,y_1,y_2,|y|^2+m_2$ are linearly independent
+in $L^2(B_1)$. Since $\|J*I_F-1\|_{L^2(B_1)}\le C\rho$ by definition
+of $D$, their coefficient norm gives $\eta\le C(\rho+\eta^2)$ and
+hence $\eta\le C'\rho$. The fixed-radius comparison with $G$ now
+contradicts the unbounded ratio of squared distance to defect.
+Averaging the deterministic inequality over the center proves
+Theorem~\ref{thm:mean-square}.

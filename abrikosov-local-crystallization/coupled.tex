@@ -1,0 +1,194 @@
+\section{Bulk crystallization with a variable magnetic potential}
+\label{sec:coupled}
+Let $U\subset\R^2$ be a bounded simply connected Lipschitz domain of positive
+area and $U_T=TU$. We minimize over both the complex order parameter $\psi$
+and the real magnetic potential $A$, with free boundary and no constraint on
+total flux. Set $D_A=\nabla-iA$, $B=\partial_1 A_2-\partial_2 A_1$,
+$c_b=b/(2\pi)$ and
+\[
+ E_{b,\gamma,T}(\psi,A)=\int_{U_T}
+  \left(c_b|D_A\psi|^2-|\psi|^2+\tfrac12|\psi|^4
+                        +\gamma(B-2\pi)^2\right).
+\]
+One may use $H^1$ fields and potentials and their gauge equivalents.
+Write $e_{b,\gamma,T}$ for this infimum, $I_\triangle$ for a fixed unit-cell
+normalized triangular intensity and $b_\triangle=\av I_\triangle^2$.
+For a family of profiles, convergence on a typical window means convergence
+in probability of the distance to that family on each fixed disk about
+an area-uniform center. Centers within a fixed distance of the boundary may
+be discarded.
+
+\begin{theorem}\label{thm:coupled}
+Let $\epsilon=1-b\downarrow0$, $T\epsilon^2\to\infty$ and
+$\gamma\to\gamma_*\in(1/(8\pi^2),\infty]$. Set
+\[
+ t_*=\tfrac12-1/(16\pi^2\gamma_*),\qquad m_*=(2t_* b_\triangle)^{-1}.
+\]
+Then $e_{b,\gamma,T}/(\epsilon^2|U_T|)\to-1/(4t_*b_\triangle)$.
+Every sequence with $E-e=o(\epsilon^2|U_T|)$ has
+$|\psi(c+\cdot)|^2/\epsilon$ converging in local $L^2$ on a typical
+window to the family of translates and rotations of $m_* I_\triangle$.
+This holds as well when the center is sampled in $TV$ for a fixed measurable
+$V\subset U$ of positive area. For exact minimizers, after a local gauge
+change and a constant phase the rescaled wave functions converge to the
+corresponding family in $C^1$ on typical bulk windows. In particular the
+simple vortex cores and their positive winding numbers persist locally
+on disks with no limiting zero on their boundary.
+\end{theorem}
+
+\begin{proof}
+Let $t_b=1/2-c_b^2/(4\gamma)$. For a compactly supported order parameter
+$\psi=\sqrt\epsilon\,v$ the magnetic kinetic identity
+$\|D_Av\|_2^2=4\|\mathcal D_Av\|_2^2+\int B|v|^2$, with
+$2\mathcal D_A=(D_A)_1+i(D_A)_2$, gives exactly
+\begin{equation}\label{eq:coupled-square}
+ \frac{E}{\epsilon^2|U_T|}
+ =\frac{4c_b}{\epsilon}\av |\mathcal D_Av|^2
+   -\av I+t_b\av I^2+
+     \gamma\av\left|\frac{B-2\pi}{\epsilon}+\frac{c_b I}{2\gamma}\right|^2,
+ \qquad I=|v|^2 .
+\end{equation}
+All means in this proof are over $U_T$ unless specified. The trial magnetic
+field must be allowed to change its mean. Put
+$B'=2\pi-\epsilon c_bm_*/(2\gamma)$ and take a triangular one-flux section
+$v_*$ for the constant field $B'$, of mean intensity $m_*$. This is the
+unit-flux profile with coordinates scaled by $\sqrt{B'/(2\pi)}$.
+Write $A_{B'}=(B'/2)x^\perp$. Choose a smooth periodic vector field $a$
+with $\operatorname{curl}a=-c_b(|v_*|^2-m_*)/(2\gamma)$, by solving the
+mean-zero Poisson equation on this triangular cell. Its supremum norm is
+$O(1/\gamma)$ uniformly for $b$ close to one, since the cells are uniform
+dilations of a fixed cell. Set $A=A_{B'}+\epsilon a$ and
+$\psi=\sqrt\epsilon\,\chi v_*$, where $0\le\chi\le1$ equals one off a
+boundary strip of fixed width, vanishes near the boundary, and has bounded
+gradient. The last square in \eqref{eq:coupled-square} vanishes off the strip
+and contributes $O((\gamma T)^{-1})$ to the mean. The first term is
+$O((\epsilon T)^{-1}+\epsilon/\gamma^2)$ because
+$\mathcal D_{A_{B'}}v_*=0$. The strip has area $O(T)$, as do the cells
+meeting the boundary. Therefore the test gives
+$-m_*+t_*b_\triangle m_*^2+o(1)$ as upper bound.
+
+For the lower bound take near minimizers. Radial truncation of $\psi$ to the
+closed unit disk decreases the covariant kinetic energy (use polar coordinates
+or the equivariant metric projection), preserves $B$, and saves at least
+$\tfrac12\int[(|\psi|^2-1)_+]^2$. Thus the latter integral is
+$o(\epsilon^2|U_T|)$ for the original sequence. It suffices to prove the
+intensity assertion after truncation. Take a Lipschitz partition
+$\chi^2+\eta^2=1$ with $\chi$ supported away from the boundary,
+$\chi=1$ off a fixed-width boundary strip, and both gradients bounded.
+The IMS kinetic partition formula, positivity of the quartic cross term,
+and $-s^2+s^4/2\ge-1/2$ show that the original energy bounds below the
+energy with compact order parameter $\chi\psi$, same magnetic potential,
+minus $O(T)$. Here boundedness of the truncated amplitude controls the
+IMS error. This error divided by $\epsilon^2|U_T|$ tends to zero.
+The original and truncated-and-cut intensities divided by $\epsilon$ differ
+by $o(1)$ in area-averaged $L^2$: the truncation estimate bounds the squared error,
+and the strip contributes $O((T\epsilon^2)^{-1})$ to that squared error.
+
+Use \eqref{eq:coupled-square} for $v=\chi\psi/\sqrt\epsilon$. Since
+$t_b$ stays positive and bounded away from zero, the upper bound gives
+\[
+ \av I^2=O(1),\qquad\av|\mathcal D_Av|^2=O(\epsilon),
+ \qquad\av|B-2\pi|^2=O(\epsilon^2/\gamma),\qquad
+ \av|D_Av|^2=O(1).
+\]
+The last assertion follows from the kinetic identity and Cauchy--Schwarz
+on $\av BI$. Along a subsequence let $m=\lim\av I$ and denote by $I_\infty$
+a local limit of the randomly translated intensities, extending by zero
+outside the sample. We justify three facts:
+the laws are tight in $L^2_{\rm loc}$, the limiting law is stationary,
+and its samples are intensities of exact lowest-Landau-level fields in
+the fixed magnetic field $2\pi$.
+
+On each fixed disk strictly inside the sample a gauge change puts
+$A=A_0+a$, where $A_0=\pi x^\perp$ in the centered coordinates and
+$a=\nabla^\perp s$ with $\Delta s=B-2\pi$ and zero Dirichlet data
+on the disk. The disk estimate is
+$\|a\|_{W^{1,2}}\le C_R\|B-2\pi\|_2$, which tends to zero in probability
+on randomly centered disks by the averaged bound. The difference of these
+potentials has zero curl and is a gradient. Local $L^4$ bounds in probability
+for $v$ and $a$, together with the $L^2$ bound on $D_Av$, yield local
+$H^1$ bounds in probability for $v$ in this gauge. Rellich compactness on
+slightly smaller disks into $L^4$ gives tightness of the intensities in $L^2$. The bounds on $a$
+and $\mathcal D_Av$ imply $\mathcal D_{A_0}v\to0$ locally in probability
+in $L^2$ in the chosen gauge. On any limiting disk we may thus extract a
+wave function realizing the intensity and satisfying the fixed-field
+lowest-level equation. More explicitly, take joint subsequential laws of
+the intensity and all these local representatives on the countable integer
+disks, using compactness and the vanishing residuals. On overlapping disks
+any two holomorphic representatives with the same intensity agree up to
+a constant phase, by the identity theorem and removability of common zeros.
+A choice of phases on nested disks yields a global representative. It
+suffices here to retain its phase class. Translating the uniform center by
+a fixed amount changes its distribution by $o(1)$ in total variation,
+because $U_T$ is a dilated Lipschitz domain. This proves stationarity of
+the limiting intensity, independently of the local gauge choices.
+
+Uniform integrability of masses on fixed disks follows from the area
+bound on $I^2$; Cauchy--Schwarz bounds the mean mass lost at the
+boundary of any fixed-width strip by $O(T^{-1/2})$. Consequently
+$\mathbb E I_\infty(0)=m$ and
+$\mathbb E I_\infty(0)^2\le\liminf\av I^2$. These two assertions can be
+tested on the integral over one unit disk, using stationarity of the
+continuous limiting intensity. For every stationary lowest-level law one has
+$\mathbb E I_\infty(0)^2\ge b_\triangle(\mathbb E I_\infty(0))^2$ by
+applying the scalar free-cell lower bound on squares and Jensen's inequality,
+then letting the side length tend to infinity. Dropping the squares in
+\eqref{eq:coupled-square} therefore gives the lower bound
+$-m+t_*b_\triangle m^2\ge -1/(4t_*b_\triangle)$.
+The trial upper bound forces $m=m_*$ and equality in the stationary
+inequality. The stationary classification in \cite[Section~6]{core} identifies
+$I_\infty/m_*$ with a normalized triangular theta intensity, almost surely.
+Tightness and continuity of distance to the compact orbit give the claimed
+typical-window result. Equality also forces the last nonnegative square in
+\eqref{eq:coupled-square} to tend to zero. The original rescaled induction
+$(B-2\pi)/\epsilon$ therefore approaches $-c_b I_{\rm orig}/(2\gamma)$
+in area-averaged $L^2$, where $I_{\rm orig}=|\psi|^2/\epsilon$.
+It has the corresponding local triangular modulation whenever $\gamma_*$ is finite.
+An area fraction tending to zero in $U_T$ also
+tends to zero relative to $TV$ whenever $|V|>0$.
+
+For exact minimizers one may work with the original wave function: it
+obeys $|\psi|\le1$ by truncation, and the cutoff is identically one on
+typical bulk disks. In the centered Coulomb gauge on a larger disk the
+first Euler--Lagrange equation reads
+\[
+ c_b D_A^*D_A v=(1-\epsilon|v|^2)v,\qquad \operatorname{div}A=0 .
+\]
+On bounded-probability-tail sets the local $H^1$ norms of $v,A$ are
+bounded. In two dimensions they control all finite $L^p$ norms on smaller
+disks. In the expanded Laplacian the term $A\cdot\nabla v$ belongs
+to $L^{3/2}$ by $A\in L^6$. All other terms are controlled there as well.
+Interior estimates give $W^{2,3/2}$, hence $W^{1,6}$ and $L^\infty$,
+locally for $v$. A second application using $A\in L^6$ gives $W^{2,3}$.
+Compactness into $C^1$ on a smaller disk upgrades the typical-window
+statement to the wave-function orbit in this gauge, by the same
+lowest-level identification. Triangular zeros are simple with
+positive real Jacobian. On small disks about them, a $C^1$ perturbation
+has the same boundary degree and is injective when its derivative
+is uniformly close to the invertible linearization at the zero. On the
+complementary compact set the limiting field is bounded away from zero.
+This yields the asserted local identification of vortices.
+\end{proof}
+
+\paragraph{Usual extreme type-II scaling.}
+For the conventional planar energy on a fixed domain $U$,
+\[
+ \int_U\left(|(\nabla-i\kappa H A)\psi|^2
+      -\kappa^2|\psi|^2+\tfrac{\kappa^2}2|\psi|^4
+      +(\kappa H)^2|\operatorname{curl} A-1|^2\right),
+\]
+use $T=\sqrt{\kappa H/(2\pi)}$, $x=Ty$,
+$b=H/\kappa$ and the transformed potential
+$A_{\rm new}(x)=(\kappa H/T) A(x/T)$.
+Multiplication of the energy by $b/(2\pi)$ gives exactly our functional
+with $\gamma=H^2/(4\pi^2)$. In particular Theorem~\ref{thm:coupled}
+applies when $\kappa\to\infty$ and
+$\sqrt\kappa\ll\kappa-H\ll\kappa$; its bulk mass is $m_*=1/b_\triangle$.
+The physical area of one flux cell at this scale is $2\pi/(\kappa H)$.
+The condition $T\epsilon^2\to\infty$ makes the boundary error in the
+energy negligible; this argument does not describe the boundary
+superconducting layer. If the magnetic energy is instead taken over
+the entire plane, the upper trial curl can be set equal to $2\pi$
+outside $U_T$ and realized by a global potential. Its interior difference
+from the trial potential used above is a gradient on a simply connected
+domain. For the lower bound the extra magnetic term is nonnegative.

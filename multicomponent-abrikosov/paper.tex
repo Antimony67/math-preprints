@@ -1,0 +1,398 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,margin=1.02in]{geometry}
+\usepackage{amsmath,amsthm,mathtools,newtxtext,newtxmath,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!45!black]{hyperref}
+\hypersetup{pdftitle={The multicomponent Abrikosov minimum and rigidity of triangular theta states},pdfauthor={Shen Shuhe}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}
+\newcommand{\tr}{\operatorname{tr}}\newcommand{\av}{\mathop{\mathrm{av}}}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\title{The multicomponent Abrikosov minimum and rigidity of triangular theta states}
+\author{Shen Shuhe\\[3pt]\small Southern University of Science and Technology, Shenzhen, China}\date{}
+\begin{document}
+\maketitle\vspace{-3.3em}
+\begin{abstract}
+We determine the least normalized quartic energy of the total density of
+$r$ planar lowest-Landau-level fields for every positive integer $r$.
+Writing $A_2$ for the triangular lattice of covolume one, the value is
+$\sum_{v\in A_2}e^{-\pi r|v|^2}$. It holds for arbitrary flux and arbitrary
+magnetic-periodic sections, and is the large-square limit without boundary
+conditions. A complete orthogonal family on a degree-$r$ triangular torus
+attains the periodic minimum. In the scalar case, every exact finite-torus
+minimizer descends to a one-flux triangular theta state. For two components
+with common boundary phases, all periodic minimizers are full bases of
+a degree-two triangular theta space lifted to a supercell. The proof applies the sharp triangular
+Gaussian minorant to two distinct nonnegative Fourier-dual weights of a
+density operator. A bound in terms of its purity quantifies the effect of
+unequal occupations. The same argument gives exceptional-dimensional
+equalities and the limiting minimum $1+1/r$ in high dimension.
+\end{abstract}
+
+\section{The planar minimum}
+Write $Q_L=(-L/2,L/2)^2$ and $\av_Q f=|Q|^{-1}\int_Q f$.
+A vector of $r$ lowest-Landau-level fields is
+$u(z)=e^{-\pi|z|^2/2}(F_1(z),\ldots,F_r(z))$ with holomorphic components.
+Set $I=|u|^2=\sum_j|u_j|^2$ and
+$\beta_Q(u)=\av_Q I^2/(\av_Q I)^2$ for $0<\int_Q I<\infty$.
+Let $b_r(L)$ be the infimum over fields holomorphic after removing the
+Gaussian on $Q_L$, with $\int_{Q_L}I^2<\infty$. Write $b_r^{\rm per}$
+for the infimum over entire magnetic-periodic fields and full lattices
+of integral flux, using a period cell; boundary phases are defined below.
+The functional is invariant under a constant unitary mixing of the components.
+\begin{theorem}\label{thm:planar}
+For every $r\ge1$,
+\[
+ b_r^{\rm per}=\lim_{L\to\infty} b_r(L)
+ =\Theta_{A_2}(r)
+ :=\sum_{a,b\in\Z}
+       \exp\!\left[-\frac{2\pi r}{\sqrt3}(a^2+ab+b^2)\right].
+\]
+The periodic value is attained. The same periodic minimum holds if only the total density is required to be periodic.
+The finite-square defect satisfies $0\le b_r^{\rm per}-b_r(L)\le C/L$
+for $L\ge1$ with $C$ independent of $r$.
+\end{theorem}
+For $r=1$, Theorem~\ref{thm:scalar-rigidity} also identifies every
+periodic equality state, including on tori of arbitrarily large finite
+flux: its cell is a supercell of a triangular one-flux lattice, and the
+section is a lift of a one-flux theta section. The proof uses the strict
+off-node estimates from the specific minorant construction and the
+arithmetic of the Weyl support.
+
+The first three values are approximately $1.15959527$, $1.00423896$,
+and $1.00011267$. The shortest six triangular lattice vectors give
+$b_r^{\rm per}-1\sim6e^{-2\pi r/\sqrt3}$ as $r\to\infty$.
+The term of the energy controlled here is exactly $\int I^2$, as in the
+equal-interaction multicomponent model.
+
+The $U(N)$ Ginzburg--Landau literature already studies this ratio and
+interlocked two-component trial states \cite{un}. Mueller and Ho identified
+a two-component centered rectangular arrangement at the equal-interaction
+point \cite{mh}. Luo and Wei prove the Mueller--Ho phase diagram for the
+specified lattice shape and displacement variables \cite{lw}. Di Fratta
+and Slastikov prove the scalar planar free-cell result using the sharp
+triangular Gaussian minorant \cite{ds,atomic}. Our competitors allow
+arbitrary holomorphic components and fluxes. For $r>1$ the two Fourier
+weights in the proof generally differ, and the rank of a positive operator
+determines the density at which the classical minorant is applied.
+The hypotheses concern the symmetric interaction point.
+\section{Magnetic Fourier coefficients}
+We work in $\C^n\cong\R^{2n}$ and use
+$\sigma(x,y)=\operatorname{Im}(\bar x\cdot y)$.
+Let $\Lambda$ be a full lattice with $\sigma(\Lambda,\Lambda)\subset\Z$,
+and define $\Lambda^\sigma=\{x:\sigma(x,\Lambda)\subset\Z\}$.
+For a weighted scalar section, put
+\[
+ (W_xu)(z)=e^{-\pi i\sigma(x,z)}u(z+x).
+\]
+A choice of magnetic boundary phase specifies $W_\lambda u=\eta_\lambda u$
+for $\lambda\in\Lambda$, with unit scalars respecting
+$W_xW_y=e^{\pi i\sigma(x,y)}W_{x+y}$. Write $H$ for this space of
+weighted holomorphic sections, with inner product $\av_Q u\bar v$.
+It is the positive theta line bundle on $\C^n/\Lambda$.
+Its dimension is $D=\operatorname{vol}(\R^{2n}/\Lambda)$:
+the first Chern form represents the integral alternating form $\sigma$,
+its top power divided by $n!$ integrates to $D$, and higher cohomology
+vanishes by positivity (the canonical bundle is trivial). This is also
+the classical theta dimension formula \cite{theta}.
+The finite group $G=\Lambda^\sigma/\Lambda$ has order $D^2$ since
+$\Lambda^\sigma$ is an orthogonal image of the Euclidean dual lattice.
+If $x\in\Lambda^\sigma$, $W_x$ preserves $H$.
+
+First take a common boundary phase for the components. Scale the tuple
+so $\av_Q I=1$, and let $\rho=\sum_j |u_j\rangle\langle u_j|$ on $H$.
+It is positive, has trace one and rank at most $r$. Conversely every
+such operator has a factorization of this form. For $x\in\Lambda^\sigma$ set
+\[
+ A_x=|\tr(\rho W_x)|^2,\qquad
+ B_x=\tr(\rho W_x\rho W_x^*).
+\]
+They descend to $G$, are even, and are nonnegative. In particular
+$B_x=\|\rho^{1/2}W_x\rho^{1/2}\|_{\rm HS}^2$.
+\begin{lemma}\label{lem:parseval}
+For $g(x)=e^{-\pi|x|^2}$,
+\[
+ \beta_Q(u)=\sum_{x\in\Lambda^\sigma}g(x)A_x .
+\]
+For every real radial Schwartz function $h$ on $\R^{2n}$, with Fourier
+convention $e^{-2\pi i x\cdot y}$,
+\begin{equation}\label{eq:mac}
+ \sum_{x\in\Lambda^\sigma} A_x h(x)=
+ \sum_{y\in\Lambda^\sigma} B_y\widehat h(y).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For a scalar component $u=e^{-\pi |z|^2/2}F$, its density coefficient
+at character $e^{2\pi i\sigma(x,z)}$ equals
+$e^{-\pi |x|^2/2}\langle W_xu,u\rangle$.
+To check the factor, set
+\[
+ H(t)=\av_Q e^{-\pi|z|^2-\pi\bar x\cdot z+\pi(1-t)x\cdot\bar z}
+                 F(z+tx)\overline{F(z)} .
+\]
+The integrand is periodic for real $t$, because its residual multiplier
+is $e^{-2\pi i\sigma(x,\lambda)}=1$.
+Its $t$ derivative equals its directional Wirtinger derivative
+$\sum_j x_j\partial_{z_j}$ plus $\pi |x|^2$ times the integrand.
+The derivative term integrates to zero, giving
+$H(1)=e^{\pi|x|^2}H(0)$. Direct substitution gives
+$H(1)=e^{\pi|x|^2/2}\langle W_xu,u\rangle$.
+Summing the coefficients and using Parseval gives the first assertion.
+
+For noncentral $x$, conjugating $W_x$ by $W_y$ multiplies it by a
+nontrivial phase for some $y$, by nondegeneracy of the alternating
+pairing on $G$. Thus its trace vanishes. The $D^2$ matrices $W_y$,
+one per residue, are an orthogonal basis of $\operatorname{End}(H)$
+with squared Hilbert--Schmidt norm $D$. Expanding $\rho$ in this basis
+and conjugating gives
+\[
+ B_x=D^{-1}\sum_{y\in G} A_y e^{2\pi i\sigma(x,y)}.
+\]
+Either sign in the exponent gives the same sum by evenness.
+Ordinary lattice Poisson summation on each coset $x+\Lambda$ has
+prefactor $D^{-1}$. Pair its dual lattice with $\Lambda^\sigma$ by the
+orthogonal complex structure; radiality preserves $\widehat h$.
+Summing over the cosets gives \eqref{eq:mac}.
+\end{proof}
+
+\section{The rank bound and its optimizers}
+Write $\nu=(\tr\rho^2)^{-1}$, so $1\le\nu\le r$. For every radial
+Schwartz function $h\le g$ with $\widehat h\ge0$, Lemma~\ref{lem:parseval}
+and $A_0=1$, $B_0=1/\nu$ give
+\begin{equation}\label{eq:lp}
+  \beta_Q(u)\ \ge\ 1-h(0)+\widehat h(0)/\nu .
+\end{equation}
+Let $P$ be a lattice of covolume $s$ admitting a Gaussian minorant
+$h$ with $h=g$ on $P\setminus\{0\}$ and $\widehat h=0$ on
+$P^*\setminus\{0\}$. Poisson summation on $P$ gives
+\begin{equation}\label{eq:contact}
+ \sum_{x\in P}g(x)=1-h(0)+\widehat h(0)/s .
+\end{equation}
+For the plane take $P=\sqrt s A_2$. Such $h$ exists for every $s>0$
+by the sharp triangular Gaussian-minorant theorem \cite[Theorem 1.2]{atomic}:
+dilate its unit-density minorant for $e^{-\pi s |x|^2}$.
+Equations \eqref{eq:lp}--\eqref{eq:contact} at $s=\nu$ therefore give
+\begin{equation}\label{eq:purity}
+ \beta_Q(u)\ge \Theta_{A_2}(\nu)\ge\Theta_{A_2}(r).
+\end{equation}
+Strict decrease in $\nu$ shows that a common-phase periodic minimizer
+must have $r$ equal nonzero eigenvalues $1/r$. Equivalently the
+component Gram matrix is $I_r/r$. Moreover
+$\|\operatorname{Gram}(u)-I_r/r\|_{\rm HS}^2=1/\nu-1/r$.
+Thus \eqref{eq:purity} gives an explicit bound on deviations in
+occupations directly from the excess energy.
+
+For attainment take $\Lambda=\sqrt r A_2$. In two real dimensions
+symplectic area equals area, so this lattice has integral flux.
+Take any orthonormal basis of $H$ divided by $\sqrt r$. Then
+$\rho=I_H/r$. Trace orthogonality gives $A_x=0$ off $\Lambda$ and
+$A_x=1$ on $\Lambda$, proving equality by Lemma~\ref{lem:parseval}.
+A different boundary phase for each component gives the same lower
+bound. Indeed ratios of boundary phases are characters. Translating
+each component by a small $y$ changes its character by
+$e^{2\pi i\sigma(\lambda,y)}$. Approximate the ratios by finite-order
+characters this way, taking $y\to0$; on a common finite-index sublattice
+all components have the same phase. Cell means of the translated densities
+and their products agree on the sublattice and the original cell, and
+converge by continuity. This proves the claimed bound for distinct phases.
+
+In fact periodicity of the total density alone suffices for
+the lower bound. Let $F=(F_1,\ldots,F_r)$ and restrict its target to
+the span of its values, of dimension $m$. For a period $\lambda$ of $I$,
+the entire vectors $F$ and
+$e^{-\pi\bar\lambda\cdot z-\pi|\lambda|^2/2}F(z+\lambda)$
+have the same pointwise norm. Polarization gives the same Gram kernel
+at every pair $z,w$ (expand its holomorphic--antiholomorphic Taylor
+series on the diagonal). A fixed unitary $U_\lambda$ on the span
+therefore takes the first vector to the second. The commutators of
+these unitaries are scalars $e^{\pm2\pi i\sigma(\lambda,\mu)}$.
+Taking determinants gives $m\sigma(\lambda,\mu)\in\Z$. On the
+sublattice $m\Lambda$ the holonomies commute and the flux is integral.
+Simultaneous diagonalization supplies scalar components with individual
+boundary phases, to which the preceding argument applies. The total
+density and its normalized moments are unchanged.
+
+\input{rigidity-section}
+\input{rank-rigidity}
+\section{Removing the boundary condition}
+The boundary correction is of surface order uniformly in the number of components.
+\begin{theorem}\label{thm:boundary}
+For $L\ge1$ and every $r\ge1$,
+\[
+             0\le b_r^{\rm per}-b_r(L)
+                    \le 2304/L+2/L^2.
+\]
+\end{theorem}
+\begin{proof}
+For any vector field $v$ write $J_Q(v)=\int_Q (|v|^4-2|v|^2)$.
+Minimizing over its scalar amplitude gives
+$\inf_{c\ge0}J_Q(cv)=-|Q|/\beta_Q(v)$ for $v\ne0$.
+A magnetic translate of a periodic minimizer, with its amplitude so
+chosen, has expected $J_{Q_L}$ equal to $-L^2/b_r^{\rm per}$ when the
+translation is uniform on its period cell. Some translate therefore
+gives $b_r(L)\le b_r^{\rm per}$.
+
+Choose $T\ge L$ with $T^2=\lceil L^2\rceil$. Embed $Q_L$ in the
+square torus of side $T$ and integral flux $T^2$. On $Q_L$ let
+$d$ be the distance to its edges and set $d=0$ outside; regard this
+as a Lipschitz periodic function, including when $T=L$. Set
+$a=1/8$, $w=e^{-ad}$ and $\chi=1-w$.
+Then $|\partial_{\bar z}\chi|\le a w$, and
+$w(y)\le e^{a|x-y|}w(x)$ on the lifted plane.
+Let $U$ denote the vector on this torus obtained by extending the given
+free field by zero and then using the magnetic boundary multipliers on
+the cover. With $\mathcal D=\partial_{\bar z}+\pi z/2$,
+\[
+ \mathcal D(\chi U)=(\partial_{\bar z}\chi)U .
+\]
+For fields only defined in the open square, first cut off where
+$d<\epsilon$. The additional derivative is bounded by
+$C |U|\,\mathbf 1_{d<2\epsilon}$ since $\chi\le ad$; it tends
+to zero in $L^4$, proving the distributional formula.
+
+A right inverse for $\mathcal D$ on the lifted field is
+\[
+ (Kh)(z)=\int_{\C}
+   \frac{e^{-\pi(|z|^2+|y|^2)/2+\pi z\bar y}}{\pi(z-y)}h(y)\,dA(y).
+\]
+Indeed $\partial_{\bar z}(1/(\pi z))=\delta_0$, and the remaining factor
+is covariantly holomorphic in $z$. Its gauge transformation under
+simultaneous lattice translation preserves the multipliers. The periodic
+sum of the absolute kernel $k(v)=e^{-\pi|v|^2/2}/(\pi|v|)$ is integrable
+on the cell. Thus the integral defines $K$ on periodic sections in $L^2$
+and $L^4$; distributional differentiation follows first on smooth
+sections and then by approximation. The field
+$V=\chi U-K((\partial_{\bar z}\chi)U)$ is covariantly holomorphic
+and has the required common phase. By the distributional Cauchy--Riemann
+lemma it has a holomorphic representative after removing the Gaussian.
+
+Here are the energy estimates, including their dependence on the edge.
+Let $S$ be the positive integral operator that dominates in modulus the
+correction $K((\partial_{\bar z}\chi)U)$, obtained by periodizing
+$k(x-y)a w(y)$. Its row sum is at most $w(x)/2$, and its column sum
+at most $w(y)/2$. In fact
+\[
+ a\int_{\R^2} k(v)e^{a|v|}\,dv
+ \le 2a e^{a^2/\pi}<1/2
+\]
+by $a t\le\pi t^2/4+a^2/\pi$.
+The positive operator $P=\chi\,\mathrm{Id}+S$ bounds $|V|$ by $P|U|$
+and its row and column masses are both at most $1-w/2$.
+Jensen's inequality for each subprobability row and integration give
+$\int |V|^4\le\int(1-w/2)|U|^4$.
+Similarly $|U-V|\le(w\,\mathrm{Id}+S)|U|$; both masses of the latter
+operator are at most $3w/2$. Applying $2st\le s^2+t^2$ under its
+kernel yields
+$\int(|U|^2-|V|^2)\le 3\int w|U|^2$.
+Consequently,
+\[
+ J_{Q_T}(V)-J_{Q_L}(U)
+ \le\int_{Q_L} w(6|U|^2-|U|^4/2)
+ \le18\int_{Q_L}e^{-ad}\le 576 L .
+\]
+For the last inequality the inner level sets of $d$ have perimeter
+at most $4L$. Since $J_{Q_T}(V)\ge -T^2/b_r^{\rm per}$, taking
+the free infimum gives
+$1/b_r(L)\le (1+L^{-2})/b_r^{\rm per}+576/L$.
+Use $1\le b_r(L)\le b_r^{\rm per}\le b_1^{\rm per}<2$ to conclude.
+The proof uses the Euclidean norm in the component index throughout.
+\end{proof}
+
+\section{Other dimensions}
+Let $b_{r,n}^{\rm per}$ denote the periodic infimum on $\C^n$,
+in the same normalization.
+\begin{theorem}\label{thm:dimension}
+In real dimension $d=8$ or $24$, let $P_0=E_8$ or the Leech lattice,
+respectively, in covolume-one normalization. For every $r\ge1$,
+\[
+ b_{r,d/2}^{\rm per}\ge
+       \sum_{x\in P_0}e^{-\pi r^{2/d}|x|^2}.
+\]
+Equality holds whenever the scaled lattice admits an orthogonal complex
+structure making its symplectic form integral. This includes
+$r=k^{d/2}$ for every positive integer $k$.
+For fixed $r$ and unrestricted dimension,
+$\displaystyle\lim_{n\to\infty} b_{r,n}^{\rm per}=1+1/r$.
+\end{theorem}
+\begin{proof}
+The Gaussian auxiliary functions constructed in \cite{univ} have the
+minorization, Fourier positivity, and contact properties used in
+\eqref{eq:contact} on $E_8$ and the Leech lattice. Dilation provides
+them at covolume $r$; \eqref{eq:lp} proves the bound. If the scaled
+lattice is symplectically integral, choose coordinates identifying the
+compatible orthogonal complex structure with the standard one.
+The full orthonormal family in its $r$-dimensional section space gives
+equality. Both covolume-one lattices admit an orthogonal complex structure
+preserving the lattice \cite{gauss}; for $r=k^{d/2}$ their scaling
+by $\sqrt k$ multiplies the integral form by $k$.
+
+For the lower bound as $d=2n\to\infty$, use the auxiliary functions
+of Cohn and de Courcy-Ireland \cite[Theorems 1.2 and 1.4, Sections 4--7]{core}
+at density $1/r$ and exponent $\pi<4\pi/e$. Their auxiliary $h_d$
+satisfies $h_d\le g$, $\widehat h_d\ge0$, and
+$r^{-1}\widehat h_d(0)-h_d(0)=r^{-1}+o(1)$ as $d\to\infty$.
+This appeals to their auxiliary function construction and asymptotic
+evaluation of its bound. To apply \eqref{eq:lp} to the integrable
+band-limited auxiliary, one may first multiply it by
+$e^{-\epsilon|x|^2}$. This preserves the pointwise bound and Fourier
+positivity and gives a Schwartz function, since its Fourier support
+before multiplication is compact and all derivatives are bounded.
+Let $\epsilon\downarrow0$ at each fixed dimension.
+
+For the matching upper bound fix $n$ and take
+$\Lambda=\sqrt M\Z^{2n}$ for integers $M\to\infty$, so $D=M^n$.
+Let $\rho$ be the average of $r$ independent Haar unit-vector projectors
+on $H$. For $x\notin\Lambda$, $\tr W_x=0$ and
+$\mathbb E A_x=1/[r(D+1)]$, by the Haar moment identity
+$\mathbb E|\langle v, Uv\rangle|^2=(|\tr U|^2+D)/(D(D+1))$
+for unitary $U$. This identity follows by integrating the tensor
+square of the rank-one projector, which is the normalized projector
+onto the symmetric square. At $x\in\Lambda$, $A_x=1$.
+The Gaussian is Fourier invariant, so
+$\sum_{\Lambda^\sigma} g=D\sum_\Lambda g$ by Poisson summation.
+The mean quartic ratio is therefore
+\[
+       \left(1+\frac{D-1}{r(D+1)}\right)\sum_{x\in\Lambda}g(x).
+\]
+It tends to $1+1/r$, so $b_{r,n}^{\rm per}\le1+1/r$ in each
+dimension. Combining with the preceding lower bound proves the limit.
+\end{proof}
+
+\input{exceptional-section}
+\section*{Scope and open questions}
+The planar rank bound uses the sharp triangular Gaussian minorant as an
+external theorem. Its scalar specialization and the weighted-Poisson
+method in that case appear in \cite{ds}. The operator identity
+\eqref{eq:mac} is related to the quantum MacWilliams identities, including
+the continuous-variable setting of \cite{quant}. We have determined
+the energy and exhibited minimizers. Classification at ranks divisible by a prime congruent to $1$ modulo $3$,
+quantitative scalar rigidity uniform in the flux, and sharp bounds
+for prescribed unequal populations, remain separate questions. The
+analytic arguments use the finite operator transform and the rank bound. For the planar cyclic group $(\Z/N)^2$, the accompanying Lean~4 file verifies both directions of that transform, both matrix-trace formulas and the origin inequality $A_0\le rB_0$ for arbitrary positive integer $N$. Its module \texttt{FiniteWeights} passed independent kernel replay. The Gaussian minorant, the analytic passage from fields to Fourier coefficients, the arithmetic classification, the boundary estimate and the higher-dimensional results are supported by the written arguments and their stated references.
+
+\section*{Acknowledgements}
+This work was developed with extensive assistance from AI systems. The author takes full responsibility for the content.
+
+\begin{thebibliography}{10}
+\bibitem{un} M.~A. Moore, T.~J. Newman, A.~J. Bray and S.-K. Chin,
+\href{https://arxiv.org/abs/cond-mat/9707297}{Mixed phases in $U(N)$ superconductivity} (1997).
+\bibitem{mh} E.~J. Mueller and T.-L. Ho,
+\href{https://arxiv.org/abs/cond-mat/0201051}{Two-component Bose--Einstein condensates with a large number of vortices} (2002).
+\bibitem{lw} S. Luo and J. Wei,
+\href{https://arxiv.org/abs/2610.12203}{A complete proof of Mueller--Ho conjecture}, preprint (2026).
+\bibitem{ds} G. Di Fratta and V. V. Slastikov,
+\href{https://arxiv.org/abs/2611.17543}{The triangular Abrikosov constant and the Thomas--Fermi $\Gamma$-limit of rotating Bose--Einstein condensates}, preprint (2026).
+\bibitem{atomic} OpenAI, \href{https://github.com/openai/math/blob/main/preprints/An-atomic-certificate-for-triangular-lattice-universal-optimality-September-26-2026/paper.pdf}{An atomic certificate for triangular-lattice universal optimality}, preprint (2026).
+\href{https://github.com/openai/math/blob/main/lean/docs/090.md}{Author's theorem statement and formalization scope}.
+\bibitem{theta} C.-L. Chai, \href{https://www2.math.upenn.edu/~chai/papers_pdf/riemann_combined_v2.pdf}{Riemann's theta function}, Section 5.
+\bibitem{univ} H. Cohn, A. Kumar, S. D. Miller, D. Radchenko and M. Viazovska,
+\href{https://arxiv.org/abs/1902.05438}{Universal optimality of the $E_8$ and Leech lattices and interpolation formulas}.
+\bibitem{gauss} A. Beauville, \href{https://math.univ-cotedazur.fr/u/beauvill/pubs/gauss.pdf}{Abelian varieties associated to Gaussian lattices}, Examples.
+\bibitem{core} H. Cohn and M. de Courcy-Ireland,
+\href{https://arxiv.org/abs/1603.09684}{The Gaussian core model in high dimensions}, Duke Math. J. 167 (2018).
+\bibitem{quant} A. G. Burchards, \href{https://arxiv.org/abs/2502.09514}{Continuous-variable quantum MacWilliams identities} (2025).
+\end{thebibliography}
+\end{document}

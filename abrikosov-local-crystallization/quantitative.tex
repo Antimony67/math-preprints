@@ -1,0 +1,212 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,margin=1.04in]{geometry}
+\usepackage{amsmath,amsthm,mathtools,newtxtext,newtxmath,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!42!black]{hyperref}
+\hypersetup{pdftitle={A linear energy-defect estimate for local Abrikosov crystallization},pdfauthor={Shen Shuhe}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\C}{\mathbb C}\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}
+\newcommand{\av}{\operatorname{av}}\newcommand{\E}{\mathbb E}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.3em}
+\title{A linear energy-defect estimate for local Abrikosov crystallization}
+\author{Shen Shuhe\\[3pt]\small Southern University of Science and Technology, Shenzhen, China}\date{}
+\begin{document}
+\maketitle\vspace{-3em}
+\begin{abstract}
+For scalar lowest-Landau-level fields on the plane we bound the mean squared
+uniform distance on a fixed observation disk to the triangular theta orbit
+by a constant times the excess quartic energy, uniformly over the flux
+and the shape of the magnetic period cell. The radius dependence
+is of order $(1+R)^4$ and is sharp for the complex field throughout a growing disk.
+The minimum on a square flux-$N$ torus exceeds the triangular constant by at
+least $c/N^2$, with matching order on a Pell subsequence. A correction of surface
+order suffices on free squares. A sparse family of localized defects proves
+that the energy exponent one is sharp. A signed interpolation problem and
+a filtered intensity estimate provide the two nonnegative quantities used
+to control the field.
+\end{abstract}
+
+\section{Observables and normalizations}
+For an entire scalar representative $F$, let $I_F=|u_F|^2$ with
+\[
+ u_F(z)=e^{-\pi|z|^2/2}F(z),\qquad
+ T_c F(z)=e^{-\pi\bar c z-\pi |c|^2/2}F(c+z).
+\]
+Normalize the mean intensity to one on the domain or cell under discussion.
+Write $A_2$ for the covolume-one triangular lattice and
+$b_\triangle=\sum_{v\in A_2}e^{-\pi |v|^2}$.
+Let $\mathcal T$ be the compact orbit of its unit-mean one-flux theta
+representative under magnetic translations, rotations and constant unit
+phases. We measure local error by
+\[
+ d_R(F,\mathcal T)=\inf_{G\in\mathcal T}\sup_{|z|\le R}|u_F(z)-u_G(z)|.
+\]
+On a period cell of integral flux, the positive measure
+$\mu=\sum A_x\delta_x$ of squared Weyl coefficients is symplectically
+Fourier invariant with unit mass at zero. In particular it is self-dual on
+radial tests, $\av I_F^2=\int e^{-\pi |x|^2}\,d\mu$, and
+$A_x e^{-\pi |x|^2}$ is the squared modulus of the intensity Fourier
+coefficient at the quarter-turned frequency $x$. See
+\cite[Lemmas 8.8--8.9]{ds} in rectangular coordinates, or
+\cite[Lemma 2.1]{multi} for arbitrary integral magnetic lattices.
+The exact minimum for the scalar free-cell limit was obtained in \cite{ds}.
+Local convergence to $\mathcal T$ and the fourth-order jet identity are
+proved in the companion manuscript \cite{core}. Here we estimate the
+amount of local disorder at a given energy.
+
+\input{signed-test}
+\input{window-coercivity}
+\input{mean-square}
+\input{growing-windows}
+\input{shear-and-flux}
+
+For the explicit Pell competitors, the curvature formula in the
+preceding proof also gives a numerical reference independent of the
+unknown best square-cell field. Related continued-fraction approximants
+were used for hard-disk packing on square tori in \cite{disk}; here the
+observable is the quartic field energy. For our trial family,
+\[
+ \lim_{p^2-3q^2=1,\ p\to\infty}
+       (2pq)^2\bigl(b(s)-b_\triangle\bigr)
+        =\frac{b''(0)}{24}=0.0794205861\ldots .
+\]
+Indeed $(2pq)s\to-1/(2\sqrt3)$ and $b'(0)=0$. The companion
+script \texttt{check\_shear.py} evaluates these trial energies directly.
+
+\section{Boundary cost on a free square}\label{sec:quant-free}
+Let $Q_L=(-L/2,L/2)^2$ and let $F$ be holomorphic in $Q_L$,
+with $\av_{Q_L} I_F=1$ and $\beta=\av_{Q_L} I_F^2<\infty$.
+Set $e_L=(\beta-b_\triangle)_++L^{-1}$.
+\begin{theorem}\label{thm:quant-free}
+For every $R,\epsilon>0$ and all $L\ge1$, the relative area of centers
+for which the radius-$R$ disk meets the boundary or
+$d_R(T_cF,\mathcal T)>\epsilon$ is at most $C_{R,\epsilon}e_L$. Moreover
+\[ L^{-2}\int_{\{c\in Q_L:\,\operatorname{dist}(c,\partial Q_L)>R+1\}}
+       d_R(T_cF,\mathcal T)^2\,dc\le C_R e_L .\]
+\end{theorem}
+\begin{proof}
+It suffices to consider small $e_L$. Put $b_*=b_\triangle$ and
+$U=u_F/\sqrt{b_*}$, extended by zero to the square torus of side
+$T=\sqrt{\lceil L^2\rceil}$. Define $w=\exp(-d/8)$ where $d$ is
+the distance to the edges inside $Q_L$ and zero outside. On the lifted
+plane use the periodic extension of $w$ and the magnetic extension of $U$.
+With $\chi=1-w$ take $V=\chi U-K((\partial_{\bar z}\chi)U)$, where
+the covariant Cauchy right inverse has kernel
+\[
+ e^{-\pi(|z|^2+|y|^2)/2+\pi z\bar y}/(\pi(z-y)).
+\]
+Then $V$ is an exact lowest-level torus field. For
+$J(f)=\int (|f|^4-2|f|^2)$, the estimates of
+\cite[Theorem 6.1]{multi} give
+\begin{align}
+ J(V)-J(U)&\le\int_{Q_L}w(6|U|^2-|U|^4/2),\label{eq:grand-spare}\\
+ \|U-V\|_2^2&\le C\int_{Q_L} w|U|^2.\label{eq:coupling-spare}
+\end{align}
+For completeness, the absolute kernel of the correction has row and
+column integrals at most $w/2$, because
+$w(y)\le e^{|z-y|/8}w(z)$ and
+$\int e^{|z|/8}e^{-\pi|z|^2/2}/(8\pi|z|)<1/2$.
+Hence $|V|\le((1-w)\operatorname{Id}+S)|U|$ for a positive correction
+kernel $S$ with these bounds. Jensen gives
+$\int|V|^4\le\int(1-w/2)|U|^4$.
+Similarly $|U-V|\le(w\operatorname{Id}+S)|U|$; the row and column
+bounds and $2st\le s^2+t^2$ give both \eqref{eq:coupling-spare} and
+$\int(|U|^2-|V|^2)\le3\int w|U|^2$.
+The cutoff identity for fields defined only on the open square follows by a
+further interior cutoff at distance $s\downarrow0$, using $\chi\le d/8$
+to make the derivative error tend to zero in $L^4$.
+
+We have $J(U)=L^2[-1/b_*+(\beta-b_*)/b_*^2]$,
+$J(V)\ge -T^2/b_*$, and $\int_{Q_L} w\le32L$.
+Absorbing the quadratic term in \eqref{eq:grand-spare} leaves
+$\int w|U|^4\le C L^2 e_L$. Cauchy--Schwarz gives
+$L^{-2}\int w|U|^2\le C(e_L/L)^{1/2}\le C e_L$.
+Writing $m=\av_{Q_T}|V|^2$, for $V\ne0$ we have exactly
+\[
+ T^{-2}J(V)+1/b_*=(\beta_{Q_T}(V)-b_*)m^2+b_*(m-1/b_*)^2
+       \le C e_L .
+\]
+The upper estimate follows from \eqref{eq:grand-spare}; it also excludes
+$V=0$ for small $e_L$. We obtain $m=1/b_*+O(\sqrt{e_L})$ and
+$\beta_{Q_T}(V)-b_*=O(e_L)$.
+After normalizing $V$ to unit mean intensity, the area-averaged squared
+distance to $u_F$ on the original square is $O(e_L)$ by
+\eqref{eq:coupling-spare}. For centers at distance $R+1$ from the
+boundary, magnetic submean on the larger disk bounds the squared
+supremum error on the smaller disk by $C_R$ times its squared $L^2$
+error on the larger disk. Integrating in the center and using Fubini
+gives $O_R(e_L)$. The discarded strip has relative area $O_R(1/L)$;
+the torus mean-square bound of Theorem~\ref{thm:mean-square}, together
+with the squared triangle inequality, yields the second assertion. Markov
+and the strip estimate then yield the first.
+\end{proof}
+
+For $R\ge1$ the same transfer and Theorem~\ref{thm:growing-windows}
+give an absolute bound $C(1+R)^4e_L$ for the mean squared distance
+integrated over centers at distance $>R+1$ from the free edges.
+Indeed the squared supremum of the coupling error on $B_R$ is bounded
+by a constant times its squared integral on $B_{R+1}$, by applying the
+fixed-radius magnetic submean estimate at each point of $B_R$. Fubini
+costs $O((1+R)^2)$ here. If $e_L$ is bounded below, the same submean
+argument on the original unit-mass field bounds the average directly.
+Thus $R=o(e_L^{-1/4})$ ensures convergence on a typical free interior
+window, and $R/L\to0$ in that regime.
+
+\section{Localized defects realize the linear order}
+Take $\Gamma_n=nA_2$ and keep the unit-flux triangular field $u_0$
+and its induced magnetic boundary phases $\eta_\lambda$ on the supercell.
+For a weighted field write
+$W_\lambda u(z)=e^{-\pi i\operatorname{Im}(\bar\lambda z)}u(z+\lambda)$
+and $u_{\rm vac}(z)=e^{-\pi|z|^2/2}$. Define
+\[
+ V_n(z)=\sum_{\lambda\in\Gamma_n}\overline{\eta_\lambda}W_\lambda u_{\rm vac}(z).
+\]
+This converges locally normally after removing the Gaussian; reindexing
+and the semicharacter identity give $W_\lambda V_n=\eta_\lambda V_n$.
+Its absolute value is bounded by a periodized Gaussian, whose supremum
+is uniformly bounded and whose cell integral is $2$. Thus its cell
+integrals of powers one through four are $O(1)$. Uniformly on every
+fixed disk, $V_n\to u_{\rm vac}$. Choose a fixed real $a>0$ so large
+that $|u_0+a u_{\rm vac}|$ on a small disk about zero exceeds the
+common supremum of the unit-mean triangular fields by $2\epsilon$.
+The cell mean intensity and cell mean quartic energy of $u_0+aV_n$
+before amplitude rescaling are $1+O(n^{-2})$ and $b_\triangle+O(n^{-2})$
+by expansion and the preceding integrals. After unit normalization the
+excess is $O(n^{-2})$, while an area fraction at least $c_\epsilon n^{-2}$
+fails the tolerance even at the center of its window. For every fixed
+$R,\epsilon>0$, the window inequality therefore cannot be improved
+to a bound that is little-$o$ of the excess uniformly over tori.
+The same comparison is obtained on free squares chosen sufficiently
+large after $n$, by averaging these periodic fields and taking
+$L^{-1}=o(n^{-2})$.
+
+\input{vortex-sampling}
+
+\paragraph{Formal verification.} The accompanying Lean modules verify the cyclic
+Weyl transform and the actual fourth complex derivative of the symmetric
+two-point product, the magnetic covariance of $\mathcal H$, and, away
+from zeros, the differential identity for $-(F'/F)'$ and the first-integral
+derivative. The spectral interpolation, orbit estimates and sharp
+scale comparisons in this manuscript use the mathematical proofs above.
+
+\section*{Acknowledgements}
+This work was developed with extensive assistance from AI systems. The author takes full responsibility for the content.
+
+\begin{thebibliography}{9}
+\bibitem{core} \emph{Local crystallization in the planar Abrikosov problem},
+companion review manuscript. \href{paper.pdf}{PDF}.
+\bibitem{multi} \emph{The multicomponent Abrikosov minimum and rigidity of triangular theta states},
+companion review manuscript.
+\bibitem{fjm} G. Friesecke, R. D. James and S. M\"uller,
+\href{https://doi.org/10.1002/cpa.10048}{A theorem on geometric rigidity and the derivation of nonlinear plate theory from three-dimensional elasticity},
+Comm. Pure Appl. Math. 55 (2002), 1461--1506.
+\bibitem{ds} G. Di Fratta and V. V. Slastikov, \href{https://arxiv.org/abs/2611.17543}{The triangular Abrikosov constant and the Thomas--Fermi $\Gamma$-limit of rotating Bose--Einstein condensates}, preprint (2026).
+\bibitem{disk} R. Connelly, M. Funkhouser, V. Kuperberg and E. Solomonides,
+\href{https://arxiv.org/abs/1512.08762}{Packings of equal disks in a square torus}.
+\bibitem{atomic} OpenAI, \href{https://github.com/openai/math/blob/main/preprints/An-atomic-certificate-for-triangular-lattice-universal-optimality-September-26-2026/paper.pdf}{An atomic certificate for triangular-lattice universal optimality}, preprint (2026).
+\end{thebibliography}
+\end{document}

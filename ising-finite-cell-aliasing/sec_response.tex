@@ -1,0 +1,29 @@
+\section{Local response}
+\label{sec:response}
+
+An energy density $f_L$ defines the extensive energy $H_L=Nf_L$ and the angular torque
+\begin{equation}
+ \tau_x=-\partial_{\theta_x}H_L,
+ \label{eq:torque}
+\end{equation}
+in energy per radian.
+Two elementary facts determine how finite-cell aliasing affects torques.
+
+First, derivative labels on the training cell do not help.
+A function that vanishes on every configuration of the training cell has all its angular derivatives equal to zero there.
+Torque labels on that cell, and labels of any higher derivative, therefore cannot distinguish an aliased representative from the correct one.
+Additional observations help only if they make the formerly null direction visible. Changing the cell geometry can do so. Merely changing temperature, a coupling, or sampling weights on the same configuration space does not remove a geometric identity that holds on every configuration of that cell.
+
+Second, torque errors are not suppressed with system size.
+Differentiating the extensive error $Ne_L$ multiplies each character by its charge at the differentiated site, and all translations of a pattern have the same squared-charge sum $Q_\Gamma=\sum_xq_x^2$.
+Hence
+\begin{equation}
+ \frac1N\mathbb E_{\rm unif}\|\Delta\bm\tau\|^2
+ =N\sum_\Gamma\frac{|b_\Gamma|^2Q_\Gamma}{n_\Gamma},
+ \label{eq:force-risk}
+\end{equation}
+and constant terms have $Q_\Gamma=0$.
+At no-wrap sizes a nonconstant finite pattern has $n_\Gamma=N$.
+For fixed error coefficients, the centered density RMSE therefore decreases as $N^{-1/2}=1/L$, whereas the per-site torque RMSE stays constant [Fig.~\ref{fig:response}(a)].
+A small absolute error in an intensive energy can thus coexist with an incorrect local response.
+This exact uniform-measure statement does not imply that the energy NMSE decreases or that a nonzero constant bias is suppressed; the interacting ensembles are analyzed directly in Secs.~\ref{sec:correlation} and \ref{sec:energy}.

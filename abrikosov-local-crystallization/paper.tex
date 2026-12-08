@@ -1,0 +1,266 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage{amsmath,amsthm,mathtools,newtxtext,newtxmath,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!42!black]{hyperref}
+\hypersetup{pdftitle={Local crystallization in the planar Abrikosov problem},pdfauthor={Shen Shuhe}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\C}{\mathbb C}\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}\newcommand{\av}{\operatorname{av}}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.2em}
+\title{Local crystallization in the planar Abrikosov problem}
+\author{Shen Shuhe\\[3pt]\small Southern University of Science and Technology, Shenzhen, China}\date{}
+\begin{document}
+\maketitle\vspace{-3em}
+\begin{abstract}
+We study the microscopic form of planar scalar lowest-Landau-level fields whose
+Abrikosov ratios tend to the triangular minimum. On every fixed disk about a
+uniformly sampled interior point, the field approaches the orbit of the normalized
+one-flux triangular theta state in probability. This holds on growing squares with
+free boundary and gives the exact equality classification for stationary laws.
+The input from energy minimization is the sharp planar Gaussian Fourier minorant
+and its strict off-node estimate. Equality fixes all radial Gaussian moments
+of a limiting Fourier measure. The fourth Taylor coefficient in the squared separation of the two-point intensity
+correlation then forces a fourth-order bilinear differential equation on every
+limiting sample. Its entire solutions, subject to normalization and stationarity,
+give the triangular state.
+\end{abstract}
+
+\section{The local statement}
+Write $Q_L=(-L/2,L/2)^2$, $u_F(z)=e^{-\pi |z|^2/2}F(z)$,
+$I_F=|u_F|^2$, and $\av_Q f=|Q|^{-1}\int_Q f$.
+The triangular lattice $A_2$ has covolume one, with Abrikosov value
+\[
+ b_\triangle=\Theta_{A_2}(1)=\sum_{v\in A_2} e^{-\pi|v|^2}=1.1595952669\ldots .
+\]
+Let $\mathcal T$ consist of the entire representatives of the one-flux
+triangular theta section, normalized to unit mean intensity, together with
+all its rotations, magnetic translations and unit phases. Our translation is
+$T_cF(z)=e^{-\pi \bar c z-\pi |c|^2/2}F(z+c)$.
+For entire representatives on a disk, put
+$d_R(F,\mathcal T)=\inf_{G\in\mathcal T}\sup_{|z|\le R}|u_F(z)-u_G(z)|$.
+The orbit is compact in the compact-open topology: translations modulo a
+period cell suffice when all unit phases are allowed.
+
+\begin{theorem}\label{thm:local}
+Let $L_j\to\infty$. Suppose $F_j$ is holomorphic in $Q_{L_j}$,
+$\av_{Q_{L_j}}I_{F_j}=1$, and $\av_{Q_{L_j}}I_{F_j}^2\to b_\triangle$.
+For every fixed $R,\epsilon>0$,
+\[
+ \frac{\big|\{c\in Q_{L_j}:\operatorname{dist}(c,\partial Q_{L_j})>R,          d_R(T_cF_j,\mathcal T)>\epsilon\}\big|}{L_j^2}\longrightarrow0 .
+\]
+Every stationary subsequential local law, with independent uniform overall
+phase, is supported on $\mathcal T$. The orientation may vary between limiting
+laws or between different parts of an approximating sample.
+\end{theorem}
+
+The free-cell energy limit is due to Di Fratta and Slastikov \cite[Theorem 8.1]{ds},
+using the triangular Gaussian minorant of \cite{atomic}. Their result
+determines the coefficient; the accompanying discussion identifies microscopic
+classification as a further question. Earlier work studies stability of a specified
+periodic solution under evolution \cite{jep}. Theorem~\ref{thm:local}
+allows arbitrary free holomorphic sequences and controls the area fraction of
+bad observation windows. The result also controls local zeros by Hurwitz's theorem
+on subdisks whose limiting boundary contains no zero. It allows defects on sets of
+vanishing area fraction and makes no claim of one orientation on the whole square.
+
+\section{From free fields to periodic statistics}
+It suffices first to prove the assertion for holomorphic sections on square
+magnetic tori. Here are the details of this reduction, including transfer of the
+fields themselves. Embed $Q_L$ in the concentric square of side $T$ with
+$T^2=\lceil L^2\rceil$. This square supports a magnetic torus of integer flux.
+Choose a smooth cutoff $0\le\chi\le1$ supported inside $Q_L$, equal to one
+outside a boundary layer of thickness $2w$, and with $|\nabla\chi|\le C/w$;
+take $w=\sqrt L$ for large $L$. Extend $\chi u_F$ by zero, using the
+magnetic boundary multipliers on the cover. For
+$\mathcal D=\partial_{\bar z}+\pi z/2$ a right inverse is
+\[
+ Kh(z)=\int_{\C}
+     \frac{e^{-\pi(|z|^2+|y|^2)/2+\pi z\bar y}}{\pi(z-y)}h(y)\,dA(y).
+\]
+The distributional identity $\partial_{\bar z}(1/(\pi z))=\delta_0$ proves
+$\mathcal D K=1$, and simultaneous translation of its two variables gives the
+magnetic multipliers. The periodized absolute kernel has uniformly bounded
+$L^1$ norm, since $e^{-\pi|z|^2/2}/(\pi|z|)$ is integrable on the plane.
+Young's inequality thus bounds $K$ on cell $L^2$ and $L^4$ independently of $T$.
+The section $V=\chi u_F-K((\partial_{\bar z}\chi)u_F)$ is covariantly holomorphic.
+For $U$ denoting zero extension of $u_F$ itself to the larger square, the
+assumed fourth moment bound and Cauchy--Schwarz on the boundary layer give
+\begin{align*}
+ T^{-1}\|V-U\|_2 &\le C\left[(w/L)^{1/4}+w^{-1}\right],\\
+ \|V\|_4 &\le(1+C/w)\|u_F\|_4 .
+\end{align*}
+Normalizing $V$ to unit mean squared norm changes it in the first estimate by
+$o(1)$ in the area-normalized norm. The sharp periodic lower bound in
+\cite[Section 8]{ds} and the second estimate imply that the normalized
+periodic fourth moments tend to $b_\triangle$.
+
+For a uniformly chosen center, the probability of hitting the boundary layer
+of any fixed width tends to zero. The expected integral of $|V-U|^2$ on a
+fixed disk about the center is $o(1)$ by Fubini. Inside $Q_L$ their difference
+is covariantly holomorphic. After recentering, the holomorphic submean
+inequality on disks of radii $R+1$ and $R$ turns this into convergence to zero
+in probability in the uniform norm on the smaller disk. Sampling in $Q_T$
+or $Q_L$ changes probabilities by $o(1)$.
+
+\section{A radial identity for all periodic near-minimizers}
+For a unit-mean-intensity periodic field set $N=T^2$, $M=T^{-1}\Z^2$
+and $g_t(x)=e^{-\pi t|x|^2}$. We recall precisely the Fourier identities
+from \cite[Lemmas 8.8--8.9]{ds}. There are weights $0\le A_x\le1$ on $M$,
+with $A_0=1$, for which $\mu=\sum_{x\in M}A_x\delta_x$ satisfies
+\begin{align}
+ \av I^2 &= \int g_1\,d\mu,\qquad
+ R(v):=\av_z I(z+v)I(z)=\int g_1(x)e^{2\pi i\sigma(x,v)}\,d\mu(x),
+                                                        \label{eq:cov}\\
+ \int h\,d\mu &= \int \widehat h\,d\mu
+       \quad\text{for radial Schwartz } h.              \label{eq:poisson}
+\end{align}
+Here $\sigma(x,v)=\operatorname{Im}(\bar x v)$; a fixed quarter turn
+of frequency coordinates converts the ordinary pairing to this convention.
+The first two formulas follow by taking the Fourier series of the density.
+We also record the unradialized identity needed for compactness.
+On $G=M/T\Z^2$ the squared overlap with the unitary Weyl translations satisfies
+$A_y=N^{-1}\sum_{x\in G}e^{2\pi i\sigma(x,y)}A_x$.
+Indeed the Weyl matrices are a trace-orthogonal basis of $N\times N$
+matrices, and for a rank-one projector $P$,
+$|\mathrm{tr}(PW_x)|^2=\mathrm{tr}(PW_xPW_x^*)$.
+Expanding $P$ in the basis and conjugating yields the finite identity.
+Ordinary Poisson summation on its cosets gives the symplectic Fourier
+self-duality of $\mu$ on arbitrary Schwartz tests, as in the finite
+sum proof of \eqref{eq:poisson}. Evenness removes the choice of sign.
+In particular
+\[
+ (g_1*\mu)(y)=\int g_1(x)e^{2\pi i\sigma(x,y)}\,d\mu(x)\le\av I^2 .
+\]
+Thus a bounded fourth moment gives a uniform bound on the mass of every
+unit disk, also when $N\to\infty$.
+
+Pass to a vaguely convergent subsequence of the periodic measures
+$\mu_j$, with limit $\mu_\infty$. The uniform disk bound gives convergence
+on Schwartz tests and uniform Gaussian tails with any fixed polynomial
+factor. Positivity and $\mu_j\ge\delta_0$ imply $m:=\mu_\infty(\{0\})\ge1$.
+We have $\int g_1\,d\mu_\infty=b_\triangle$, and \eqref{eq:poisson}
+passes to the limit.
+
+Write $b=\sqrt3/2$. We use two features of the specific auxiliary functions
+$h_t$ in \cite{atomic} for $t\ge1$. They satisfy $g_t-h_t\ge0$,
+$\widehat h_t\ge0$, and both sides vanish at every nonzero point with
+$b|x|^2$ in the same interpolation node set $\mathcal N$, independent
+of $t$. At $t=1$, $\widehat h_1$ is strictly positive at every nonzero
+point outside these nodes. For clarity, this uses more than Theorem 1.2
+of that paper. Equation (10) gives both interpolation values for all
+$t\ge1$. The side-two deleted-jet margins in the proof of Proposition~6.4
+are positive on $0\le b|x|^2\le14.5$ off the nodes.
+On the two outer ranges the bounds following Lemma~6.5 are strictly
+positive after division by squared distance to the closest node.
+The normalization in Section~6.4 is positive.
+The unit-area triangular lattice has
+$1-h_t(0)+\widehat h_t(0)=\sum_{A_2}g_t$, by the lattice contact
+conditions and Poisson summation. Applied to $\mu_\infty$ this yields
+\[
+ b_\triangle - m b_\triangle =
+ \int_{x\ne0}\left(g_1-h_1+\widehat h_1\right)\,d\mu_\infty\ \ge0.
+\]
+Thus $m=1$ and all nonzero support lies on the common node circles.
+Repeating the identity for every $t\ge1$ now gives
+$\int g_t\,d\mu_\infty=\sum_{v\in A_2}g_t(v)$. Uniqueness of Laplace
+transforms shows that the radial measures agree, including all shell masses:
+one can weight by $g_1$ and use polynomial density in $e^{-\pi|x|^2}$
+on $[0,1]$, using the identities at positive integer $t$.
+
+\section{The fourth derivative detects the triangular orbit}
+Define $H(F)=FF^{(4)}-4F'F^{(3)}+3(F'')^2$ and
+$\mathcal L_4(s)=\sum_{k=0}^4\binom4k(-s)^k/k!$.
+The bilinear equation for the equianharmonic sigma function is classical
+\cite{sigma}. The following identity relates its defect to the Abrikosov Fourier
+measure. On a finite torus, for $c$ uniform in a cell and $F_c=T_c F$,
+\begin{equation}\label{eq:hirota-laguerre}
+ \E_c |H(F_c)(0)|^2 =
+ 6(2\pi)^4\int g_1(x)\mathcal L_4(2\pi |x|^2)\,d\mu(x).
+\end{equation}
+To see this, set $P_c(z)=F_c(z)F_c(-z)$. The coefficient of $z^4$
+in $P_c$ is $H(F_c)(0)/12$. Angular Parseval expresses the average of
+$|P_c(se^{i\theta})|^2$ in $\theta$ as a power series in $s^2$
+with nonnegative coefficients; the coefficient of $s^8$ is
+$|H(F_c)(0)|^2/144$. Averaging over $c$ and using \eqref{eq:cov},
+the same series is the angular average of
+$e^{2\pi s^2}R(2se^{i\theta})$. The coefficient of $s^8$ in
+$e^{2\pi s^2}J_0(4\pi|x|s)$ equals
+$(2\pi)^4\mathcal L_4(2\pi |x|^2)/4!$, by the power series of
+the angular average $J_0(t)=\sum_{k\ge0}(-t^2/4)^k/(k!)^2$.
+The Gaussian disk bounds justify termwise differentiation at zero.
+This proves \eqref{eq:hirota-laguerre}.
+
+The radial measure just identified is the one for a unit-area triangular
+theta section (in one flux the scalar overlap has modulus one at every
+lattice frequency). Formula \eqref{eq:hirota-laguerre} applies there as
+well by the density Fourier formula on a triangular cell; equivalently
+the theta intensity coefficients have moduli $e^{-\pi|x|^2/2}$ on its
+triangular dual lattice. By Lemma~\ref{lem:theta-hirota} below, the
+left hand side for that section vanishes.
+Consequently every periodically sampled sequence above satisfies
+$\E|H(F_c)(0)|^2\to0$. This conclusion holds along the whole sequence
+since it holds along every vaguely convergent subsequence.
+
+Give $F_c$ an additional independent uniform phase. Its law is invariant
+under magnetic translation: a shift of the center only contributes a
+unit phase and a possible return to a different representative of its
+period cell. These laws are tight for local uniform convergence. Indeed
+$\E|F_c(z)|^2=e^{\pi|z|^2}$, so the submean inequality and Markov's
+inequality give tight bounds for the supremum on each compact disk;
+Montel's theorem and a diagonal choice of disk bounds give tightness.
+A weak limit is stationary. Evaluation at zero preserves the second
+moment because the fourth moments stay bounded, and lower semicontinuity
+bounds the limiting fourth moment by $b_\triangle$. Evaluation of
+$H(F)(0)$ is continuous on this function space. Its limit must vanish
+almost surely by \eqref{eq:hirota-laguerre}. Stationarity then gives
+$H(F)(z)=0$ simultaneously on a countable dense set and hence everywhere:
+$H(e^{az+b}F)=e^{2az+2b}H(F)$.
+Corollary~\ref{cor:stationary-law} identifies every limit law.
+Compactness of $\mathcal T$ and continuity of $d_R$ prove
+Theorem~\ref{thm:local} first on tori and then by the free-cell transfer.
+
+\input{classification}
+
+\section{Stationary equality and the role of the limit}
+Suppose the law of $F$ is invariant under magnetic translations up to
+overall phase, with $\E I_F(0)=1$ and $\E I_F(0)^2=b_\triangle$.
+Let $b_L$ be the scalar free-cell infimum from \cite[Theorem 8.1]{ds};
+$b_L\to b_\triangle$. Since $\av I^2\ge b_L(\av I)^2$ on each square,
+stationarity and Jensen give
+$\E|\av_{Q_L}I-1|^2\le b_\triangle/b_L-1$.
+The nonnegative defect $\av I^2-b_L(\av I)^2$ tends to zero in mean.
+Along a deterministic sequence $L_j\to\infty$ both the mean intensity
+and the quartic energy therefore converge almost surely to $1$ and
+$b_\triangle$. Divide its entire representative by $(\av_{Q_{L_j}} I)^{1/2}$
+when this quantity is positive and apply Theorem~\ref{thm:local}.
+The normalization factors tend to one. The triangle inequality and
+the boundedness of $\mathcal T$ on each fixed disk allow their removal
+on the good centers. Stationarity and dominated convergence identify the
+expected proportion of bad centers with the single-center probability
+in the limit. Hence $F\in\mathcal T$ almost surely.
+Conversely the Haar translates of a normalized triangular theta, with
+any fixed orientation and an independent uniform phase, give stationary
+equality. A choice of random orientation followed by this sampling
+gives mixtures; translations preserve the orientation.
+In particular this result concerns local triangular structure. It leaves
+the cost of grain boundaries and any quantitative relation between defect
+density, observation radius and energy excess open.
+
+\section*{Acknowledgements}
+This work was developed with extensive assistance from AI systems. The author takes full responsibility for the content.
+
+\begin{thebibliography}{10}
+\bibitem{ds} G. Di Fratta and V. V. Slastikov,
+\href{https://arxiv.org/abs/2611.17543}{The triangular Abrikosov constant and the Thomas--Fermi $\Gamma$-limit of rotating Bose--Einstein condensates}, preprint (2026).
+\bibitem{atomic} OpenAI, \href{https://github.com/openai/math/blob/main/preprints/An-atomic-certificate-for-triangular-lattice-universal-optimality-September-26-2026/paper.pdf}{An atomic certificate for triangular-lattice universal optimality}, preprint (2026).
+\bibitem{jep} P. Germain, V. Schwinte and L. Thomann,
+\href{https://doi.org/10.5802/jep.298}{On the stability of the Abrikosov lattice in the lowest Landau level}, J. \!\'Ec. polytech. Math. 12 (2025).
+\bibitem{sigma} J. C. Eilbeck and V. Z. Enolskii,
+\href{https://doi.org/10.1088/0305-4470/33/4/311}{Bilinear operators and the power series for the Weierstrass sigma function}, J. Phys. A 33 (2000).
+\end{thebibliography}
+\end{document}

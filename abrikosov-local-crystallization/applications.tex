@@ -1,0 +1,103 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,margin=1.04in]{geometry}
+\usepackage{amsmath,amsthm,mathtools,newtxtext,newtxmath,microtype,xcolor}
+\definecolor{inklink}{HTML}{283F57}
+\usepackage[colorlinks=true,linkcolor=inklink,citecolor=inklink,urlcolor=inklink]{hyperref}
+\hypersetup{pdftitle={Bulk crystallization for the full Gross--Pitaevskii and variable-field Ginzburg--Landau models},pdfauthor={Shen Shuhe}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\av}{\operatorname{av}}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\Large\bfseries Bulk crystallization for the full Gross--Pitaevskii
+and variable-field Ginzburg--Landau models\par}
+\smallskip
+{\itshape Applications of the local planar Abrikosov theorem\par}
+\medskip
+{Shen Shuhe\par}
+{\small Southern University of Science and Technology, Shenzhen, China\par}
+\end{center}
+
+\begin{abstract}\noindent
+We transfer local triangular order from the lowest Landau level to
+two planar variational models. For a harmonically trapped condensate
+approaching critical rotation, the unrestricted Gross--Pitaevskii field
+converges on typical positive-density bulk windows in \(H^1\), after
+magnetic recentering and division by the local Thomas--Fermi amplitude.
+Exact minimizers converge there in every fixed \(C^k\) topology.
+For near-minimizing Ginzburg--Landau order parameters on a torus with
+prescribed field, the same \(H^1\) conclusion holds as the area grows
+and the field approaches the linear threshold at arbitrary relative rates.
+On expanding bounded domains where the magnetic potential also varies,
+near minimizers have gauge-invariant intensities converging in local
+\(L^2\) under the bulk scaling below. Exact minimizers converge in
+\(C^1\) after a local gauge change, giving convergence of their simple vortex cores.
+\end{abstract}
+
+\paragraph{The common microscopic profile.}
+Write \(u_F(z)=e^{-\pi|z|^2/2}F(z)\),
+\(Q_L=(-L/2,L/2)^2\), and \(\av_Q f=|Q|^{-1}\int_Q f\).
+Let \(\mathcal T\) be the orbit of the entire representative of the
+unit-area triangular theta, normalized to mean intensity one, under
+rotations, magnetic translations and overall phase. Write
+\(\mathcal O_\triangle=\{u_F:F\in\mathcal T\}\) for the corresponding
+weighted profiles and \(b_\triangle=\av |u_F|^4=1.159595\ldots\)
+for their common quartic mean over a period cell.
+The companion theorem \cite[Theorem~1.1]{core} applies to weighted
+holomorphic fields with unit mean intensity and quartic means
+converging to \(b_\triangle\). On a disk of fixed radius about a uniformly
+sampled interior point, it gives convergence in probability of the
+distance to \(\mathcal O_\triangle\). Its stationary equality
+classification is given in \cite[Section~6]{core}.
+
+Corollary~\ref{cor:trapped-microscopic} uses the local Thomas--Fermi
+density to set the amplitude in the rotating trap. Theorem~\ref{thm:frozen-gl}
+uses the constant amplitude \(b_\triangle^{-1/2}\) in the rescaled
+fixed-field torus problem.
+\IfFileExists{coupled.tex}{In the coupled problem of
+Theorem~\ref{thm:coupled}, the magnetic field is minimized along with
+the order parameter. On dilates \(TU\) of a bounded simply connected Lipschitz domain, assume
+\(T(1-b)^2\to\infty\) and a limiting magnetic penalty
+\(\gamma_*>1/(8\pi^2)\), allowing \(\gamma_*=\infty\). In the conventional
+large-\(\kappa\) normalization the bulk regime is
+\(\sqrt\kappa\ll\kappa-H\ll\kappa\).}{}
+
+\input{trapped}
+\input{fixed-field}
+\IfFileExists{coupled.tex}{\input{coupled}}{}
+
+\section*{Acknowledgements}
+This work was developed with extensive assistance from AI systems. The author takes full responsibility for the content.
+
+\begin{thebibliography}{9}
+\bibitem{core} \href{paper.pdf}{\emph{Local crystallization in the planar
+Abrikosov problem}}, companion manuscript (2026).
+\bibitem{ds} G.~Di Fratta and V.~V.~Slastikov,
+\href{https://arxiv.org/abs/2611.17543}{The triangular Abrikosov constant
+and the Thomas--Fermi \(\Gamma\)-limit of rotating Bose--Einstein condensates},
+arXiv:2611.17543 (2026).
+\bibitem{as} A.~Aftalion and S.~Serfaty,
+\href{https://doi.org/10.1007/s00029-007-0043-7}{Lowest Landau level
+approach in superconductivity for the Abrikosov lattice close to \(H_{c_2}\)},
+\emph{Selecta Math. (N.S.)} \textbf{13} (2007), 183--202.
+\bibitem{fk} S.~Fournais and A.~Kachmar,
+\href{https://doi.org/10.1016/j.aim.2010.08.004}{Nucleation of bulk
+superconductivity close to critical magnetic field},
+\emph{Adv. Math.} \textbf{226} (2011), 1213--1258.
+\bibitem{kachmar} A.~Kachmar,
+\href{https://doi.org/10.4153/CMB-2016-004-x}{A new formula for the
+energy of bulk superconductivity},
+\emph{Canad. Math. Bull.} \textbf{59} (2016), 553--563.
+\end{thebibliography}
+\end{document}
+

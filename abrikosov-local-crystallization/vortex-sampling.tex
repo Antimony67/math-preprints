@@ -1,0 +1,268 @@
+\section{Sampling a vortex instead of an area point}
+\label{sec:vortex-sampling}
+
+Write \(Z(F)=\sum_{F(w)=0}m_w\delta_w\), with \(m_w\) the multiplicity,
+and let \(\mathcal T_0=\{G\in\mathcal T:G(0)=0\}\).
+Thus \(\mathcal T_0\) fixes the location of a zero but allows rotations
+and overall phases. Denote the open unit square by \(Q_1\).
+
+\begin{theorem}\label{thm:vortex-sampling}
+Let \(F_j\) be holomorphic on \(Q_{L_j}\), where \(L_j\to\infty\).
+Assume \(\av_{Q_{L_j}}I_{F_j}=1\) and
+\(\av_{Q_{L_j}} I_{F_j}^2\to b_\triangle\). Then
+\[
+   \nu_j=\frac1{L_j^2}\sum_{F_j(w)=0}m_w\delta_{w/L_j}
+             \ \longrightarrow\ dx
+       \quad\text{vaguely on }Q_1 .
+\]
+Let \(D\Subset Q_1\) be an open set of positive area with boundary
+of area zero. Choose a zero \(w_j\in L_jD\) with probability
+proportional to its multiplicity. For every fixed \(R,\epsilon>0\),
+\[
+    \Pr\{d_R(T_{w_j}F_j,\mathcal T_0)>\epsilon\}\longrightarrow0 .
+\]
+More precisely, along any subsequence on which the field at a uniform
+area point of \(L_jD\) converges in law after an independent uniform
+phase, the correspondingly rephased field at \(w_j\) converges locally
+to the triangular law with a zero at the origin and the same orientation
+distribution. In particular the chosen zero is simple with probability
+tending to one. For every tolerance, its six nearest neighbours approach,
+up to rotation, the vertices of the regular hexagon of circumradius
+\(a=(2/\sqrt3)^{1/2}\).
+\end{theorem}
+
+\begin{proof}
+\emph{Macroscopic counting.}
+On each compact subset of \(Q_1\) the functions
+\[
+ U_j(x)=L_j^{-2}\log|F_j(L_jx)|
+       =\frac{\pi|x|^2}{2}+\frac{\log I_{F_j}(L_jx)}{2L_j^2}
+\]
+are subharmonic and locally bounded above uniformly in \(j\).
+Indeed the submean inequality on unit disks after magnetic translation
+gives \(I_{F_j}(L_jx)\le C L_j^2\) there for all large \(j\).
+To see convergence of \(U_j\) to \(\pi|x|^2/2\) in local measure,
+sample \(x\) uniformly on a fixed relatively compact square in \(Q_1\).
+The bad-center estimate from local crystallization also tends to zero
+on this square after rescaling, since it has fixed positive relative
+area. Its area-sampled local laws, with uniform phase, are tight:
+on fixed disks the expected local intensity mass is bounded by the
+global mass divided by the sampling area, and submean estimates give
+compactness. Any limit is magnetically stationary, because translating
+the sampling region by a fixed microscopic vector changes a vanishing
+fraction of its area. It is supported on \(\mathcal T\), so its
+translation parameter conditional on orientation is Haar distributed.
+In particular its intensity at the origin has no atom at zero. For
+each \(\eta>0\) the fraction with
+\(I_{F_j}(L_jx)<e^{-\eta L_j^2}\) therefore tends to zero: first
+compare to a fixed positive threshold and then send that threshold
+to zero. Together with the local upper bound, this proves convergence
+in measure. The compactness theorem for locally upper bounded
+subharmonic functions gives \(U_j\to\pi|x|^2/2\) in \(L^1_{\rm loc}\):
+convergence in measure excludes local collapse to \(-\infty\) and
+identifies every \(L^1_{\rm loc}\) subsequential limit. Finally
+\(\Delta U_j=2\pi\nu_j\) by the one-variable Poincar\'e--Lelong
+formula, and \(\Delta(\pi|x|^2/2)=2\pi\). Positivity upgrades
+distributional convergence of the measures to vague convergence.
+
+\smallskip\noindent\emph{Change of sampling law.}
+Let \(c\) be uniform on \(L_jD\). For any fixed \(s>0\), write
+\(N_j(c,s)=Z(F_j)(B_s(c))\).
+The previous local-law argument applies to \(D\) too; the relative
+area of its symmetric difference under any fixed microscopic shift
+tends to zero. Along a convergent subsequence, local uniform convergence
+and the argument principle give convergence in distribution of
+\(N_j(c,s)\) to the count in \(B_s(0)\) of the limiting triangular
+field. A Haar translate almost surely puts no zero on the boundary
+circle. The limiting expected count is \(\pi s^2\), for every
+orientation.
+
+The expectations of the prelimit counts also converge to \(\pi s^2\).
+Indeed, Fubini weights each zero by
+\(|B_s(w)\cap L_jD|/|L_jD|\). Replacing the numerator by
+\(\pi s^2\mathbf1_{L_jD}(w)\) only affects zeros within distance \(s\)
+of the boundary. After division by \(L_j^2\) their total multiplicity
+tends to zero, by vague convergence on fixed compact outer collars
+of \(\partial D\) and then continuity from above. Likewise
+\(L_j^{-2}Z(F_j)(L_jD)\to |D|\). For the nonnegative counts,
+convergence in distribution together with convergence of expectations
+gives uniform integrability.
+
+For a bounded continuous observable of the zero-centered field on
+a fixed disk, average out its global phase first. Sum it over the
+zeros \(w\in B_s(c)\) with multiplicity, evaluating it on \(T_wF_j\).
+This is a local functional of \(T_cF_j\): the magnetic composition
+phase disappears after phase averaging. It is continuous at triangular
+fields with no zero on the observation circle, by simplicity and the
+argument principle, and is bounded in modulus by a constant times
+\(N_j(c,s)\). Uniform integrability thus gives convergence of its
+expectation. The same Fubini argument shows that this expectation
+divided by \(\pi s^2\) differs by \(o(1)\) from the expectation under
+uniform vortex sampling in \(L_jD\). In the limit this is the Palm
+average of the translated triangular lattice: every lattice site gives
+the same zero-centered section up to phase at fixed orientation, and
+every orientation has intensity one. This proves the stated
+orientation mixture. Simple triangular zeros, and the gap between
+the first two shell radii \(a,\sqrt3\,a\), give the last assertions
+by isolating the seven zeros in disjoint small disks.
+\end{proof}
+
+\begin{proposition}\label{prop:quantitative-vortex-sampling}
+On any flat magnetic torus let \(F\) be a scalar section of unit mean
+intensity and set \(e=\av_Q I_F^2-b_\triangle\). For each fixed
+\(R,\epsilon>0\) there is a constant independent of the period lattice
+and flux such that
+\[
+ \frac1{|Q|}\sum_{\substack{w\bmod\Lambda:\,F(w)=0\\
+               d_R(T_wF,\mathcal T_0)>\epsilon}}m_w
+       \le C_{R,\epsilon}e .
+\]
+The denominator is the total vortex multiplicity in a cell.
+For a fixed tolerance on the six nearest neighbours, the fraction of
+vortices which are multiple or fail the hexagon test obeys the same
+linear bound with a tolerance-dependent constant; neighbours are
+observed on the plane cover.
+\end{proposition}
+
+\begin{proof}
+We give a deterministic transfer from the periodic bad-area estimate
+to a count of zeros. Fix \(A\ge\max(R+1,4)\). For sufficiently small
+\(\eta>0\), any \(G(0)=0\) with \(d_A(G,\mathcal T)\le\eta\)
+satisfies \(d_R(G,\mathcal T_0)\le\epsilon\). Otherwise there are
+representatives tending on \(B_A\) to elements of the compact
+triangular orbit with error tending to zero; a convergent subsequence
+of those elements has a zero at zero. Taking \(A>\sqrt3\,a+1\) as
+well and further shrinking \(\eta\) also gives the simple-zero and
+hexagon tests by the argument principle. This correction at the
+origin is needed when the sampled point is a vortex.
+
+Let \(S=\{x:d_A(T_xF,\mathcal T)>\eta\}\), regarded as a periodic
+open set on the cover. Every bad vortex belongs to \(S\). On a good
+center \(x\notin S\) one has the uniform logarithmic bound
+\begin{equation}\label{eq:vortex-log-control}
+         \int_{B_2(x)} |\log I_F(y)|\,dy\le C .
+\end{equation}
+To see this, recenter at \(x\). Triangular translates have a common
+upper bound on \(B_4\), and by compactness their supremum on \(B_1\)
+has a positive lower bound. Choose \(\eta\) below half that lower
+bound. The recentered holomorphic representatives therefore form a
+locally bounded family on \(B_4\) all of whose local limits are
+nonzero functions. Local uniform convergence to a nonzero holomorphic
+function implies local \(L^1\) convergence of the log moduli, by
+subharmonic compactness and pointwise convergence off its discrete
+zero set. This proves \eqref{eq:vortex-log-control}, including in
+disks containing zeros.
+
+Write \(S^{+t}=S+B_t(0)\) and choose a nonnegative smooth mollifier
+\(\varphi\) of integral one supported in \(B_1(0)\). The periodic
+cutoff \(W=\varphi*\mathbf1_{S^{+1}}\) equals one on \(S\), has
+\(0\le W\le1\), is supported in \(\overline{S^{+2}}\), and
+\(|\Delta W|\le\|\Delta\varphi\|_1\). We may take the support of
+\(\varphi\) in \(B_{1/2}\), so all nonzero values of \(W\) and
+\(\Delta W\) lie in \(S^{+2}\). In particular
+\(E=\{x:\Delta W(x)\ne0\}\) lies outside \(S\). If \(y\in E^{+1}\),
+some good \(x\in E\) has \(B_1(y)\subset B_2(x)\). Periodic Fubini
+and \eqref{eq:vortex-log-control} consequently give
+\[
+ \int_{Q\cap E}|\log I_F|
+  =\frac1{\pi}\int_{Q\cap E^{+1}}\int_{B_1(y)}
+         \mathbf1_E(z)|\log I_F(z)|\,dz\,dy
+  \le C|Q\cap S^{+3}|.
+\]
+This argument on the plane cover does not require a lower bound for
+the injectivity radius of the torus.
+
+On the torus the distributional identity
+\(\Delta\log I_F=4\pi(Z(F)-dx)\) gives both \(Z(F)(Q)=|Q|\) and
+\[
+ \sum_{w\ {\rm bad}\bmod\Lambda}m_w
+   \le\int_Q W\,dZ(F)
+   =\int_Q W+\frac1{4\pi}\int_Q\log I_F\,\Delta W
+   \le C|Q\cap S^{+3}|.
+\]
+Finally \(S^{+3}\subset\{y:d_{A+3}(T_yF,\mathcal T)>\eta\}\):
+closeness on the larger disk would give closeness on \(B_A(x)\)
+for every \(x\in B_3(y)\), by invariance of the orbit under magnetic
+translation and phase. The periodic bad-window estimate bounds the
+last area divided by \(|Q|\) by \(C_{A+3,\eta}e\), as required.
+\end{proof}
+
+\begin{theorem}\label{thm:free-vortex-rate}
+In the free square \(Q_L\), normalize \(\av I_F=1\) and put
+\(\delta=L^{-1}+|\av I_F^2-b_\triangle|\).
+For every \(\phi\in C_c^2(Q_1)\) and sufficiently small \(\delta\),
+\[
+ \left|\frac1{L^2}\int_{Q_L}\phi(z/L)\,dZ(F)(z)
+                   -\int_{Q_1}\phi(x)\,dx\right|\le C_\phi\delta .
+\]
+For each \(D,R,\epsilon\) as in Theorem~\ref{thm:vortex-sampling}
+the fraction of zeros in \(LD\), counted with multiplicity, with
+\(d_R(T_wF,\mathcal T_0)>\epsilon\) is at most \(C_{D,R,\epsilon}\delta\).
+The same holds for the simple-zero and six-neighbour tests with a
+fixed tolerance.
+\end{theorem}
+
+\begin{proof}
+\emph{Bulk control of the bad area.}
+For each $D'\Subset Q_1$, all fixed-radius windows centered in $LD'$ lie
+inside $Q_L$ for sufficiently large $L$. Theorem~\ref{thm:quant-free}
+and $(\av I_F^2-b_\triangle)_++L^{-1}\le\delta$ give
+\begin{equation}\label{eq:free-area-vortex-transfer}
+ |\{x\in LD':d_A(T_xF,\mathcal T)>\eta\}|\le C_{D',A,\eta}\delta L^2
+\end{equation}
+when \(\delta\) is sufficiently small.
+
+\smallskip\noindent\emph{A bound for the logarithm on bulk sets.}
+For every fixed compact \(D'\Subset Q_1\) we claim
+\begin{equation}\label{eq:free-vortex-log}
+           \int_{LD'}|\log I_F|\le C_{D'}L^2(1+\delta L^2).
+\end{equation}
+Choose a slightly larger relatively compact region and use
+\eqref{eq:free-area-vortex-transfer} there with radius \(4\) and the
+small tolerance used for \eqref{eq:vortex-log-control}. Put
+\(h=C_1(1+L\sqrt\delta)\). For \(C_1\) large enough, any disk of
+radius \(h\) in this larger region contains a good center, by its
+area and \eqref{eq:free-area-vortex-transfer}. Within one unit of
+that center is a point \(y\) with \(\log I_F(y)\ge-C\), by the
+uniform lower bound for the supremum of a triangular field on \(B_1\).
+Take a mesh of side \(h\) meeting \(LD'\), choose one such point
+within \(h+1\) of each mesh center, and cover the mesh squares by
+disks \(B_{4h}(y)\). For sufficiently small \(\delta\) these disks
+are inside \(Q_L\). Their multiplicity is bounded by a fixed constant
+and their total area is \(O_{D'}(L^2)\).
+Subharmonicity of \(\log I_F(z)+\pi|z-y|^2\) gives
+\(\av_{B_{4h}(y)}\log I_F\ge-C-O(h^2)\).
+The positive part of \(\log I_F\) is at most \(I_F\), whose total
+mass is \(L^2\). Summing the positive and negative parts over the
+cover proves \eqref{eq:free-vortex-log}.
+Testing Poincar\'e--Lelong against \(\phi(\cdot/L)\) and applying
+\eqref{eq:free-vortex-log} proves the first assertion, since
+\(L^{-2}+\delta\le2\delta\) for \(L\ge1\).
+
+\smallskip\noindent\emph{Counting bad bulk zeros.}
+Choose \(0\le\chi\le1\) smooth, compactly supported in \(Q_1\) and
+equal to one near \(\overline D\). On a fixed larger bulk
+neighbourhood of \(L\operatorname{supp}\chi\) define the bad set \(S\)
+and the smoothed cutoff \(W\) as in
+Proposition~\ref{prop:quantitative-vortex-sampling}.
+More explicitly, truncate \(S\) to \(LD''\), where
+\(\operatorname{supp}\chi\Subset D''\Subset Q_1\). The truncation
+does not affect any of the fixed-width collars where \(\chi(\cdot/L)\)
+or its derivatives are nonzero. There \(S^{+3}\) has area
+\(O_{D,R,\epsilon}(\delta L^2)\) by
+\eqref{eq:free-area-vortex-transfer} at radius \(A+3\).
+Write \(\chi_L(x)=\chi(x/L)\) and test Poincar\'e--Lelong against
+\(\chi_L W\), which equals one at every bad zero in \(LD\).
+The area term is \(O(\delta L^2)\).
+The terms with \(\chi_L\Delta W\) and
+\(2\nabla\chi_L\cdot\nabla W\) are supported in good transition
+windows. Their absolute log integrals are \(O(\delta L^2)\) by the
+same Fubini argument as for \eqref{eq:vortex-log-control}, applied
+on the larger bulk neighbourhood. The remaining term \(W\Delta\chi_L\)
+is bounded by \(C L^{-2}\) times the integral in
+\eqref{eq:free-vortex-log}, hence contributes \(O(1+\delta L^2)\).
+Thus the number of bad zeros, with multiplicity, is \(O(\delta L^2)\).
+Taking a fixed nonnegative, nonzero smooth test bounded by one
+inside \(D\) in the first assertion yields \(Z(F)(LD)\ge c_D L^2\)
+for sufficiently small \(\delta\). This proves the claimed fraction.
+\end{proof}

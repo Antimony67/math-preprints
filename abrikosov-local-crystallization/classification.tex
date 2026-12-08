@@ -1,0 +1,157 @@
+\section{The fourth-order identity and its solutions}
+\label{sec:hirota-classification}
+
+For an entire function \(F\) define
+\begin{equation}\label{eq:hirota-polynomial}
+ \mathcal H(F)=F F^{(4)}-4F'F^{(3)}+3(F'')^2
+       =12[t^4]\,F(z+t)F(z-t).
+\end{equation}
+Translation commutes with \(\mathcal H\), and
+\(\mathcal H(e^{az+c}F)=e^{2az+2c}\mathcal H(F)\).
+Replacing \(F(z)\) by \(F(e^{i\gamma}z)\) multiplies the rotated
+differential by \(e^{4i\gamma}\). Thus vanishing of
+\eqref{eq:hirota-polynomial} respects all three changes.
+
+\begin{lemma}\label{lem:theta-hirota}
+Let \(\Lambda\) be a triangular lattice of area \(A>0\), and let
+\(T_\Lambda\) be the entire representative of a one-flux theta section
+with natural weight \(e^{-\pi|z|^2/(2A)}\). Then
+\(\mathcal H(T_\Lambda)=0\).
+\end{lemma}
+\begin{proof}
+A one-flux theta section has one zero, counted with multiplicity,
+modulo its period lattice. Indeed, its logarithmic derivative gains
+\(\pi\bar\lambda/A\) under a period \(\lambda\). Integration around
+a fundamental parallelogram avoiding the zeros gives \(2\pi i\).
+Translate the zero to \(0\) by a magnetic translation. The zeros of
+\(T=T_\Lambda\) are now simple and form \(\Lambda\).
+Write \(\omega=e^{i\pi/3}\), so \(\omega\Lambda=\Lambda\).
+The quotient \(T(\omega z)/T(z)\) extends to a zero-free entire function.
+Its modulus is periodic, by periodicity of both weighted moduli.
+Liouville's theorem makes this quotient constant. Taking a derivative
+at zero gives \(T(\omega z)=\omega T(z)\), so \(T(z)=cz+O(z^7)\),
+\(c\ne0\). Thus \(\mathcal H(T)=O(z^4)\) at zero. The multipliers of
+\(T\) under lattice translations are exponentials of linear functions,
+so \(\mathcal H(T)/T^2\) is elliptic. Its potential poles are all
+translates of zero and are removable. It is constant, and its value
+at zero vanishes.
+\end{proof}
+
+\begin{theorem}\label{thm:hirota-classification}
+Let \(F\) be entire with \(\mathcal H(F)=0\), and suppose the intensity
+\(I(z)=|F(z)|^2 e^{-\pi|z|^2}\) has at most polynomial growth. Then
+either \(I\) is integrable on the plane, or \(I\) is a positive constant
+times a translate and rotation of a unit-area triangular theta intensity.
+In the second case the corresponding weighted fields agree up to magnetic
+translation, rotation and a nonzero constant scalar.
+\end{theorem}
+
+\begin{proof}
+We may take \(F\ne0\). The meromorphic function \(h=-(F'/F)'\) satisfies
+\begin{equation}\label{eq:equianharmonic-first-integral}
+              h''=6h^2,\qquad (h')^2=4h^3-g_3
+\end{equation}
+for a single \(g_3\in\mathbb C\). Indeed \(\mathcal H(F)/F^2=-h''+6h^2\),
+and differentiation of \(4h^3-(h')^2\) gives zero. A zero of \(F\) of
+multiplicity \(m\) gives \(h(z)=m(z-a)^{-2}+O(1)\). The leading terms
+in the first equation give \(m=m^2\), so every zero is simple.
+
+Near a pole \(a\) take the square root
+\(w(t)=h(a+t)^{-1/2}=t+O(t^2)\). Its equation is
+\[
+        w'=\sqrt{1-g_3w^6/4},\qquad w(0)=0,\quad w'(0)=1,
+\]
+with the branch equal to one at zero. The solution germ is unique by
+inversion of \(\int_0^w(1-g_3s^6/4)^{-1/2}\,ds\). It satisfies
+\(w=t+O(t^7)\) and \(w(\omega t)=\omega w(t)\). Hence the Laurent germ
+of \(h\) at each pole is the same, depends only on \(g_3\), and begins
+with \(t^{-2}+O(t^4)\). Meromorphic continuation gives
+\(h(a+\omega t)=\omega^{-2}h(a+t)\) on the plane.
+
+If \(F\) has at most one zero, the growth bound on \(I\) gives order at
+most two for \(F\). Hadamard factorization gives \(F=e^P\) or
+\(F(z)=(z-a)e^{P(z)}\) with \(\deg P\le2\). In the first case the
+constant \(h=-P''\) vanishes by \eqref{eq:equianharmonic-first-integral}.
+In the second, \(h=(z-a)^{-2}-P''\) and the zero Laurent constant
+gives \(P''=0\). In both cases \(I\) decays as a Gaussian times a
+polynomial after a translation.
+
+Now take two distinct zeros of \(F\). Their difference is a period
+of \(h\) because its Laurent germs at their poles coincide. Its full
+period group \(\Lambda\) is discrete: periods tending to zero would
+force the derivative of the nonconstant \(h\) to vanish on every
+pole-free disk. The symmetry about a pole gives \(\omega\Lambda=\Lambda\).
+For a shortest nonzero period \(v\), the group contains \(v\mathbb Z[\omega]\).
+Its covering radius is \(|v|/\sqrt3\), so any further coset would have
+a representative shorter than \(v\). Thus \(\Lambda=v\mathbb Z[\omega]\).
+Every difference of poles is a period and every period preserves
+the pole set, so the zeros of \(F\) form one coset \(a+\Lambda\).
+
+Let \(A\) be the area of a cell of \(\Lambda\). Choose \(T_\Lambda\)
+as in Lemma~\ref{lem:theta-hirota}, with zeros \(\Lambda\), and normalize
+\(I_\Lambda(z)=|T_\Lambda(z)|^2e^{-\pi|z|^2/A}\) to cell mean one.
+The function \(-(T_\Lambda'/T_\Lambda)'(z-a)\) is elliptic for
+\(\Lambda\), has the same double poles as \(h\), and has expansion
+\(t^{-2}+O(t^4)\) there. Their difference is entire and elliptic,
+hence constant, and its Laurent constant at a pole is zero. Thus the
+logarithmic derivative of \(F(z)/T_\Lambda(z-a)\) is constant. We obtain
+\[
+ F(z)=e^{dz+c}T_\Lambda(z-a),\qquad
+ I(z)=C e^{\,\pi(A^{-1}-1)|z|^2+2\operatorname{Re}(d' z)}
+                   I_\Lambda(z-a),
+\]
+where \(C>0\) and \(d'=d-\pi\bar a/A\).
+If \(A<1\), a translate of the lattice on which \(I_\Lambda(z-a)\)
+has fixed positive value contradicts polynomial growth. If \(A>1\)
+the intensity has Gaussian decay. For \(A=1\), polynomial growth
+along lattice lines in both directions forces \(d'=0\).
+The resulting \(F(z)=e^{\pi\bar a z+c}T_\Lambda(z-a)\) gives the
+claimed magnetic translate.
+\end{proof}
+
+\begin{corollary}\label{cor:stationary-law}
+Assume that the intensity is stationary, \(\mathbb E I(0)=1\),
+\(\mathbb E I(0)^2\le\Theta_{A_2}(1)\), and \(\mathcal H(F)=0\)
+almost surely as an entire function. Then its law is a mixture
+over orientations of uniformly translated unit-mean triangular theta
+intensities. Under full magnetic stationarity the overall phase also
+has its invariant uniform distribution.
+\end{corollary}
+\begin{proof}
+By stationarity the expected intensity mass on a disk of radius two is
+its area. Apply Markov's inequality to disks about integer lattice points
+\(j\) with thresholds \((1+|j|)^4\). Their reciprocal sum is finite,
+so Borel--Cantelli bounds all the local masses by \(C(F)(1+|j|)^4\)
+almost surely. The submean inequality, applied after magnetic translation
+to the entire representative at any center \(z\), bounds \(I(z)\) by a
+constant times the mass on the disk of radius one about \(z\). This
+disk lies in a radius-two disk about a nearest lattice point. Thus
+\(I\) has polynomial growth, and Theorem~\ref{thm:hirota-classification}
+applies samplewise.
+
+Let \(m\) denote the limit of the spatial means of \(I\) on centered
+squares. The classified samples have \(m=0\) in the decaying case
+and \(m=C>0\) in the triangular case, by periodicity and the chosen
+cell normalization. In both cases the means of \(I^2\) converge to
+\(\Theta_{A_2}(1)m^2\). Jensen and stationarity bound the second
+moment of each spatial mean of \(I\) by \(\mathbb E I(0)^2\). Uniform
+integrability therefore gives \(\mathbb E m=1\). Fatou applied to the
+spatial means of \(I^2\) yields
+\[
+ \Theta_{A_2}(1)\,\mathbb E m^2
+       \le \mathbb E I(0)^2\le\Theta_{A_2}(1).
+\]
+Thus \(m=1\) almost surely.
+
+The orientation modulo sixty degrees is determined by the lattice of
+zeros and is translation invariant. Conditional on it, stationarity
+gives the unique translation-invariant probability on the compact
+translation orbit of the intensity, namely Haar measure on the torus.
+The orientation and translation parameters are measurable: their
+compact parameter space modulo the triangular symmetries maps
+continuously and injectively to the compact-open space of intensities.
+Two entire representatives with the same intensity differ by a constant
+phase. Full magnetic stationarity forces invariance under all such
+phases by the commutators of magnetic translations.
+\end{proof}
+

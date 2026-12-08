@@ -1,0 +1,137 @@
+\section{The ranks permitting periodic attainment in dimensions eight and twenty-four}
+\label{sec:exceptional-attainment}
+
+\begin{corollary}\label{cor:exceptional-attainment}
+In the notation of Theorem~\ref{thm:dimension}, there exists an \(r\)-component
+periodic field with a common magnetic boundary phase attaining the bound
+\[
+ \beta_Q(u)=\sum_{x\in P_0}e^{-\pi r^{2/d}|x|^2}
+\]
+if and only if \(r=m^2\) when \(d=8\), or \(r=m^6\) when \(d=24\),
+for a positive integer \(m\). The same attainment criterion holds
+if the components have different magnetic boundary phases on a common
+integral period lattice.
+\end{corollary}
+
+\begin{proof}
+Write \(c=r^{1/d}\) and \(g(x)=e^{-\pi|x|^2}\). For the Gaussian
+\(g(c\,\cdot)\), take the radial minorant \(h\) of
+Cohn--Kumar--Miller--Radchenko--Viazovska
+\cite[Lemma~6.2]{univ}. Their strict contact statement says that, for
+\(z\ne0\), each of \(g(cz)-h(z)\) and \(\widehat h(z)\) vanishes
+precisely at \(|z|^2=2j\), with integer \(j\ge1\) in dimension eight
+and \(j\ge2\) in dimension twenty-four. Set \(h_c(x)=h(x/c)\).
+The nonnegative terms in the proof of \eqref{eq:lp} give, for every
+\(0\ne x\in\Lambda^\sigma\), the defect estimate
+\begin{equation}\label{eq:exceptional-one-frequency}
+ \beta_Q(u)-\sum_{y\in P_0} g(cy)
+ \ \ge\ (g(x)-h_c(x))A_x+\widehat h_c(x)B_x .
+\end{equation}
+Here \(\widehat h_c(x)=c^d\widehat h(cx)\). At every
+\(0\ne\lambda\in\Lambda\), a common boundary phase gives
+\(A_\lambda=1\) and \(B_\lambda=\tr(\rho^2)\ge1/r\).
+Hence equality forces \(|\lambda|^2/c^2=2j\) and
+\(c^2|\lambda|^2=2\ell\) for positive integers \(j,\ell\).
+In particular \(r^{4/d}=c^4=\ell/j\) is rational. A rational
+number whose positive integer power is an integer is itself an integer;
+this proves the claimed necessary conditions.
+
+For sufficiency write \(m=c^4\in\mathbb Z_{>0}\). On each exceptional
+lattice \(P_0\) we construct an integral endomorphism \(T\) with
+\(T^2=-mI\) and \(\langle Tx,Ty\rangle=m\langle x,y\rangle\).
+Then \(J=T/\sqrt m\) is an orthogonal complex structure, and its
+alternating form on the scaled lattice is integral since
+\[
+   \langle J(cx),cy\rangle=\langle Tx,y\rangle\in\mathbb Z
+       \qquad (x,y\in P_0).
+\]
+The lattice \(cP_0\) has covolume \(r\), so the full orthonormal
+family construction of Theorem~\ref{thm:dimension} attains the bound.
+
+For \(E_8=D_8^+\), identify the eight coordinate vectors with the
+standard orthonormal octonion units. Right multiplication by each
+imaginary unit is a signed permutation with square \(-I\). Its
+permutation has four transpositions, each with opposite signs, so it
+changes four coordinate signs and preserves \(D_8^+\).
+The resulting orthogonal operators \(J_1,\ldots,J_7\) are
+skew-adjoint and anticommute in pairs: right alternativity
+\((xu)u=x(u^2)\), polarized in \(u\), gives this assertion.
+Choose \(m=a_1^2+\cdots+a_4^2\) by the four-square theorem and take
+\(T=\sum_{l=1}^4a_lJ_l\).
+
+For the Leech lattice, use Tits's icosian construction over
+\(K=\mathbb Q(\sqrt5)\) \href{https://doi.org/10.1016/0021-8693(80)90025-3}
+{(J.~Tits, \emph{J. Algebra} \textbf{63} (1980), 56--75)}.
+Here is the precise module and metric input. With
+\(\tau=(1+\sqrt5)/2\), the standard icosian order
+\(\mathcal I\) in the Hamilton quaternion algebra over \(K\) is the
+\(\mathbb Z[\tau]\)-span of
+\[
+     1,\quad i,\quad (1+i+j+k_0)/2,\quad(1-\tau+\tau i+k_0)/2,
+          \qquad k_0=ij.
+\]
+In particular \(i,j,k_0,\sqrt5\) belong to \(\mathcal I\).
+In right-module coordinates the Tits lattice \(L\subset\mathcal I^3\)
+is defined using two distinct maximal right ideals
+\(\mathfrak P,\mathfrak P_0\) above \(2\) by the conditions
+\(x_i-x_1\in\mathfrak P\) and \(\sum_i x_i\in\mathfrak P_0\).
+Right multiplication by every \(u\in\mathcal I\) therefore maps
+\(L\) into itself. For its quaternionic Hermitian form \(H\), the real
+Leech squared norm in trace normalization is
+\[
+       \|x\|^2=2\operatorname{Tr}_{K/\mathbb Q}
+       \bigl(\alpha^{-1}H(x,x)\bigr),\qquad
+       \alpha=(5+\sqrt5)/2 .
+\]
+These right-ideal and trace conventions are given explicitly in
+\href{https://arxiv.org/html/2609.22842v1#S6.SS1}
+{G.~H\"ohn, equations (75)--(76)} and
+\href{https://arxiv.org/html/2609.22842v1#S4.SS3}
+{Lemma~4.3, equation (39)}. Since \(H(x,x)\) lies in the center,
+\(H(xu,xu)=\bar u H(x,x)u=\operatorname{nrd}(u)H(x,x)\).
+When the reduced norm is a rational integer \(m\), it follows that
+\(\|xu\|^2=m\|x\|^2\) for this real metric.
+
+It remains to find a trace-zero \(u\in\mathcal I\) of reduced norm \(m\).
+Legendre's three-square theorem provides \(u=ai+bj+ek_0\), except
+possibly when \(m=4^h(8l+7)\). In the latter case use
+\(u=ai+bj+\sqrt5\,e k_0\): the form \(a^2+b^2+5e^2\) represents
+every positive integer outside \(4^h(8l+3)\) by
+\href{https://arxiv.org/pdf/1508.02694#page=2}
+{S.~Blackwell, G.~Durham, K.~Thompson and T.~Treece, Theorem~2(a)}.
+The two excluded sets are disjoint by their \(2\)-adic valuations
+and odd parts modulo eight. Thus the endomorphism \(T:x\mapsto xu\)
+has \(T^2=-mI\) and the required norm multiplier for every \(m\).
+
+Finally suppose the boundary phases on the integral lattice \(\Lambda\)
+are \(\eta_1,\ldots,\eta_r\). Discard zero components and denote their
+normalized cell masses by \(w_j\), so \(\sum_jw_j=1\).
+The ratios \(\eta_j/\eta_1\) are ordinary characters. Choose
+\(0\ne\lambda\in\Lambda\) with \(|\sum_jw_j\eta_j(\lambda)|>0\):
+along integer multiples of any nonzero period the tuple of relative
+characters returns arbitrarily close to the identity. Approximate these
+relative characters by characters of order dividing \(N\). The
+commutator \(e^{2\pi i\sigma(\lambda,y)}\) realizes each small change
+of character by a magnetic translation \(y=y_{j,N}\to0\) of the
+corresponding component. Consequently their original-cell densities
+converge uniformly, their masses stay fixed, and on \(N\Lambda\)
+the approximating components have a common phase. At the fixed
+\(\lambda\in(N\Lambda)^\sigma\) they are eigenvectors of \(W_\lambda\)
+with eigenvalues \(\eta_{j,N}(\lambda)\). Hence
+\[
+ A_{\lambda,N}=\left|\sum_j w_j\eta_{j,N}(\lambda)\right|^2
+       \longrightarrow \left|\sum_j w_j\eta_j(\lambda)\right|^2>0,
+ \qquad B_{\lambda,N}=\tr(\rho_N^2)\ge1/r .
+\]
+Indeed each rank-one summand of \(\rho_N\) commutes with \(W_\lambda\),
+even when these eigenvectors are not orthogonal. The quartic ratios
+converge because all densities remain periodic on the original cell.
+If the original field attains the bound, the left side of
+\eqref{eq:exceptional-one-frequency} tends to zero on these
+approximants. Both defects at \(\lambda\) must vanish, giving the
+same two integer contacts and completing necessity for relative phases.
+\end{proof}
+
+For the remaining integer ranks the corollary rules out exact equality
+for any single periodic field. Whether the infimum over varying cells
+can approach the displayed bound at those ranks remains open here.

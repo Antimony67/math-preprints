@@ -1,0 +1,59 @@
+\section{Primary-source audit of cross-size workflows}
+\label{supp:provenance}
+The final review on 17 November 2026 re-read the sources below and replaced the earlier local-footprint safety classifications.
+We distinguish a reference-label prediction test at a new size from a larger-system deployment.
+None of these sources is presented as a demonstrated victim of finite-cell aliasing.
+The local retrieval inventory records source URLs, versions, and SHA-256 hashes; the literature review added no model training.
+
+\subsection*{Double-exchange force field}
+Zhang and Chern~\cite{ZhangChern2021ArrestedPhaseSeparation}, arXiv:2105.08221v1, describe training on $30\times30$ spin configurations and a $100\times100$ quench application (text near Eq.~4 and Fig.~3).
+The model differentiates a sum of local energies to obtain exchange fields.
+The numerical cutoff $\sqrt{26}$ used in the previous audit came from an earlier descriptor paper and related public code~\cite{ZhangSahaChern2020PhaseSeparationML,CherngroupDoubleExchangeCode}, not a version-pinned checkpoint of the PRL model.
+It therefore supplies a conditional span estimate, not a certified parameter of this workflow.
+We do not infer a universal safety conclusion from it.
+
+\subsection*{Itinerant-magnet torque CNN: additional cross-size workflow}
+Cheng \emph{et al.}~\cite{Cheng2023CNNMagnets}, arXiv:2306.11833v1, Sec.~III C, use $48\times48$ triangular lattices to produce training and testing trajectories.
+Section~IV C and Fig.~7 explicitly deploy the same network on a $96\times96$ lattice.
+The comparison with reference KPM-driven dynamics in Sec.~IV B uses $48\times48$; the $96\times96$ example is a large-system deployment rather than a matched new-size reference-risk table.
+Section~V B gives ten stride-one $5\times5$ convolutions, hence an effective width of $1+10(5-1)=41$ in the flattened lattice coordinates.
+The network predicts local spin torques directly; it does not obtain them by differentiating a learned scalar total energy.
+The width-41 input is collision free on a periodic width-48 cell, but this is only a geometric input check.
+Applying the energy-sum condition $L>2D$ to this direct-output model would be incorrect.
+
+\subsection*{Holstein GNN: matched architectural options}
+Fan and Chern~\cite{FanChern2026HolsteinGNN}, arXiv:2603.02039v1, Tables~2 and 3, specify an eight-layer direct-force GCN and a separate four-block energy-based MPNN.
+Figure~6(a) compares reference and learned dynamics on $40\times40$; Fig.~6(b) deploys the direct-force model on $200\times200$.
+The dataset paragraph in Sec.~III describes 200 random configurations and 400 sampled configurations but does not state their lattice size, so the $40\times40$ benchmark must not silently be relabeled as the source geometry.
+For on-site scalar inputs, four nearest-neighbor energy blocks give a conservative coordinate-span bound 8, conditional on no additional nonlocal operations.
+This makes the paper a useful prospective comparison of direct-force and energy-gradient supervision after fixing the source geometry and implementation.
+It does not establish that the energy-based variant has been tested at $200\times200$, nor that an alias causes any reported error.
+
+\subsection*{Wilson-loop GNN: global dependencies prevent a local-only certificate}
+Rayat and Chern~\cite{RayatChern2026WilsonLoopGNN}, arXiv:2605.03901v1, Sec.~II (paragraph describing Fig.~1), include winding Wilson loops through virtual nodes that communicate with all lattice sites.
+Counting only nearest-neighbor layers omits this global pathway.
+Table~1 is readable in the retrieved HTML: its listed GCN channel sequences have four and three entries for the $\mathbb Z_2$ and U(1) energy models, and five and six entries for the density models.
+Thus the earlier statement that these layer specifications could not be recovered is no longer applicable.
+The examined benchmarks use $20\times20$ lattices.
+We assign neither the earlier safety ratio $20/18$ nor a claim that one extra layer causes aliasing: both require a complete, benchmark-specific dependency graph and treatment of the global sector inputs.
+
+\subsection*{L-CNN: explicit cross-size reference tests}
+Favoni \emph{et al.}~\cite{Favoni2022LCNN}, arXiv:2012.12901v2, Supplemental Table~1, train at $8\times8$ and test at $8^2$, $16^2$, $32^2$, and $64^2$ in 1+1D SU(2).
+Supplemental Sec.~V states that L-CNNs use site-resolved supervision; reported comparisons with baselines subsequently average outputs over the lattice.
+Supplemental Sec.~III explicitly states $0\le k\le K$ for the default positive shifts.
+Table~5 lists kernel sequences $(2,2,3,3)$, $(3,3,4,4)$, and $(4,4,4,4)$ for the small, medium, and large $4\times4$-loop models.
+The sums of the positive shift bounds are therefore 10, 14, and 16, not 6, 10, and 12; the original plaquette extent must also be included.
+These are bounds on dependencies before gauge cancellations, not a proof of independent wrapping modes.
+The paper itself does not enumerate all realizable loops for these four-layer architectures.
+
+For completeness, its Table~15 gives MSEs at $8^2$ and $64^2$ of $3.34\times10^{-7}$ and $1.06\times10^{-7}$ (small), $2.06\times10^{-7}$ and $3.10\times10^{-8}$ (medium), and $2.82\times10^{-7}$ and $5.26\times10^{-8}$ (large).
+The label variances are $4.79\times10^{-3}$ and $8.53\times10^{-5}$.
+Their ratios at $64^2$ are $1.24\times10^{-3}$, $3.63\times10^{-4}$, and $6.17\times10^{-4}$.
+This is quantitative size-transfer evidence. The lack of a matched non-wrapping architecture control prevents attribution of the change to aliasing or its absence.
+
+\subsection*{Translation-equivariant scalar-field CNN}
+Bulusu \emph{et al.}~\cite{Bulusu2021TranslationalEquivariance}, arXiv:2103.14686v3, Sec.~IV, train at $60\times4$ and test against reference observables at $50\times2$, $100\times5$, $125\times8$, and $200\times10$; Fig.~5 reports the size comparison.
+The EQ local convolution window in Table~4 is $2\times2$.
+The full output map, including any nonlinear operations after global pooling, rather than this window alone is needed for an additive-operator audit.
+The authors attribute the ST variant's $100\times5$ degradation to stride-two pooling discarding one column (20\% of the input), not to the invariant energy kernel considered here.
+This provides a competing finite-size mechanism that a future aliasing experiment should control.

@@ -1,0 +1,47 @@
+\section{Reflection-compatible boundary and orbit-size ratio}
+\label{app:reflection}
+
+This corollary was derived after the frozen geometry matrix and learning design.
+It sharpens the interpretation without changing the registered predictions, models, or acceptance tests, and it is a geometric consequence within the established periodic-orbit and group-averaging framework.
+
+\subsection{Boundary lifting}
+Consider nonempty integer-charge patterns with each coordinate span at most an integer $D>0$.
+The finite point group consists of signed coordinate permutations and contains the independent coordinate reflections; its action is purely spatial.
+
+At $L_0=2D$, suppose two patterns are related by a periodic translation.
+After aligning matched anchor sites, each coordinate has relative positions $u_i,v_i\in[-D,D]$ with $u_i-v_i\in\{0,\pm2D\}$.
+If one difference equals $2D$, then $u_i=D$ and $v_i=-D$.
+The span constraints and the common anchor at zero force all $u_j\in[0,D]$ and all $v_j\in[-D,0]$, and periodic matching then permits only $(u_j,v_j)=(0,0)$ or $(D,-D)$.
+Thus $v_j=-u_j$ throughout that coordinate.
+A negative wrap is analogous, and coordinates without a wrap satisfy $v_j=u_j$.
+The appropriate independent reflections therefore lift the periodic match to an integer translation combined with a point-group transformation.
+No distinct sites collide because $L_0>D$.
+Different integer group orbits consequently remain distinct on the boundary cell, which proves Eq.~\eqref{eq:reflection} for every finite harmonic order.
+The sharpness witnesses are given in Sec.~\ref{sec:geometry}.
+
+\subsection{Stabilizer ratio}
+Let $S_{\mathbb Z}$ be the affine integer-space stabilizer of a nonempty charged pattern and $S_0$ its stabilizer at $L_0=2D$.
+Let $k$ count the coordinates in which the charged support spans exactly $D$ and occupies only the two bounding faces.
+Reflection about the minimum coordinate in each such direction fixes the pattern pointwise modulo $L_0$, and these transformations generate a group $F$ of order $2^k$.
+The lifting argument shows that every finite-cell stabilizer element can be multiplied by an element of $F$ and lifted to an integer-space stabilizer, and the intersection is trivial because a nonidentity endpoint reflection cannot fix both distinct bounding faces in integer space.
+Thus
+\begin{equation}
+ |S_0|=2^k|S_{\mathbb Z}|,\qquad
+ h=\frac{|\Gamma_L|/L^2}{|\Gamma_{L_0}|/L_0^2}=2^k,\qquad L>2D,
+ \label{eq:app_h}
+\end{equation}
+where $\Gamma$ is the combined point-group and translation orbit, rather than the translation-only orbit of Eq.~\eqref{eq:risk}.
+Abstract group labels are retained in the stabilizer count even if their action on a small cell is not faithful, orbit sizes count actual distinct characters, and the constant pattern is excluded.
+In two dimensions $h\in\{1,2,4\}$.
+
+For a normalized density-orbit function $\Phi_\Gamma$, the squared uniform norm is $1/|\Gamma|$.
+The torque is $-\partial_\theta(L^2\Phi_\Gamma)$, with mean square per site $L^2Q_\Gamma/|\Gamma|$, and $Q_\Gamma$ is unchanged because no sites collide at $L_0$.
+For the reference target $G_D$, the source and target density variances are $1/(2L_0^2)$ and $1/(4L^2)$, while the torque mean squares per site are $1$ and $1/2$.
+Each nonconstant orbit therefore has the same ratio $\lambda_\Gamma=2/h\in\{\tfrac12,1,2\}$ for normalized density and torque errors, Eq.~\eqref{eq:lambda}; orthogonality extends the bounds to finite sums of any harmonic order, while the constant density term acquires the factor $2L^2/L_0^2$ and has zero torque.
+The $r=8$ matrix calculation of Appendix~\ref{app:stability} is a finite-order instance of this counting rule.
+Extending the identities beyond finite Fourier sums requires the relevant $L^2$ regularity, and for torques $H^1$ regularity; the reported models have finite smooth expansions.
+
+\subsection{Independent checks}
+An independent implementation checked 1714 nonempty charged patterns, including exhaustive small boxes and higher-order random patterns up to total harmonic order 21, and 64 below-boundary invariant witnesses.
+It used direct point-group--translation orbit counts and found the exact factors of Eq.~\eqref{eq:app_h}.
+The universal statements follow from the proofs above, not from the number of enumerated examples.

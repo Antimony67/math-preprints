@@ -1,0 +1,232 @@
+\section{One triangular profile on a growing window}
+\label{sec:growing-windows}
+
+Write \(\mathcal O=\{u_G:G\in\mathcal T\}\) for the orbit of the
+normalized weighted triangular theta field, including its unit phases.
+For \(u=u_F\) we have
+\(d_R(F,\mathcal T)=\inf_{g\in\mathcal O}\|u-g\|_{L^\infty(B_R)}\).
+
+\begin{theorem}\label{thm:growing-windows}
+Let \(F\) represent a scalar magnetic-periodic field of unit mean
+intensity, let \(\delta=\av|u_F|^4-b_\triangle\), and sample \(c\)
+uniformly in its period cell. There is an absolute \(C\) such that,
+for every \(R\ge1\),
+\[
+                  \E_c d_R(T_cF,\mathcal T)^2\le C(1+R)^4\delta .
+\]
+In particular, \((1+R_j)^4\delta_j\to0\) gives convergence in mean
+square and in probability to the orbit on the growing window. For
+positive \(\delta_j\to0\) this includes every
+\(R_j=o(\delta_j^{-1/4})\). A single global magnetic translate,
+orientation and phase are used throughout each window.
+\end{theorem}
+
+The discrete group of rigid motions preserving the reference intensity
+determines the spatial coordinates of the local templates. We first
+align these coordinates and then align their complex phases.
+
+\begin{lemma}[Registration of the triangular frames on a square grid]
+\label{lem:ab-frame-rigidity}
+Let \(m\ge1\) be integral and let \(\mathcal V=\{0,\ldots,m\}^2\).
+For each \(k\in\mathcal V\) suppose a normalized triangular template
+approximates the weighted field on \(B_3(k)\) with sup error \(e_k\),
+in the magnetic chart at \(k\). Set \(S^2=\sum_{k\in\mathcal V} e_k^2\).
+There are absolute constants \(e_*>0\) and \(C\) with the following
+property. If \(\max e_k\le e_*\), the inverse rigid coordinate maps
+\(Y_k(z)=O_k z+t_k\) of these templates can be lifted through the
+orientation-preserving space group of the triangular lattice so that
+there is a single \(O\in SO(2)\) and \(t\in\mathbb R^2\) with
+\begin{align}
+ \left(\sum_{k\in\mathcal V}\|O_k-O\|^2\right)^{1/2}
+       &\le C S, \label{eq:ab-frame-rotation}\\
+ \left(\sum_{k\in\mathcal V}|Y_k(k)-Ok-t|^4\right)^{1/4}
+       &\le C m^{1/2} S. \label{eq:ab-frame-position}
+\end{align}
+More precisely, for any adjacent \(i,j\) the chosen lifts satisfy
+\begin{equation}\label{eq:ab-frame-edge}
+ \|O_i-O_j\|+
+ |Y_i(p)-Y_j(p)|\le C(e_i+e_j),\qquad p=(i+j)/2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write \(J\) for the reference theta intensity with simple zero lattice
+\(A_2\), and \(\Gamma=A_2\rtimes C_6\), where \(C_6\) consists of the
+six rotations through multiples of \(\pi/3\). Each template intensity
+in physical coordinates is \(J(Y_k(z))\). The chart phase drops out
+of this identity. Its rigid representative is unique up to left
+multiplication by \(\Gamma\). Indeed the orientation-preserving
+stabilizer of \(J\) preserves its zero lattice. Conversely lattice
+translations and the six rotations about a zero preserve \(J\).
+For the rotations this also follows by taking the quotient of the
+rotated theta and the original one: the quotient has removable zeros
+and its modulus is periodic, so it is a constant of modulus one.
+
+Here is the local inverse estimate used for registration. The map
+\[
+ \Gamma\backslash SE(2)\longrightarrow C(\overline B_1),\qquad
+   [O,b]\longmapsto \bigl(y\mapsto J(Oy+b)\bigr)
+\]
+is injective by real analyticity and the identified stabilizer.
+Its differential is injective. A tangent vector in its kernel would
+give a planar infinitesimal rigid motion whose derivative of \(J\)
+vanishes on an open disk, hence everywhere. Its full one-parameter
+group would preserve \(J\), which is impossible for a nonzero
+generator because \(\Gamma\) is discrete. The quotient is compact;
+the left action on \(SE(2)\) is free even at rotation centers in the
+plane. On a finite family of local charts the derivative has a common
+positive lower bound on unit tangent vectors and the second derivative
+has a common upper bound. Taylor's theorem gives a uniform local
+inverse Lipschitz estimate. Compactness and injectivity ensure that
+sufficiently small image distance already places the two frames
+in such a chart. Equivalently their coordinate distance is bounded
+by \(C\) times the sup difference, where the coordinate distance is the
+minimum over \((Q,v)\in\Gamma\) of
+\(\|O-QO'\|+|b-Qb'-v|\).
+
+Apply this result to the frames centered at the midpoint of a grid edge.
+Their intensity difference is at most \(C(e_i+e_j)\) on \(B_1(p)\).
+In fact the approximation bounds first give complex moduli within the
+respective errors, and all template moduli are uniformly bounded.
+Thus there is a transition \(\gamma_{ij}\in\Gamma\) registering the
+two unrestricted affine representatives so that \(Y_i\) is close to
+\(\gamma_{ij}Y_j\) in these midpoint coordinates. At a sufficiently
+small absolute threshold this transition is unique: distinct rotational
+parts have a fixed positive separation, and distinct translations with
+the same rotation differ by at least the triangular lattice spacing.
+In particular \(\gamma_{ji}=\gamma_{ij}^{-1}\).
+
+Around a unit square, transfer all four midpoint bounds to the same
+square center, at cost at most the rotational error times the fixed
+displacement. On adding the four inequalities, left isometries do not
+amplify errors. The product of the four transitions therefore has
+rotational part within \(C e_*\) of the identity, and moves the image
+of the square center under the initial frame by at most \(C e_*\).
+First the discrete rotational gap forces the rotational part to be the
+identity; then the triangular spacing forces the translation to vanish.
+Controlling the displacement at a single point without the rotational
+bound would not suffice here. The grid filled by its square faces is
+simply connected, so identity holonomy around every face gives path
+independence on the grid. Left multiply each representative by the
+successive transition product from a base vertex. The resulting lifts
+satisfy \eqref{eq:ab-frame-edge}. This construction takes place on
+the square in the lifted plane and makes no periodic identification
+of its opposite edges.
+
+Triangulate each unit square with the same choice of diagonal. Let
+\(Y\) be the continuous, piecewise affine interpolant of the values
+\(Y_k(k)\). For a square \(Q\) write \(E_Q=\sum_{k\in Q\cap\mathcal V}e_k\).
+On the whole of \(Q\) the values and the linear parts of any two of
+its four frames differ by at most \(CE_Q\). This follows from
+\eqref{eq:ab-frame-edge} by taking at most two edges and evaluating
+at distance at most two from each midpoint. On either triangle
+\(\Delta\subset Q\), the three nodal differences between \(Y\)
+and any chosen one of these four frames are therefore \(O(E_Q)\).
+The fixed triangle shape gives
+\[
+  \|\nabla Y|_\Delta-O_k\|\le CE_Q,\qquad k\in Q\cap\mathcal V .
+\]
+Consequently
+\(\|\operatorname{dist}(\nabla Y,SO(2))\|_{L^2((0,m)^2)}
+ \le CS\), since the squares have bounded overlap at their vertices.
+The geometric rigidity theorem of Friesecke, James and M\"uller
+(\href{https://doi.org/10.1002/cpa.10048}{Theorem~3.1}) gives a single \(O\in SO(2)\)
+with \(\|\nabla Y-O\|_2\le CS\). Its constant is independent of \(m\)
+by rescaling to the unit square. Assign one incident triangle to
+each vertex. The assignments have bounded multiplicity and the triangles
+have area \(1/2\); the preceding elementwise estimate now proves
+\eqref{eq:ab-frame-rotation}, including on the boundary.
+
+Take \(t\) equal to the average of \(Y-Oz\) on the square. Rescaling
+the two-dimensional Sobolev--Poincar\'e inequality on the unit square gives
+\[
+ \|Y-Oz-t\|_{L^4((0,m)^2)}
+       \le C m^{1/2}\|\nabla Y-O\|_{L^2((0,m)^2)}.
+\]
+For a vector-valued affine function on a unit triangle the sum of its
+fourth powers at the three vertices is bounded by a fixed constant
+times the integral of its fourth power. This is equivalence of norms
+on a fixed finite-dimensional space. Summing it over the triangulation
+proves \eqref{eq:ab-frame-position}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:growing-windows}]
+Fix a weighted field \(u=u_F\) on the lifted plane. Take
+\(m=2(\lceil R\rceil+1)\) and translate the integer grid in
+Lemma~\ref{lem:ab-frame-rigidity} to the square centered at zero.
+For each vertex \(k\), choose a template attaining
+\(e_k=d_3(T_kF,\mathcal T)\); the orbit on this disk is compact.
+Undo the common magnetic recentering when comparing fields in physical
+coordinates. Then \(S^2=\sum_k e_k^2\). Write
+\(M=\sup_{\mathbb C}|u_0|\) for a reference field \(u_0\in\mathcal O\)
+with a zero at zero. This bounds the sup norm of every template.
+If \(\max_k e_k>e_*\), the cover of \(B_R\) by the disks about the
+vertices gives \(d_R(F,\mathcal T)\le 2M+\max e_k\le C S\).
+We may therefore assume all local errors are at most \(e_*\).
+
+Apply the lemma to obtain the registered affine maps \(Y_k\), and put
+\(Y_*(x)=Ox+t\). Choose a single global field \(g_*\in\mathcal O\)
+with intensity \(J(Y_*(x))\). On \(B_2(k)\), one may align the local
+template and \(g_*\) up to a constant phase at cost at most
+\[
+ C\bigl(\|O_k-O\|+|Y_k(k)-Y_*(k)|\bigr).
+\]
+To verify this with a constant independent of \(k\), use the magnetic chart
+centered at \(k\). For rotation \(P\) and offset \(b\) in this chart, a
+representative with intensity \(J(Py+b)\) is
+\[
+             e^{-\pi i\sigma(b,Py)}u_0(Py+b),\qquad
+             \sigma(z,w)=\operatorname{Im}(\bar z w).
+\]
+Two representatives with identical intensity differ by a unit constant,
+by passing to the holomorphic quotient after canceling common zeros.
+Subtract the same lattice vector from both offsets to put the first into
+a fixed bounded cell. This does not change either class modulo phase.
+For offset difference at most one, smoothness of the displayed formula
+on the resulting compact parameter set gives the asserted Lipschitz bound.
+For larger difference the bound follows from \(2M\). Returning from the
+common chart preserves differences in modulus and preserves constant
+relative phases.
+
+It follows that there exist unit scalars \(\zeta_k\) satisfying
+\[
+ \|u-\zeta_k g_*\|_{L^\infty(B_2(k))}
+ \le E_k:=C\bigl(e_k+\|O_k-O\|+|Y_k(k)-Y_*(k)|\bigr).
+\]
+For adjacent \(k,l\), the intersection of the two disks contains the
+unit disk centered at their midpoint. On this unit disk the supremum
+of \(|g_*|\) is bounded below by an absolute positive constant.
+Indeed, translating the center gives another member of the compact
+orbit, and none vanishes identically on a disk. At a point attaining
+this lower bound both comparisons hold in the same physical gauge, so
+\[
+                    |\zeta_k-\zeta_l|\le C(E_k+E_l).
+\]
+Here \(\|E\|_{\ell^4}\le C m^{1/2}S\) by
+\eqref{eq:ab-frame-rotation}--\eqref{eq:ab-frame-position} and
+\(\ell^2\subset\ell^4\) for the unnormalized counting norms.
+
+Interpolate the complex numbers \(\zeta_k\) affinely over the same
+triangulation. The \(L^4\) gradient norm of this interpolant is at most
+\(C(\sum_{k\sim l}|\zeta_k-\zeta_l|^4)^{1/4}\le C\|E\|_{\ell^4}\);
+diagonals can also be bounded by the two adjacent edges.
+Morrey's inequality on the unit square, rescaled to side \(m\),
+therefore gives
+\[
+               \max_{k,l}|\zeta_k-\zeta_l|
+                      \le C m^{1/2}\|E\|_{\ell^4}\le CmS .
+\]
+No real-valued branch of the phases is needed. With any fixed vertex
+\(k_0\), compare \(u\) to the single field \(\zeta_{k_0}g_*\) on the
+cover of \(B_R\). Its error is at most
+\(\max_k E_k+M\max_k|\zeta_k-\zeta_{k_0}|\le CmS\). This and the
+previous large-error branch prove the deterministic estimate
+\[
+ d_R(F,\mathcal T)^2\le C(1+R)^2
+                  \sum_{k}d_3(T_k F,\mathcal T)^2 .
+\]
+Finally apply this estimate to \(T_cF\). Magnetic recentering at
+\(c+k\) differs from successive recenterings only by a unit constant;
+the observation center remains uniform modulo the period cell.
+Theorem~\ref{thm:mean-square} at radius three bounds the expectation
+of each summand by \(C_3\delta\), and there are \(O((1+R)^2)\) vertices.
+\end{proof}

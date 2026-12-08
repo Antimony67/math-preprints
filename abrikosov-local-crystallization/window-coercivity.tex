@@ -1,0 +1,130 @@
+\section{From the two local defects to a bad-window estimate}
+\label{sec:window-coercivity}
+
+For an entire representative \(F\) write
+\(I_F(z)=e^{-\pi|z|^2}|F(z)|^2\), and let
+\(T_cF(z)=e^{-\pi\bar c z-\pi|c|^2/2}F(z+c)\).
+Use the distance \(d_R(F,\mathcal T)\) from \cite[Theorem~1.1]{core},
+which compares the weighted field on the disk \(B_R\) with all rotations,
+magnetic translates and unit phases of the unit-mean triangular theta
+section. Two errors enter the estimate: the bilinear differential
+tests shape, while a low-frequency average fixes the local normalization.
+
+\begin{lemma}\label{lem:quantitative-low-mode}
+There is a nonnegative radial Schwartz function \(K\) on \(\R^2\), of
+integral one and strictly positive on a neighborhood of zero, with the
+following property. If \(F\) is a scalar magnetic-periodic section with
+\(\av I_F=1\), and \(c\) is uniform in its period cell, then
+\[
+ \E_c\big|(K*I_F)(c)-1\big|^2
+       \le C_0\,\bigl(\av I_F^2-b_\triangle\bigr)
+\]
+with an absolute \(C_0\).
+\end{lemma}
+\begin{proof}
+For the Gaussian \(g(x)=e^{-\pi|x|^2}\) choose its sharp minorant \(h\)
+and set \(s(x)=g(x)-h(x)+\widehat h(x)\).
+The lattice contact identity gives \(s(0)=b_\triangle>0\), and the
+minorant and its Fourier transform give \(s(x)\ge0\). Choose \(r>0\)
+so that \(s\ge b_\triangle/2\) on \(B_r\). Take a real, radial,
+nonnegative and nonzero smooth bump \(\phi\) supported in \(B_{r/3}\)
+and set \(K=|\check\phi|^2/\|\check\phi\|_2^2\). Then \(K(0)>0\),
+\(\operatorname{supp}\widehat K\subset B_r\) and \(|\widehat K|\le1\).
+For the finite-torus squared Weyl measure
+\(\mu=\sum_x A_x\delta_x\), the squared moduli of the intensity
+Fourier coefficients are \(g(x)A_x\), with a possible quarter turn
+of the frequencies. Radiality removes that choice. Since the constant
+coefficient of \(I_F\) is one, Parseval gives
+\[
+ \E_c|(K*I_F)(c)-1|^2
+   =\int_{x\ne0}|\widehat K(x)|^2g(x)\,d\mu(x)
+   \le \frac{2}{b_\triangle}\int_{x\ne0}s(x)\,d\mu(x).
+\]
+The final integral is precisely the excess \(\av I_F^2-b_\triangle\).
+\end{proof}
+
+Put \(w(z)=(1+|z|^2)^{-3}\), and let
+\(\mathcal H(F)=FF^{(4)}-4F'F^{(3)}+3(F'')^2\).
+For an entire \(F\) of polynomially bounded intensity define
+\begin{equation}\label{eq:window-defect}
+ \mathcal D(F)=\int_{\R^2}w(z)
+ \left(e^{-2\pi|z|^2}|\mathcal H(F)(z)|^2+
+                 |(K*I_F)(z)-1|^2\right)\,dz ,
+\end{equation}
+allowing an infinite value. The fourth-order term at \(z\) is
+\(|\mathcal H(T_zF)(0)|^2\), so both summands translate as ordinary
+densities under \(T_c\).
+
+\begin{lemma}\label{lem:deterministic-window-coercivity}
+For every \(R,\epsilon>0\) there exists \(\alpha_{R,\epsilon}>0\)
+such that \(d_R(F,\mathcal T)\ge\epsilon\) implies
+\(\mathcal D(F)\ge\alpha_{R,\epsilon}\). The threshold applies
+uniformly to all entire \(F\) of polynomially bounded intensity.
+\end{lemma}
+\begin{proof}
+Suppose \(\mathcal D(F)\le1\), and put \(W=\int w\).
+For \(|y|\le1\), the inequality
+\(1+|z-y|^2\le3(1+|z|^2)\) gives \(w(z-y)\ge3^{-3}w(z)\).
+Consequently
+\[
+ (K*w)(z)\ge c_K w(z),\qquad c_K=3^{-3}\int_{B_1}K>0.
+\]
+By Tonelli, evenness of \(K\), and Cauchy--Schwarz,
+\begin{equation}\label{eq:window-mass-control}
+ c_K\int w I_F
+       \le \int w(K*I_F)
+       \le W+\sqrt{W}\,\mathcal D(F)^{1/2}.
+\end{equation}
+The submean inequality for \(T_zF\) at the origin yields
+\(I_F(z)\le (e^\pi/\pi)\int_{B_1(z)} I_F\).
+Using the local comparison for \(w\) once more, we obtain
+\begin{equation}\label{eq:window-global-bound}
+ I_F(z)\le C(1+|z|^2)^3\qquad(z\in\C).
+\end{equation}
+The constant is common to all \(F\) with \(\mathcal D(F)\le1\);
+no uniform growth hypothesis on the original family was needed.
+
+If the conclusion failed, there would be \(F_j\) with
+\(d_R(F_j,\mathcal T)\ge\epsilon\) and \(\mathcal D(F_j)\to0\).
+Estimate \eqref{eq:window-global-bound} and Montel give locally uniform
+convergence along a subsequence to \(F\), with the same growth bound
+and locally uniform convergence of all derivatives. Also
+\(K*I_{F_j}\to K*I_F\) locally uniformly: on bounded sets this follows
+from ordinary local convergence, and on the remaining tails it follows
+from \eqref{eq:window-global-bound} and Schwartz decay. Fatou's lemma
+in \eqref{eq:window-defect} gives everywhere
+\(\mathcal H(F)=0\) and \(K*I_F=1\), by continuity.
+The deterministic classification \cite[Theorem~5.2]{core} gives either
+an integrable intensity or a positive multiple of a unit-mean triangular
+theta intensity. Integrability is impossible, since it would make
+\(K*I_F\) integrable. In the triangular case, taking the cell mean
+of \(K*I_F=1\) fixes the multiple to one. The field therefore belongs
+to \(\mathcal T\), contradicting the distance bound on \(B_R\).
+\end{proof}
+
+\begin{theorem}\label{thm:periodic-window-rate}
+For every fixed \(R,\epsilon>0\) and every scalar magnetic-periodic
+section of unit mean intensity,
+\[
+ \mathbb P_c\big\{d_R(T_cF,\mathcal T)>\epsilon\big\}
+       \le C_{R,\epsilon}\,\bigl(\av I_F^2-b_\triangle\bigr).
+\]
+Here \(c\) is area-uniform in the period cell. The constant is
+independent of the cell, flux, boundary phase and field.
+\end{theorem}
+\begin{proof}
+Let \(e=\av I_F^2-b_\triangle\). The two terms in
+\eqref{eq:window-defect} have period averages bounded by \(C_H e\)
+and \(C_0 e\), respectively, by Theorem~\ref{thm:signed-hirota}
+and Lemma~\ref{lem:quantitative-low-mode}. For the centered section
+\(T_cF\), averaging first over \(c\) and then integrating over all \(z\)
+with weight \(w\) gives
+\[
+ \E_c\mathcal D(T_cF)\le W(C_H+C_0)e.
+\]
+Lemma~\ref{lem:deterministic-window-coercivity} and Markov's inequality
+give the assertion with \(C_{R,\epsilon}=W(C_H+C_0)/\alpha_{R,\epsilon}\).
+The dependence on the energy excess is linear; the threshold for the
+fixed observation radius and tolerance has not been numerically evaluated.
+\end{proof}
+

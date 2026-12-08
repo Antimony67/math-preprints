@@ -1,0 +1,33 @@
+\section{Models, normalization, and direction maps}
+\label{app:conventions}
+
+We use square periodic lattices $\Lambda_L=(\mathbb Z/L\mathbb Z)^2$ with $N=L^2$ sites and unit lattice spacing.
+The spin at site $x$ is $\bm s_x=(\cos\theta_x,\sin\theta_x)$, and the reference equilibrium Hamiltonian is
+\begin{equation}
+ H_0(\theta)=-\sum_{x,\mu=1,2}\cos(\theta_x-\theta_{x+\hat\mu}),\qquad J=k_{\rm B}=1,
+ \label{eq:app_H0}
+\end{equation}
+with each positive-direction nearest-neighbor bond included once.
+An offset is an integer lattice displacement, held fixed when $L$ changes.
+All scalar predictions are densities; their extensive counterparts are obtained by multiplying by $N$.
+The correlation controls use $G_{8,L}$; the energy-only experiments use $e_0=H_0/N=-2G_{1,L}$ and the probe density $v=-G_{6,L}-\tfrac12G_{12,L}$, both measured on configurations distributed according to $H_0$.
+
+For a fixed physical context $(L,T)$, the energy risk is the mean squared density error divided by the variance of the target density in that evaluation population.
+The torque risk is
+\begin{equation}
+ R_\tau=\frac{\mathbb E[N^{-1}\sum_x(\widehat\tau_x-\tau_x)^2]}{\mathbb E[N^{-1}\sum_x\tau_x^2]}.
+ \label{eq:app_force_nmse}
+\end{equation}
+The exact targets are globally spin-rotation invariant, so their spatially summed torque vanishes on each configuration, and the denominator is a mean-square local response.
+Numerator and denominator are recomputed together in each chain-bootstrap replicate.
+These evaluation-population normalizations are distinct from the fixed training variance used to weight the optimization objective.
+
+A directed branch reads a prescribed list of sites $S=\{s_1,\ldots,s_n\}$ with input order $(\cos\theta_{x+s_1},\sin\theta_{x+s_1},\ldots)$.
+The neural branch consists of affine layers followed by squaring, with a final affine readout after spatial averaging.
+The correlation controls retain one- and two-layer width-12 architectures with 97 and 253 trainable parameters; the energy-only experiments use one square layer of width 16, with 161 and 129 parameters for the four-site and three-site branches.
+The positive-axis baseline $B_+$ for a collinear branch is the equal average of its $+x$ and $+y$ orientations; it is not an unconstrained single-axis model, and it can express both energy targets.
+The $D_4$ model averages the same local weights over all eight rotations and reflections, retaining multiplicity when orientations coincide; for a line there are four distinct signed directions and the full group average counts each twice.
+
+Each branch still uses $n$ inputs, but the union of directions can contain more sites than one directed branch.
+In particular, the triangle $\{0,(8,0),(0,8)\}$ accesses the center and four axial neighbors when all directions are included, and after spatial averaging its terms can be reanchored into three-corner branches of a common square.
+Parameter sharing, directional support, and inference cost are therefore reported separately, and the image of the directional projection is not asserted to be a literal subset of the single-directed-branch global function class.

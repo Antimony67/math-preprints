@@ -1,0 +1,86 @@
+\section{Geometric conditions}
+\label{sec:geometry}
+
+\subsection{Pattern span versus input radius}
+For every nonconstant pattern, define its coordinate spans as the maximum minus the minimum coordinate along each axis, and let $D$ bound all spans in the declared function space.
+If $L>2D$, a periodic translation equivalence between two patterns implies an ordinary integer translation equivalence.
+To see this, align one matching pair of sites and compare every remaining relative position: each component of the difference lies in $[-2D,2D]$ and is an integer multiple of $L$, so it vanishes; charges then agree, and $L>D$ excludes a collision of previously distinct sites.
+The constant pattern is treated separately.
+Therefore
+\begin{equation}
+ L>2D\ \Longrightarrow\ \ker A_L=K_{\rm common},
+ \label{eq:nowrap}
+\end{equation}
+so one such training size removes all finite-cell ambiguity for every other no-wrap size in the stated function space.
+The condition is sufficient, not necessary: a particular support can be identifiable at smaller periods, or may lack a problematic pattern altogether.
+For rectangular cells the componentwise conditions $L_\mu>2D_\mu$ apply.
+
+The span belongs to each monomial pattern, not to the bounding box of the sites read by one branch.
+Two consequences matter in practice.
+First, a general function of a neighborhood of radius $R$ contains products of two neighbors on opposite sides, with span up to $2R$.
+A collision-free neighborhood, $L>2R$, therefore does not exclude aliasing. A uniform sufficient certificate is $L>2D$, with $D$ potentially as large as $2R$; this is not a necessary size for each fixed architecture or support.
+Second, linear averaging of independent directional branches does not multiply their patterns, whereas a nonlinear operation combining branches creates larger spans and requires its own analysis.
+
+The nearest-neighbor learning support of Sec.~\ref{sec:energy}, the sites $\{0,1,4,8\}$ along each axis, illustrates the first point.
+Under spatial averaging it can be reanchored to $\{-4,-3,0,4\}$ without changing the global energy or torque.
+Its input radius is four and it has no repeated site at $L=12$, yet its quadratic interactions span eight lattice units, so $L=12<2D=16$.
+
+\subsection{Removable and invariant ambiguities}
+Define the axial correlation
+\begin{equation}
+ G_{r,L}=\frac{1}{2N}\sum_{x,\mu=1,2}\cos(\theta_x-\theta_{x+r\hat\mu}).
+ \label{eq:correlation}
+\end{equation}
+Two real, internally $O(2)$-invariant witnesses show that symmetry projection cannot remove every extra direction:
+\begin{equation}
+ G_{4,12}-G_{8,12}\equiv0,\qquad G_{12,12}-1\equiv0.
+ \label{eq:witnesses}
+\end{equation}
+The first identity follows from $8\equiv-4\pmod{12}$ and the reversal symmetry of the spatially averaged cosine; it requires no collision of the input sites $\{0,1,4,8\}$.
+The second is a direct periodic self-image collision that exchanges an interaction with a constant energy in the allowed affine class.
+Both respect spatial $D_4$ and internal spin $O(2)$, so neither is removed by imposing those symmetries.
+Both are realizable by the architectures used below (Appendix~\ref{app:stability}).
+They are analytic witnesses specified before learning, not counted outcomes of training runs.
+
+\begin{figure*}[t]
+ \includegraphics[width=\textwidth]{images/figure1.pdf}
+ \caption{Periodic identities and their symmetry content.
+ (a)~The directed sine sum $J_{8,L}=N^{-1}\sum_x\sin(\theta_{x+8\hat x}-\theta_x)$ vanishes at $L=16$ and is removed by $D_4$ projection at every size.
+ The distinct identity $G_{4,12}=G_{8,12}$ is already invariant and survives projection.
+ (b)~Exact additional dimensions in the complete direction envelope at harmonic order two and zero total angular charge.
+ Each geometry uses its preregistered resonant period; the test period is 40.
+ The source periods are respectively 16, 10, 12, 12, and 12.
+ Gray includes all extra directions, and orange shows the invariant part.}
+ \label{fig:geometry}
+\end{figure*}
+
+We classified five supports, two harmonic orders, and two internal-charge sectors before testing any energy-trained model, removing all common null functions before counting extra periodic ambiguity [Fig.~\ref{fig:geometry}(b)].
+For the original triangle $\{0,(8,0),(0,8)\}$ the complete direction envelope has extra dimensions 7 and 150 at orders two and four, with no invariant part.
+These envelope counts differ from the single-directed-branch counts 3 and 30, which refer to a different space.
+A scalene triangle provides another removable case, whereas collinear supports produce an invariant extra direction even in the zero-charge sector.
+The full classification has 360 rows; they are entries of an algebraic test matrix, not independent learning experiments.
+
+\subsection{Reflection-compatible boundary}
+Let the finite point group consist of signed coordinate permutations and contain the independent coordinate reflections, acting purely spatially, without an accompanying internal spin inversion; $D_4$ in two dimensions satisfies these assumptions.
+For nonempty patterns of coordinate span at most $D$, a periodic match at $L_0=2D$ can only exchange opposite boundary faces, and the appropriate reflections lift it to an integer translation combined with a point-group element (Appendix~\ref{app:reflection}).
+Distinct integer group orbits therefore remain distinct on the boundary cell, and for the projected class
+\begin{equation}
+ L\ge2D\ \Longrightarrow\ \ker(A_LP_{\mathcal G})=\ker(A_{\mathbb Z}P_{\mathcal G}).
+ \label{eq:reflection}
+\end{equation}
+This uniform statement over all patterns of span at most $D$ is sharp.
+For $D<L<2D$, the support $\{0,L-D,D\}$ has no colliding sites, yet $G_{L-D}-G_D$ vanishes on the source cell and is a nonzero invariant operator on larger cells; for $L\le D$, $G_L-1$ is a collision witness.
+The condition does not remove the common kernel or guarantee finite-sample optimization, and specific supports can be identifiable at smaller periods.
+It was derived after the geometry matrix and the learning design were frozen and does not change any registered prediction or acceptance test.
+
+At the boundary, orbit counting also fixes error ratios.
+Let $k$ count the coordinates in which the charged support of a pattern spans exactly $D$ and occupies only the two bounding faces.
+Reflections about the minimum coordinate in these directions generate a group of order $2^k$ that fixes the pattern modulo $L_0$, and the combined point-group and translation orbit sizes obey $(|\Gamma_L|/L^2)/(|\Gamma_{L_0}|/L_0^2)=2^k$ for $L>2D$ (Appendix~\ref{app:reflection}).
+Normalizing by the half-period reference target $G_D$, each nonconstant orbit contributes the same ratio to the normalized density error and to the normalized torque error,
+\begin{equation}
+ \lambda_\Gamma=2^{1-k}\in\{\tfrac12,1,2\},
+ \label{eq:lambda}
+\end{equation}
+and orthogonality extends the bounds to finite sums of any harmonic order.
+The constant density term instead acquires the factor $2L^2/L_0^2$ and carries no torque.
+The normalization target matters: for $H_0/N=-2G_1$ with $D>1$ the reference factor is one rather than two, and no common factor-two statement is made for arbitrary targets or for finite-temperature Gibbs measures.
