@@ -2,18 +2,19 @@
 
 Shen Shuhe, Southern University of Science and Technology, Shenzhen, China.
 
-This repository holds six research preprints. Each folder has the LaTeX source, the compiled PDF and any supporting code. **These are preprints. They have not been peer reviewed.**
+This repository holds five mathematics preprints, one per folder. The Abrikosov folder also has two companion papers. Each folder has the LaTeX source, the compiled PDF and any supporting code. **These are preprints. They have not been peer reviewed.**
 
 ## Papers
 
 | Folder | Title | Supporting material |
 |---|---|---|
 | [`wigner-husimi-inequality`](wigner-husimi-inequality) | On a Wigner–Husimi inequality: one-mode bounds and multimode counterexamples ([PDF](wigner-husimi-inequality/main.pdf)) | Lean 4 development (99 modules); exact-arithmetic Python certificates |
-| [`ising-finite-cell-aliasing`](ising-finite-cell-aliasing) | Finite-cell aliasing and torque transfer in learned lattice energies ([PDF](ising-finite-cell-aliasing/main.pdf), [supplement](ising-finite-cell-aliasing/supplement.pdf)) | none |
 | [`gryc-kemp-duality`](gryc-kemp-duality) | A polynomial counterexample and the growth of Segal–Bargmann duality constants ([PDF](gryc-kemp-duality/paper.pdf)) | Lean 4 (8 files); exact rational check |
 | [`abrikosov-local-crystallization`](abrikosov-local-crystallization) | Local crystallization in the planar Abrikosov problem ([PDF](abrikosov-local-crystallization/paper.pdf)), with two companion papers: A linear energy-defect estimate for local Abrikosov crystallization ([PDF](abrikosov-local-crystallization/quantitative.pdf)) and Bulk crystallization for the full Gross–Pitaevskii and variable-field Ginzburg–Landau models ([PDF](abrikosov-local-crystallization/applications.pdf)) | Lean 4 (2 files); Python checks |
 | [`multicomponent-abrikosov`](multicomponent-abrikosov) | The multicomponent Abrikosov minimum and rigidity of triangular theta states ([PDF](multicomponent-abrikosov/paper.pdf)) | Lean 4 (1 file); Python check |
 | [`critical-spherical-riesz`](critical-spherical-riesz) | Critical Riesz energy and microscopic crystals on spheres ([PDF](critical-spherical-riesz/paper.pdf)) | Lean 4 (1 file); Python check |
+
+The physics paper *Finite-cell aliasing and torque transfer in learned lattice energies* was first posted here. It has moved to [Antimony67/ising-ml-preprints](https://github.com/Antimony67/ising-ml-preprints).
 
 ## Results from other work
 
@@ -83,7 +84,7 @@ adb2a39af5bd2466b9c7ade5b172c8654b71eccc88d41fa3fb1fd5b44266ba1f  abrikosov-loca
 
 ## Building
 
-**Papers.** Run `latexmk -pdf <file>.tex` in the paper's folder. The PDFs here were built with TeX Live 2025. The Ising paper uses REVTeX 4.2 and ships its bibliography as `.bbl` files with no `.bib`. Build it with `latexmk -pdf -bibtex- main.tex` and `latexmk -pdf -bibtex- supplement.tex`.
+**Papers.** Run `latexmk -pdf <file>.tex` in the paper's folder. The PDFs here were built with TeX Live 2025.
 
 **Python checks.** Run `python3 <script>.py` in the script's folder. The scripts use only the Python standard library.
 
@@ -93,7 +94,7 @@ The Wigner–Husimi development has no `replay.sh`. Its steps are in [`anc/READM
 
 ## Use of AI
 
-All six papers were developed with extensive assistance from AI systems. Each paper says so in its acknowledgements. The author takes full responsibility for the content.
+All papers here were developed with extensive assistance from AI systems. Each paper says so in its acknowledgements. The author takes full responsibility for the content.
 
 ## License
 

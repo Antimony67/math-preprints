@@ -1,4 +1,4 @@
-# LaTeX build files (keep the .bbl files: the Ising paper has no .bib)
+# LaTeX build files
 *.aux
 *.log
 *.out
@@ -6,6 +6,7 @@
 *.fdb_latexmk
 *.synctex.gz
 *.toc
+*.bbl
 *.blg
 *.bcf
 *.run.xml
